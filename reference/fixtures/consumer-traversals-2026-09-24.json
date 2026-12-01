@@ -1287,19 +1287,19 @@
   ],
   "prior_fixture": {
     "path": "reference/fixtures/consumer-traversals-2026-09-24.json",
-    "base": "302700cca23cc2f52eea1b63808dc740a72f54b2",
-    "sha256": "77ca59cfd1d535643ea811b6bcc1eab1e2ca0ba99edf42408d5e79ea6efcf408",
+    "base": "6e27a7916e3c7679505e41f7ebaa9e8bb3430309",
+    "sha256": "8d69b8a3269de24f72b34336fdd0ccff58771184a0541ebfe003449fa9a70e64",
     "reviewed_on": null,
     "review_kind": "Prior technical expected-answer review. Human approval is not inherited.",
-    "review_record": "reference/reviews/consumer-platform-work-2026-11-22.md"
+    "review_record": "reference/reviews/consumer-three-country-admissions-2026-11-24.md"
   },
   "technical_review": {
     "actor_type": "agent",
-    "reviewed_on": "2026-11-24",
-    "reviewer": "Codex",
-    "scope": "Reconciled 46 changed Mata fields against owner receipts and added the Italian and Uzbek human-oversight duties. Verified both other journeys on the recorded adopter revisions.",
+    "reviewed_on": "2026-11-30",
+    "reviewer": "Codex, independently reviewed by Google Gemini",
+    "scope": "Adds only the Croatian human-oversight category-related duty and its six unresolved questions on the committed owner tuple. Preserves all 44 prior duty answers and both other journeys. This technical expected-answer review does not establish human legal verification or applicability.",
     "human_approved": false,
-    "expected_cases_sha256": "f39ccfcb4c92a7c323edfebd0a4a484eea8bacd54eabdd60d408b11520cec9bc",
-    "review_record": "reference/reviews/consumer-three-country-admissions-2026-11-24.md"
+    "expected_cases_sha256": "f22b40eb7d4ca0eef8153bf975d9822f80a6bf2469087b5976fc8c1e1390108f",
+    "review_record": "reference/reviews/consumer-croatia-admission-2026-11-30.md"
   }
 }
