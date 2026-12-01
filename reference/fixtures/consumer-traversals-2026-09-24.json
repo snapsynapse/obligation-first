@@ -3,9 +3,9 @@
   "reviewed_on": null,
   "scope": "Public identifiers and declared graph boundaries only; no restricted source text. Exact target sets are reviewed continuity fixtures, not applicability conclusions.",
   "answer_tuple": {
-    "every-ai-law": "2f44c79f789279d430e7083b7df7248edd61b28b",
-    "ai-incident-law": "924ff67e5ddffcc286e1536faf45f39a14abf1a4",
-    "publedge": "48591eb18521f0cec744613e7da1cb932af480fb"
+    "every-ai-law": "b658459f9008166d076c7d67df6fd2f790dadbc0",
+    "ai-incident-law": "dfda9572827987efe5c3706bb0ef02a32a04ed74",
+    "publedge": "939d765b59272f1997ccaf594cf5d05c22495a12"
   },
   "cases": [
     {
@@ -37,6 +37,7 @@
             "https://everyailaw.com/obligation/g7-hiroshima-governance-human-oversight.json",
             "https://everyailaw.com/obligation/georgia-sb540-parental-tools-human-oversight.json",
             "https://everyailaw.com/obligation/hawaii-sb3001-minor-protections-human-oversight.json",
+            "https://everyailaw.com/obligation/hr-platform-algorithmic-management-human-oversight.json",
             "https://everyailaw.com/obligation/idaho-s1297-parental-controls-human-oversight.json",
             "https://everyailaw.com/obligation/iso-38507-human-oversight.json",
             "https://everyailaw.com/obligation/it-ai-law-human-oversight.json",
@@ -357,6 +358,24 @@
               "effective": "2026-07-14",
               "source": "https://data.capitol.hawaii.gov/sessions/session2026/bills/SB3001_CD1_.HTM",
               "source_locator": "Haw. Rev. Stat. ch. 481B, pt. I (Act 248, SLH 2026) § (d), § (i)",
+              "source_version": "unknown",
+              "admission_status": "source-consistency-reviewed-changes"
+            },
+            {
+              "id": "https://everyailaw.com/obligation/hr-platform-algorithmic-management-human-oversight.json",
+              "deontic": "unclassified",
+              "duty_holders": "unknown",
+              "duty_holder_roles": [
+                "https://everyailaw.com/ont/role/deployer"
+              ],
+              "territorial_scope": [
+                "hr"
+              ],
+              "lifecycle_status": "in-force",
+              "operative_status": "operative",
+              "effective": "2024-01-01",
+              "source": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2022_12_151_2343.html",
+              "source_locator": "Articles 221.g(1)(3)-(4), 221.h(4), 221.i(2), 221.o(1)",
               "source_version": "unknown",
               "admission_status": "source-consistency-reviewed-changes"
             },
@@ -943,6 +962,10 @@
               "count": 1,
               "sha256": "4396f63d221ad537109183621ee397e1ca4c1d23152f9e69cca76f24437844b0"
             },
+            "https://everyailaw.com/obligation/hr-platform-algorithmic-management-human-oversight.json": {
+              "count": 6,
+              "sha256": "beeb2d4264d71b68b69925c2fbfe057f4fd21df9fb98d1b1327c838bffe75a19"
+            },
             "https://everyailaw.com/obligation/idaho-s1297-parental-controls-human-oversight.json": {
               "count": 2,
               "sha256": "d0f240bb7b54a16e48b7cd810c6524bd48a17af25c1a3263ef6ef7fd7fd4eedc"
@@ -1264,19 +1287,19 @@
   ],
   "prior_fixture": {
     "path": "reference/fixtures/consumer-traversals-2026-09-24.json",
-    "base": "302700cca23cc2f52eea1b63808dc740a72f54b2",
-    "sha256": "77ca59cfd1d535643ea811b6bcc1eab1e2ca0ba99edf42408d5e79ea6efcf408",
+    "base": "6e27a7916e3c7679505e41f7ebaa9e8bb3430309",
+    "sha256": "8d69b8a3269de24f72b34336fdd0ccff58771184a0541ebfe003449fa9a70e64",
     "reviewed_on": null,
     "review_kind": "Prior technical expected-answer review. Human approval is not inherited.",
-    "review_record": "reference/reviews/consumer-platform-work-2026-11-22.md"
+    "review_record": "reference/reviews/consumer-three-country-admissions-2026-11-24.md"
   },
   "technical_review": {
     "actor_type": "agent",
-    "reviewed_on": "2026-11-24",
-    "reviewer": "Codex",
-    "scope": "Reconciled 46 changed Mata fields against owner receipts and added the Italian and Uzbek human-oversight duties. Verified both other journeys on the recorded adopter revisions.",
+    "reviewed_on": "2026-11-30",
+    "reviewer": "Codex, independently reviewed by Google Gemini",
+    "scope": "Adds only the Croatian human-oversight category-related duty and its six unresolved questions on the committed owner tuple. Preserves all 44 prior duty answers and both other journeys. This technical expected-answer review does not establish human legal verification or applicability.",
     "human_approved": false,
-    "expected_cases_sha256": "f39ccfcb4c92a7c323edfebd0a4a484eea8bacd54eabdd60d408b11520cec9bc",
-    "review_record": "reference/reviews/consumer-three-country-admissions-2026-11-24.md"
+    "expected_cases_sha256": "f22b40eb7d4ca0eef8153bf975d9822f80a6bf2469087b5976fc8c1e1390108f",
+    "review_record": "reference/reviews/consumer-croatia-admission-2026-11-30.md"
   }
 }
