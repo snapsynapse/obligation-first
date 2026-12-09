@@ -37,6 +37,8 @@ Profiles use the existing schema and worked-profile pattern/template checks thro
 
 Version ranges accept the existing pinned-minor form or comparator conjunctions, with complete syntax checking before reuse of the existing range evaluator. Sidecars are checked for required/duplicate fields, exact profile bytes/hash, profile version/adopter/spec identity, equivalent normalized range, and canonical HTTPS URL/path at the adopter origin. profile-path is the published URL path, not a local filename. These checks do not fetch that URL.
 
+Identifier continuity now exposes the [F06 local/HTTP distinction](identifier-continuity-and-http.md). The reusable result includes identifierContinuity.local (the existing local outcomes and explicit reviewed-removal labels) and identifierContinuity.http with status unverified. The CLI also prints that HTTP state. Local success does not verify redirects, Tombstone routes or any other live URL. The independent supplied-observation evaluator is not a network check or another implicit conformance gate.
+
 F04 and F12 warnings stay separate from failures. Warnings do not change an otherwise successful exit status. Existing standalone validators retain their interfaces and outcomes.
 
 ## Level 3 review input

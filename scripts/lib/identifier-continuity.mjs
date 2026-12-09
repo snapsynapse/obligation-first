@@ -115,3 +115,21 @@ export function validateIdentifierContinuity(entries, baseline) {
   }
   return failures;
 }
+
+// Opt-in reporting preserves the established failure-array API and decisions.
+// A local exception is never evidence of an HTTP response at the old URL.
+export function validateIdentifierContinuityDetailed(entries, baseline) {
+  const failures = validateIdentifierContinuity(entries, baseline);
+  const currentIds = new Set(entries.map(entry => entry.record["@id"]));
+  return {
+    local: {
+      scope: "local-identifier-continuity",
+      status: failures.length ? "fail" : "pass",
+      failures,
+      reviewedRemovals: failures.length ? [] : (baseline.reviewed_retirements || [])
+        .filter(item => !currentIds.has(item.id))
+        .map(item => ({ ...item, disposition: "reviewed-removal", scope: "local-only" })),
+    },
+    http: { status: "unverified", reason: "Local continuity does not perform live HTTP verification." },
+  };
+}

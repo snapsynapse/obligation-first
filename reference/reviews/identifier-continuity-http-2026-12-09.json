@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "scope": "F06 local identifier continuity versus supplied HTTP observation acceptance; implementation-only candidate",
+  "date": "2026-12-09",
+  "base_revision": "e314862b92176a1868e57dcdfb7eb9cfa48640f3",
+  "candidate_mode": "git archive of base plus explicit file overlays; no Git metadata; reused installed dependencies",
+  "node": "v26.14.0",
+  "npm": "11.21.3",
+  "files_sha256": {
+    "scripts/lib/identifier-continuity.mjs": "347a30b5296f35cfb626ce15c3a83fc7aaf22b257dce57f1188affcc017dd108",
+    "scripts/lib/identifier-http-acceptance.mjs": "b005f46297c33e3a6e410962a3e651c76cac95feb9ea8dc49eb4e8c9e7d613c9",
+    "scripts/check-identifier-continuity.mjs": "0a548cf5a08a0f4b0f019db61152f60d4245f419caa920cb2c5744cf6688fc64",
+    "scripts/lib/conformance.mjs": "dfd25787e8964d8ee2a89d3a530b26aa7d72a235ae3d603253fce2d6f8adc91f",
+    "scripts/validate-conformance.mjs": "5ddd190ca4db59d257dca4b0adf7f46642561295671a6ccd03cd7328681fabc6",
+    "scripts/test-identifier-continuity.mjs": "28947a88dff23d4bd18e0b33a048591f7995bbc5436b1270c054e63c70cb0212",
+    "scripts/test-identifier-http-boundaries.mjs": "678d2fdeb5cf930a07441a664315ee94d78de2761ba08d7474492e08aa9b3174",
+    "scripts/test-conformance.mjs": "ace454876e2e17a62119239fab5f62a5f5b8d343bded64c921481ce40bc73654",
+    "reference/identifier-continuity-and-http.md": "6dad9762a327414f6e1fe8ab05d0e4997c5b1c428d358dcda68629179229d875",
+    "reference/conformance-invocation.md": "4fa1c13e30a0368e1b594a016d264eba20e0e936af5cb190c56da0738dc287a7"
+  },
+  "checks": [
+    {
+      "command": "node scripts/test-identifier-continuity.mjs",
+      "exit_code": 0,
+      "new_boundary_cases": 57,
+      "additional": "Existing continuity cases plus standalone CLI validation and baseline-writing labels"
+    },
+    {
+      "command": "node scripts/test-conformance.mjs",
+      "exit_code": 0,
+      "cases": 57,
+      "additional": "Local pass retains unverified HTTP state; reviewed removals remain labeled local-only"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "scope": "exact implementation-only candidate, including continuity/HTTP and conformance fixtures, original warnings, publication hygiene, contracts and hashes"
+    }
+  ],
+  "log": "identifier-continuity-http-2026-12-09.txt",
+  "log_sha256": "620b49c0eaaa11a3c6a1a30dc8463c31d0351f69efd0182dbbb82cd52d00f54a",
+  "outcome": "Existing local failure arrays and reviewed-removal exception preserved; local output cannot award HTTP acceptance; pure supplied-observation evaluator separates 301 relocation and Tombstone retirement, with missing evidence unverified",
+  "limitations": [
+    "No live route collection or HTTP request occurred in the F06 implementation/tests; all HTTP observations are synthetic",
+    "Supplied observations are not authenticated or freshness-verified; later F09 live endpoint and F10 final evidence/report work remains pending",
+    "No fresh Node 20 CI run or clean-install onboarding; source archive emits the existing Git identity diagnostic while the suite completes with exit 0",
+    "Earlier uncommitted protocol/review edits are excluded; their known v0.6.7 protocol digest mismatch remains in the working tree",
+    "No release-pinned artifacts, schemas, contexts, packages, historical releases, adopter data or remote routes changed"
+  ]
+}

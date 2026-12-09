@@ -26,3 +26,5 @@ const retired = [entry("replacement"), entry("old", "of:Tombstone", { former_typ
 if (validateIdentifierContinuity(retired, retiredBaseline).length > 0) failures.push("valid reviewed retirement was rejected");
 if (failures.length > 0) { console.error("Identifier continuity regressions failed:"); for (const failure of failures) console.error(`- ${failure}`); process.exit(1); }
 console.log("Identifier continuity removal, type, Tombstone, duplicate-state, and replacement checks passed.");
+
+await import("./test-identifier-http-boundaries.mjs");

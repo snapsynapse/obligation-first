@@ -49,6 +49,10 @@ async function test(name, mutate, expected) {
   const result = await validateConformance(input, { baseDir: root });
   if (expected) assert(result.failures.some(f => f.includes(expected)), `${name}: expected ${expected}, got ${JSON.stringify(result)}`);
   else { assert.deepEqual(result.failures, [], name); assert.equal(result.checks.filter(c => ['pass', 'not-applicable'].includes(c.status)).length, CONFORMANCE_CHECKS.length, name); }
+  if (!expected) {
+    assert.equal(result.identifierContinuity.local.status, 'pass', name);
+    assert.equal(result.identifierContinuity.http.status, 'unverified', `${name}: local conformance awarded HTTP acceptance`);
+  }
   count++;
   return result;
 }
@@ -114,12 +118,13 @@ try {
   await test('profile-bound Level 3 review stale', async c => { const r = await review(c); r.profileSha256 = 'stale'; await json('review.json', r); }, 'profile-bound');
   await test('duplicate review records', async c => { const r = await review(c); r.records.push(r.records[0]); await json('review.json', r); }, 'exactly once');
   await test('symlink records cannot be silently ignored', async () => { await symlink('live.json', path.join(root, 'api/records/ignored.json')); }, 'symlink');
-  await test('reviewed removal exception preserved', async c => {
+  const reviewedRemoval = await test('reviewed removal exception preserved', async c => {
     c.deprecated = { notApplicable: 'Legacy ID was explicitly reviewed for removal.' };
     const b = await read('baseline.json');
     b.reviewed_retirements.push({ id: legacy['@id'], reviewed: '2026-12-09', reason: 'Synthetic reviewed removal', replacement_status: 'none' });
     await json('baseline.json', b);
   });
+  assert.equal(reviewedRemoval.identifierContinuity.local.reviewedRemovals[0].disposition, 'reviewed-removal');
   const authorityAdvisory = await test('F12 warning remains advisory', async () => {
     await json('deprecated/legacy.json', { ...legacy, authority_basis: { kind: 'statutory', instrument_ref: legacy['@id'] + '#basis' } });
   });
@@ -140,6 +145,7 @@ try {
   const script = fileURLToPath(new URL('./validate-conformance.mjs', import.meta.url));
   let cli = spawnSync(process.execPath, [script, path.join(root, 'invocation.json')], { encoding: 'utf8' });
   assert.equal(cli.status, 0, cli.stdout + cli.stderr);
+  assert(cli.stdout.includes('Live HTTP verification: unverified'));
   await json('invocation.json', { ...config, level: 3 });
   cli = spawnSync(process.execPath, [script, path.join(root, 'invocation.json')], { encoding: 'utf8' }); assert.equal(cli.status, 1);
   cli = spawnSync(process.execPath, [script], { encoding: 'utf8' }); assert.equal(cli.status, 2);

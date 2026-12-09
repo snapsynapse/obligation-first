@@ -7,7 +7,7 @@ import {
   loadRecordDir, loadSchemas, validateRecordShapes, validateRecordGraph, validateAdopterExport,
 } from './adopter-kit.mjs';
 import { validateJsonLdRecordsDetailed } from './jsonld-contract.mjs';
-import { validateIdentifierContinuity } from './identifier-continuity.mjs';
+import { validateIdentifierContinuityDetailed } from './identifier-continuity.mjs';
 import { validateNamingProfileDocument, REQUIRED_MANIFEST_KEYS } from '../validate-naming-profile.mjs';
 import { parseKeyValueManifest } from './manifest.mjs';
 import { parseRange, parseVersion } from './version-range.mjs';
@@ -198,7 +198,10 @@ export async function validateConformance(config, { baseDir = process.cwd() } = 
   await run('export-parity', async () => validateAdopterExport({ apiDir: resolve(config.apiDir),
     ...(reason(config.companions) ? {} : { docsDir: resolve(config.companions.root), companionDirs: config.companions.dirs }),
   }));
-  await run('identifier-continuity', async () => validateIdentifierContinuity(entries, baseline).map(item => `[${item.code}] ${item.message}`));
+  await run('identifier-continuity', async () => {
+    result.identifierContinuity = validateIdentifierContinuityDetailed(entries, baseline);
+    return result.identifierContinuity.local.failures.map(item => `[${item.code}] ${item.message}`);
+  });
   if (config.level === 2) {
     Object.assign(checks.find(check => check.name === 'level3'), { status: 'not-applicable', reason: 'Level 2 requested; Level 3 is not established.' });
   } else await run('level3', async () => {
