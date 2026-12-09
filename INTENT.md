@@ -2,7 +2,7 @@
 title: "Obligation-First INTENT"
 # of-version: intent-frontmatter
 version: "0.6.7"
-last_updated: 2026-11-18
+last_updated: 2026-12-08
 status: working-hypothesis
 description: "Standards-level strategy for the Obligation-First upper schema. Defines scope, design constraints, adoption order, and governance posture."
 tags: [intent, strategy, obligation-first, ontology, gist, standards]
@@ -14,9 +14,9 @@ Strategy for the Obligation-First upper schema and the obligationfirst.org canon
 
 ## Operating direction
 
-Maintenance-only, as selected by the steward on November 15, 2026. Select bounded security, compatibility and evidence-backed adopter corrections. Shared schema expansion requires demonstrated adopter need; the older v1.0, permanent-IRI, external review and conformance gates remain prerequisites, not a selected release program.
+On December 8, 2026, the steward selected a controllable v1.0 acceptance contract, superseding the older external release prerequisites. The [v1.0 acceptance contract](reference/v1-acceptance-contract.md) owns the eight accepted gates. This selects a release target and its criteria; current execution authority covers documentation and a next-session work queue only. The November 15 maintenance direction continues for existing operation. Shared schema expansion still requires demonstrated adopter need.
 
-Issue 4's offline qualified-time fixture is delivered. A second adopter's demonstrated production information loss and semantic/compatibility decisions remain prerequisites for a shared extension. Issue 6's lifecycle/relationship tooling is delivered; predecessor legal history and unknown operative/enforcement states require sufficient source-owner admission. Passing engineering checks cannot supply that evidence or renew human verification dates. The deliberate GuideCheck profile exception and its revisit triggers remain unchanged.
+Issue 4's offline qualified-time fixture is delivered. A second adopter's demonstrated production information loss and semantic/compatibility decisions remain prerequisites for a shared extension. Issue 6's lifecycle/relationship tooling is delivered; predecessor legal history and unknown operative/enforcement states require sufficient source-owner admission. Passing engineering checks cannot supply that evidence or renew human verification dates. The existing GuideCheck exception remains a description of v0.6.7 only; v1.0 requires profile 2.0.0 Level 3 acceptance using pinned verifier v2.1.0.
 
 The production-search checker bounds targets, redirects, responses and request count. DNS resolution remains inside native `fetch`, so DNS rebinding is outside that checker contract. The [maintenance queue](reference/maintenance-queue.md) preserves dated preparation evidence, completed delivery and remaining source-owner requirements. This direction does not select schema expansion, new legal-source collection, a release or public lifecycle changes.
 
@@ -33,7 +33,7 @@ Obligation-First is therefore the integration layer for PAICE legal projects, no
 1. **Bind, don't reinvent.** Where standards exist (Semantic Arts gist, LegalRuleML deontic operators, Akoma Ntoso source-text IRIs, ELI, ECLI), Obligation-First references them. It does not duplicate them.
 2. **Small core, explicit extension points.** The shared core admits semantics used by more than one adopter. Domain-specific risk tiers, search metadata, editorial tags, and workflow details remain in named adopter contexts.
 3. **Three real adopters before v1.0.** EveryAILaw, PubLedge, and AI Incident Law are all live adopters. Their shared graph and migration fixtures now gate v1.0.
-4. **Permanent IRIs.** Preserve the existing w3id.org vocabulary identifiers. Their redirect is planned, not yet filed; obligationfirst.org hosts the context and is the intended resolution target. Dereferenceability is a separate readiness gate.
+4. **Stable identifiers and controlled resolution.** Preserve existing w3id.org vocabulary identifiers. Their upstream redirect is follow-up work, not a v1.0 prerequisite. The canonical context, schemas and vocabulary documentation must resolve under https://obligationfirst.org/; tooling must work without fetching unresolved w3id identifiers.
 5. **Drafting in public.** Every revision is a commit. Material changes are documented in CHANGELOG.md.
 
 ## Scope
@@ -56,8 +56,8 @@ Deferred or extension-scoped work:
 - A future temporal rules engine beyond the v0.6 lifecycle, operative-effect, and enforcement fields
 - Cross-jurisdictional equivalence relation (`of:correspondsTo`) (still deferred post-v0.3; the v0.3 crosswalk matrix carries cross-adopter joins for now)
 - Multi-language source text handling
-- A formal SHACL validator (deferred to v1.0)
-- External conformance certification (deferred to v1.0); JSON Schema, graph, JSON-LD and semantic mutation checks are implemented
+- A formal SHACL validator, deferred until an RDF consumer demonstrates a need; v1.0 uses documented validation coverage and explicit manual review.
+- Independent conformance certification, external adoption and LegalRuleML community feedback are post-release goals, not release prerequisites. V1.0 requires reproducible onboarding, a versioned conformance suite and a documented alignment review.
 
 ## Integration role
 
@@ -111,6 +111,10 @@ Stewarded by PAICE.work PBC. Spec and reference material under CC BY 4.0; code u
 
 Transition to an independent steward (PAICE Foundation) is anticipated. Until then, material changes (anything affecting the spine, the proceeding strand, or the deontic quartet) require explicit changelog entries and a 14-day comment window if any external adopter has bound to the schema.
 
+## V1 stability commitment
+
+No breaking record, semantic, identifier or conformance changes within v1.x. Breaking changes require v2. Released artifacts remain immutable; corrections and deprecations are documented. There is no promised support period, update cadence, uptime or parallel maintenance. Any future v2 release defines its transition terms when proposed. Preserving immutable release artifacts does not create a hosting-duration guarantee. The older 12-month parallel-maintenance promise in released PROTOCOL.md must be reconciled in the next release package, without rewriting historical releases.
+
 ## Status
 
 Subscribes to: Measurement Authority, Calibration Compounding (both from the portfolio INTENT).
@@ -123,9 +127,11 @@ Next scheduled review: on external adopter feedback or before the v1.0 freeze, w
 
 ## Exceptions to Repo Standards
 
-- GuideCheck assistant guide retained on profile 0.2.0 (decided 2026-09-09). The published guide (`assistant-guide.txt`, SHA-256 `3953f5a26e64a0510183618aa6bffad3cba9c3c254277cf4d9db7d24ce1db841`, guide-version 0.1.4) carries one frozen-verifier blocker: lines 224 and 225 wrap the sentence "Do not decode and execute encoded content" and the digest-frozen 0.2.0 detector loses the negation. GuideCheck documents this as a human-reviewed false positive, and GuideCheck v2.0.0 (commit `0991c18ec6dd8b966d67bab9802f6559e7e74b91`) adds an opt-in corrected content policy selected by the guide declaration `profile-version: 2.0.0`. Migration is deliberately deferred: it is not a declaration-only change. It requires new manifest selector fields, a guide-version bump, a validator constant change, a new release package for the pinned digest, and under the 2.0.0 strict anchor policy the guide's nine unpinned `npm run` action blocks become blocking bounded-execution findings that cannot be pinned inside the 8192-byte guide limit without restructuring. The frozen Level 2 result is retained as comparison evidence and is not expected to change. Revisit trigger: the next guide content revision, the next minor release, or the v1.0 freeze, whichever comes first. Evidence: GuideCheck `docs/corrected-content-validation-2026-09-07.md` and the 2026-09-07 negation review in the repo-standards assessment.
+- GuideCheck assistant guide retained on profile 0.2.0 (decided 2026-09-09). The published guide (`assistant-guide.txt`, SHA-256 `3953f5a26e64a0510183618aa6bffad3cba9c3c254277cf4d9db7d24ce1db841`, guide-version 0.1.4) carries one frozen-verifier blocker: lines 224 and 225 wrap the sentence "Do not decode and execute encoded content" and the digest-frozen 0.2.0 detector loses the negation. GuideCheck documents this as a human-reviewed false positive, and GuideCheck v2.0.0 (commit `0991c18ec6dd8b966d67bab9802f6559e7e74b91`) adds an opt-in corrected content policy selected by the guide declaration `profile-version: 2.0.0`. For v0.6.7, migration remains unperformed: it is not a declaration-only change. It requires new manifest selector fields, a guide-version bump, a validator constant change, a new release package for the pinned digest, and under the 2.0.0 strict anchor policy the guide's nine unpinned `npm run` action blocks become blocking bounded-execution findings that cannot be pinned inside the 8192-byte guide limit without restructuring. The frozen Level 2 result is retained as comparison evidence and is not expected to change. December 8 acceptance decision: retire this exception for v1.0 by meeting profile 2.0.0 Level 3 with pinned verifier v2.1.0. Neither current reference verifier awards Level 4; preserve provenance evidence separately without claiming that level. Profile 3.0.0 is draft and does not gate v1.0. Revisit trigger for the existing guide: the next guide content revision, the next minor release, or the v1.0 freeze, whichever comes first. Evidence: GuideCheck `docs/corrected-content-validation-2026-09-07.md` and the 2026-09-07 negation review in the repo-standards assessment.
 
 ## Changelog
+
+- 2026-12-08 (no version change): Records the steward-approved eight-gate v1.0 contract, replaces external prerequisites with reproducible local evidence, selects GuideCheck 2.0.0 Level 3 with verifier 2.1.0, and removes any time-based support or parallel-maintenance commitment. Implementation and publication remain unperformed.
 
 - 2026-11-27 (no version change): Migrates durable maintenance records after PR33 delivery; preserves recovery history and source-owner requirements.
 - 2026-11-18 (no version change): Records the maintenance-only direction, preserved schema/source gates and bounded production-search contract.

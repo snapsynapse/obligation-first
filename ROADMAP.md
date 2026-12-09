@@ -60,20 +60,20 @@ Done:
 
 **Gate:** external review feedback incorporated or explicitly deferred; first adopter binding live; w3id PR filed.
 
-Status: the original plan targeted a v0.1 freeze within 90 days of the 2026-05-04 draft. No separate v0.1 freeze was declared. Development continued in public through the v0.2 to v0.6 releases under the pre-v1.0 versioning policy below, and the open items in this list carry forward as v1.0 gates.
+Status: the original plan targeted a v0.1 freeze within 90 days of the 2026-05-04 draft. No separate v0.1 freeze was declared. Development continued in public through the v0.2 to v0.6 releases under the pre-v1.0 versioning policy below, and remaining items were carried into the historical v1.0 plan. The December 8 acceptance contract now controls release gating.
 
 Assessment recorded 2026-05-26 (historical): local repo deliverables for v0.1 are complete and tests are green. EveryAILaw, PubLedge, and AI Incident Law publish Obligation-First bindings. Semantic Arts review has come back and is absorbed into v0.2. Remaining v0.1-freeze gates are LegalRuleML community feedback, permanent IRI filing, and cross-project anchor enrichment.
 
 - [x] PROTOCOL.md complete
 - [x] context.jsonld validated against the three worked examples (npm run validate green)
 - [x] External reviewer feedback (Semantic Arts: Dave McComb response 2026-05-26 — incorporated into v0.2; see [CHANGELOG.md](CHANGELOG.md))
-- [ ] LegalRuleML community feedback on deontic alignment
+- [ ] LegalRuleML community feedback on deontic alignment (post-release goal under the December 8 contract)
 - [x] External review questions sent (Semantic Arts: 2026-05-19)
 - [x] First adopter (EveryAILaw) has bound to v0.1 in production
 - [x] Cross-project anchor report added so enrichment can be measured across adopter exports
 - [x] Initial cross-project anchor enrichment seeded: PubLedge and AI Incident Law both resolve anchors into EveryAILaw in local implementation checks
 - [ ] Broader anchor enrichment pass across AI Incident Law and PubLedge
-- [ ] w3id.org PR filed for permanent `https://w3id.org/of/v1/` IRI
+- [ ] w3id.org PR filed for permanent `https://w3id.org/of/v1/` IRI (follow-up goal, not a v1.0 prerequisite)
 - [x] CHANGELOG.md captures all changes from -draft to current state
 
 ## v0.2 (historical plan)
@@ -104,16 +104,20 @@ Remaining directions from the historical v0.2 plan:
 
 ## v1.0
 
-**Gate:** three live adopters, conformance suite, w3id permanent IRI.
+The steward-approved [v1.0 acceptance contract](reference/v1-acceptance-contract.md), decided December 8, 2026, replaces the earlier external prerequisites. V1.0 is a stable, usable and reproducibly tested contract. No release date is selected. Acceptance decisions are settled; implementation and final evidence remain pending.
 
-Target date: not set. The original target of 12 months after a v0.1 freeze no longer applies because that freeze was not declared separately. v1.0 is gated on the open items below, not on a calendar date.
+- [ ] G1: Reproduce onboarding and small-dataset binding from a clean checkout using public instructions only.
+- [ ] G2: Produce a versioned conformance suite and reproducible report with requirement coverage, valid and invalid fixtures, exact identities and disclosed manual checks.
+- [ ] G3: Verify canonical context, schema and vocabulary endpoints under https://obligationfirst.org/ and offline operation without fetching unresolved w3id identifiers; preserve existing identifiers.
+- [ ] G4: Resolve or document every validation coverage gap and manual review requirement. SHACL is deferred until demonstrated RDF consumer need.
+- [ ] G5: Complete a documented LegalRuleML alignment review against a pinned standard, including mappings, limits, examples and regression evidence.
+- [ ] G6: Achieve GuideCheck profile 2.0.0 Level 3 with pinned verifier v2.1.0, matching integrity metadata and reproducible evidence. No Level 4 or draft 3.0.0 dependency.
+- [ ] G7: Prove coordinated compatibility for EveryAILaw, PubLedge and AI Incident Law, including supported ranges, identifiers, meanings, migration and published artifact identity.
+- [ ] G8: Reconcile normative and public wording with stable v1.x semantics, immutable releases and documented corrections, without a support-period, update-cadence, uptime or parallel-maintenance promise.
 
-- [x] EveryAILaw, PubLedge, AI Incident Law all bound; each publishes a v0.6 projection
-- [ ] w3id.org/of/v1/ permanent redirect filed and live
-- [ ] SHACL validator
-- [x] JSON Schema, local graph, JSON-LD and deterministic semantic regression suites
-- [ ] External conformance certification
-- [ ] At least one external (non-PAICE) adopter
+External adoption, independent certification, LegalRuleML community feedback and upstream w3id redirect acceptance remain follow-up goals. They cannot block v1.0. Earlier unchecked historical freeze items below or above do not reinstate those prerequisites. Source-owner admission, legal currentness and human verification dates remain separate from conformance.
+
+Current baseline: three PAICE adopters publish v0.6 projections and the local schema, graph, JSON-LD and semantic regression tools exist. That baseline is not a fresh v1.0 acceptance proof. Released PROTOCOL.md and discovery text still contain older gates or commitments; reconcile them during release-compatible preparation without changing immutable v0.6 packages.
 
 ## Deferred decisions
 
@@ -216,7 +220,7 @@ The cost of adding these later is high, and the cost of designing for them early
 
 - **Pre-v0.1:** drafting in public. Breaking changes allowed. Recorded in CHANGELOG.md.
 - **v0.1 → v0.x:** additive changes preferred. Breaking changes require a 14-day comment window if any external adopter has bound.
-- **v0.x → v1.0:** no breaking changes after the v1.0 freeze. v2.0 path required for breaking changes thereafter.
+- **v0.x → v1.0:** no breaking record, semantic, identifier or conformance changes within v1.x. Breaking changes require v2. Released artifacts remain immutable; corrections and deprecations are documented. No support period, update cadence, uptime or parallel maintenance is promised. Any future v2 transition terms are decided when proposed.
 - IRI scheme: `https://w3id.org/of/v1/` for v1.x; `https://w3id.org/of/v2/` for v2.x.
 
 ## Loose ends 2026-10-09
@@ -246,7 +250,7 @@ Negative controls: opposite known enforcement on the Colorado successor pair; re
 
 ### OF-3 / EV07: namespace and release acceptance
 
-`https://w3id.org/of/v1/` returned 404 on 2026-09-14 while `https://obligationfirst.org/v1/context.jsonld` returned 200; `reference/implementation-status.json` records external filing as pending. Prepare the redirect/representation packet without renaming identifiers and extend the hosted verifier with bounded namespace checks, tested first with injected HTTP fixtures. Acceptance is observed intended resolution, not a reachable context file. External filing needs its own authority.
+`https://w3id.org/of/v1/` returned 404 on 2026-09-14 while `https://obligationfirst.org/v1/context.jsonld` returned 200; `reference/implementation-status.json` records external filing as pending. Prepare the redirect/representation packet without renaming identifiers and extend the hosted verifier with bounded namespace checks, tested first with injected HTTP fixtures. Acceptance is observed intended resolution, not a reachable context file. External filing needs its own authority and is not a v1.0 prerequisite under the December 8 contract. Controlled canonical resolution and offline behavior gate v1.0 instead.
 
 Verifier negative controls: namespace 404 despite a reachable context; HTML error body with HTTP 200; wrong-origin redirect; bundle matches while the selected record route serves different bytes; deployment source asserted merely from byte equality.
 
