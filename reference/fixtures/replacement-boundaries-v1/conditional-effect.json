@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "synthetic-conditional-replacement-duty",
+  "subject": "https://example.org/f08/new-duty",
+  "as_of": "2026-12-09",
+  "condition": {
+    "description": "A required implementing order has commenced for the new duty by the evaluation date. Enactment of the replacement alone does not satisfy this synthetic condition.",
+    "status": "unknown",
+    "observed_on": "2026-12-01",
+    "source": {
+      "url": "https://example.org/f08/observation",
+      "locator": "Synthetic scoped commencement observation, not a Colorado fact"
+    }
+  },
+  "expected": {
+    "date": "2027-01-01",
+    "source": {
+      "url": "https://example.org/f08/order",
+      "locator": "Synthetic selected new-duty date if the condition is satisfied"
+    }
+  },
+  "fallback": {
+    "date": "2026-12-31",
+    "source": {
+      "url": "https://example.org/f08/fallback",
+      "locator": "Synthetic scheduled new-duty date if the condition is unsatisfied at this as-of"
+    }
+  },
+  "assertion": {
+    "branch": "unknown",
+    "date": null,
+    "state": "unknown"
+  }
+}
