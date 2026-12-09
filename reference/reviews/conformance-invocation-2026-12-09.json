@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "scope": "F05 complete local conformance invocation; implementation-only candidate",
+  "date": "2026-12-09",
+  "base_revision": "2ef5ac3654c6f1c291a5899b138dc42a7a923ee4",
+  "candidate_mode": "git archive of base plus explicit file overlays; no Git metadata; reused installed dependencies",
+  "node": "v26.14.0",
+  "npm": "11.21.3",
+  "files_sha256": {
+    "scripts/lib/conformance.mjs": "be2871fceb641d303caee849d22b1c4c66af7bfa31cebe0276571c47ca806bc0",
+    "scripts/validate-conformance.mjs": "6d650dffcd67d1c2ba849e9b29768dbfb715d3aedc255ac7659a9a756361787f",
+    "scripts/validate-naming-profile.mjs": "611633e5276d7a0e2177e70c15c62d8210a11bd7765f9fd07b5ee6de502e2e81",
+    "scripts/test-conformance.mjs": "6f3e2c06eb12d79ba0da3e8d79a531ab2302bebad6305202471ac5ed89828bff",
+    "scripts/test-hardening-regressions.mjs": "4d3ed1caf9dd975f38ab96e4dad4c401c3f9eb665466f090fee2a5e2e4ab1465",
+    "reference/conformance-invocation.md": "18ded63086d778a4d95bffe5ad28858f725683c3fab1831daab4424a9a19ad21",
+    "reference/adopter-kit.md": "e08f7d666497bd36f9ac50b68f98a89ed19f3007952bc95d5fc7ce035b3b99d3"
+  },
+  "checks": [
+    {
+      "command": "node scripts/test-conformance.mjs",
+      "exit_code": 0,
+      "cases": 57,
+      "additional": "CLI exits 0, 1, 2 checked"
+    },
+    {
+      "command": "node scripts/test-hardening-regressions.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "scope": "exact implementation-only source candidate, including new conformance and existing warning boundaries, contracts and hashes"
+    }
+  ],
+  "log": "conformance-invocation-2026-12-09.txt",
+  "log_sha256": "e03e474da52a791ee429ed9c2bd37abafe4cb892e8cb08e4afba0dda9823eebb",
+  "outcome": "All fixed applicable checks accounted for; invalid or incomplete invocations fail; actual-record/profile matching enforced; existing standalone validation and advisory warning outcomes preserved",
+  "limitations": [
+    "No fresh Node 20 CI run, clean-install onboarding, final v1 conformance report, authenticated human evidence or hosted acceptance",
+    "The full log includes the existing source-archive Git identity diagnostic; the suite completed with exit 0",
+    "Earlier uncommitted protocol/review documentation is excluded; its known v0.6.7 protocol digest mismatch remains in the working tree",
+    "No package/version, schema, context, served artifact, original example, workflow or historical release package changed"
+  ]
+}

@@ -1,0 +1,61 @@
+# Local conformance invocation
+
+Scope: F05 composes the existing record-shape, graph, JSON-LD, naming-profile, export-parity and identifier-continuity validators. It adds explicit surface inventory and actual-record naming checks. It does not award conformance, authenticate review evidence, verify hosted routes/bytes, or establish source/legal currentness. F10 owns the later versioned report and evidence runner.
+
+## Entry point
+
+Run `node scripts/validate-conformance.mjs` with exactly one argument: the path to an invocation JSON file. Relative input paths resolve against that file's directory. Exit status is 0 for all applicable local checks passing, 1 for validation failures, and 2 for usage or unreadable/malformed invocation errors. The CLI prints every fixed check's status, failures and separate advisory warnings. The reusable `validateConformance` function returns checks, failures, warnings and recordCount; it does not write a report or receipt.
+
+The check inventory is fixed: inventory, profile, record-naming, shape, graph, jsonld, export-parity, identifier-continuity, level3. Callers cannot select a subset or override the schema/context/version. Missing prerequisites fail inventory and leave dependent checks visibly not-run. Level 2 explicitly marks Level 3 not-applicable; it never establishes Level 3.
+
+## Invocation fields
+
+| Field | Required meaning |
+|---|---|
+| level | Explicit integer 2 or 3. |
+| profile | Path to the actual NamingProfile JSON document. |
+| profileManifest | Sidecar path, or an object with only a nonempty notApplicable rationale. Sidecar publication remains a SHOULD; omission must be explicit here. |
+| baseline | Path to a nonempty identifier-continuity baseline from createContinuityBaseline, including baseline_release, adopter, identifiers and reviewed_retirements. |
+| apiDir | Aggregate export root with index.json, per-kind aggregates and records/ individual JSON. |
+| kinds | Nonempty, unique, expected kind names. Must exactly match index files/counts. Uses the existing adopter-kit kind vocabulary. |
+| companions | Object with root path and dirs mapping every declared kind to a unique relative directory, or an object with only a nonempty notApplicable rationale. |
+| deprecated | Nonempty list of separate deprecated-record directories, or an object with only a nonempty notApplicable rationale. Records retained in ordinary aggregates need no second copy here. |
+| tombstones | The string included, or an object with only a nonempty notApplicable rationale. Present or baseline Tombstones prevent an inapplicability declaration. |
+| level3Review | Review JSON path, required only when level is 3. |
+
+Aggregate and individual representations are required by this entry point's export contract. Companions, separate deprecated directories, sidecars and Tombstones must be included or explicitly accounted for. An included deprecated directory or Tombstone surface cannot be empty. An entirely empty export or baseline fails. First-publication exports need an explicit, nonempty inventory baseline; success against such a baseline does not establish continuity with an earlier publication.
+
+The invocation's inventory is supplied evidence. A caller changing the declared boundary is not proof that the publication boundary changed correctly. The continuity baseline catches disappearing prior IDs and preserves the existing explicit reviewed-removal exception. F10's binding of inventory, Git/input identity, execution completeness, changing inputs and final evidence remains separate.
+
+## Composed checks
+
+Inventory validates index kinds/counts, safe aggregate filenames, aggregate kind/type agreement and the complete individual/companion identifier sets. It detects duplicate IDs, undeclared aggregate JSON files, missing/empty required directories and overlapping separate deprecated/individual corpora. Declared record directories reject symlinks rather than silently omitting them through the existing walker.
+
+Shape and JSON-LD checks process records from every declared representation. Graph and identifier-continuity checks process each logical record once, combining individual and separate deprecated records. Export parity reuses validateAdopterExport to compare aggregate, individual and applicable companion content. Deprecated and Tombstone records receive the same applicable checks; current Tombstones are matched against their profile's Tombstone rule while continuity retains former-type history.
+
+Profiles use the existing schema and worked-profile pattern/template checks through validateNamingProfileDocument. This function also rejects malformed template expressions. Actual matching uses uriSpace plus a full-string match against void:uriRegexPattern, including suffixes. Obligation subtypes use the Obligation entity rule; Term's auxiliary gist type does not require another OF entity declaration. Unknown OF types, missing entity declarations, invalid rules and incompatible appliesTo ranges fail. The regex is authoritative for actual IDs; this is not a general reverse RFC 6570 template engine.
+
+Version ranges accept the existing pinned-minor form or comparator conjunctions, with complete syntax checking before reuse of the existing range evaluator. Sidecars are checked for required/duplicate fields, exact profile bytes/hash, profile version/adopter/spec identity, equivalent normalized range, and canonical HTTPS URL/path at the adopter origin. profile-path is the published URL path, not a local filename. These checks do not fetch that URL.
+
+F04 and F12 warnings stay separate from failures. Warnings do not change an otherwise successful exit status. Existing standalone validators retain their interfaces and outcomes.
+
+## Level 3 review input
+
+The review JSON contains reviewer, reviewed (YYYY-MM-DD), evidence and profileSha256 (SHA-256 of the exact supplied profile bytes). These are supplied review assertions, not authenticated human attestations.
+
+Its records array must cover every logical identifier exactly once. Each entry contains id, recordSha256 and crosswalks. The digest is SHA-256 of UTF-8 JSON.stringify of the parsed record, without formatting whitespace; recordReviewDigest exports this calculation. The crosswalks object must contain exactly the fields declared for that entity by the profile. Each field has status required or not-applicable and nonempty evidence explaining applicability. Required fields must have an actual nonempty string or nonempty string array in the emitted record. The recommended crosswalk table does not add universal requirements.
+
+The review's standardIdentifier is either an object with only a nonempty notApplicable rationale explaining that no standard legal/source/case identifier is published in the relevant source/jurisdiction scope, or an object with id, field, value and evidence. The latter must identify an actual emitted value in eli_uri, akn_uri, ecli_uri, urn_lex or neutral_citation. The composed JSON-LD check must establish round-trip preservation. Applicability and whether the identifier is published/adequate remain human source judgments. No field is invented merely to obtain a passing result.
+
+## Boundary fixtures
+
+Run from the repository root.
+
+Literal
+```bash
+node scripts/test-conformance.mjs
+```
+
+The fixtures construct isolated synthetic aggregate, individual, companion, deprecated and Tombstone surfaces. They cover complete runs, missing inputs/check overrides, empty inventories, undeclared entities, actual suffix mismatch despite valid template samples, invalid templates/regex/ranges, stale/duplicate/mismatched sidecars, omitted/altered surfaces, unsafe paths/symlinks, unchanged underlying validator failures, warning-only outcomes, reviewed removal, Level 3 applicability and stale review bindings, and an actual standard-identifier round trip. CLI exit statuses are checked separately. The existing hardening suite imports these fixtures.
+
+No package/version, schema, context, served artifact or historical release package changes are needed for this local integration. The earlier uncommitted protocol corrections retain their known v0.6.7 release-hash mismatch. A full implementation-only candidate check excludes those pending release edits; it does not erase or resolve their release gate.
