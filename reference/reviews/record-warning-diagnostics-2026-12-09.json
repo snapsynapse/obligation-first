@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "scope": "F04 and F12 warning-only diagnostics; implementation-only local commit candidate",
+  "date": "2026-12-09",
+  "base_revision": "f7619765163de1670ae03a25c87d6998b6a5d72e",
+  "candidate_mode": "git archive of base plus explicit file overlays; no Git metadata; reused installed dependencies",
+  "node": "v26.14.0",
+  "npm": "11.21.3",
+  "files_sha256": {
+    "scripts/lib/record-warnings.mjs": "fa84ab9a19b1ed5668ee24568dea99c25993c0c43a3c7a21f6635873e1507492",
+    "scripts/lib/jsonld-contract.mjs": "0316262a1d201a75af321d57cd44ef4e06620bba2ec6cd1e4958557a75396994",
+    "scripts/validate-adopter-records.mjs": "89887f940422a32f2464cde42e5b0f323fe5765e39f02315eb4d1af53cef58c6",
+    "scripts/validate-jsonld-roundtrip.mjs": "cfe0889448aec436812d8b8191e233b1c68b087368eabcb9f7a3ac1df21b57fd",
+    "scripts/test-record-warnings.mjs": "55f5acbf89e1e1411180b9191d40097d0bd9bff26ecd7b8ff44dde3c9905fc17",
+    "scripts/test-hardening-regressions.mjs": "99d12943e84524e8e727f77e5f34214e98fbeac1b391f10df3b6c09e840dd99b",
+    "reference/record-warning-diagnostics.md": "56e33710d89aef7a5063ce56a3a86cb2b22a9adcce744c9f97d64ad7f883d65c"
+  },
+  "checks": [
+    {
+      "command": "node scripts/test-record-warnings.mjs",
+      "exit_code": 0,
+      "cases": 45
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "scope": "implementation-only source candidate, including publication hygiene, schema/graph/JSON-LD, hardening/warning regressions, migration, mirrors, contracts and hashes"
+    }
+  ],
+  "log": "record-warning-diagnostics-2026-12-09.txt",
+  "log_sha256": "fb08bff138d7851d5503e154cc922c781155f9be1ab908ae626c85f41d3697db",
+  "outcome": "warnings emitted separately; existing failure arrays, invalid-record failures and CLI exit statuses preserved",
+  "limitations": [
+    "Not a fresh Node 20 CI run, clean-install onboarding, final v1 conformance report or hosted acceptance",
+    "Uncommitted protocol/review documentation from the earlier walkthrough is excluded from this candidate; its known v0.6.7 protocol digest mismatch persists in the main working tree",
+    "No schema, context, package/version, original example, workflow or historical release artifact changed"
+  ]
+}

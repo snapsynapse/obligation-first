@@ -18,6 +18,8 @@ import {
   validateRecordGraph,
   validateRecordShapes,
 } from "./lib/adopter-kit.mjs";
+import { localDocumentLoader } from "./lib/jsonld-contract.mjs";
+import { collectRecordWarnings, printRecordWarnings } from "./lib/record-warnings.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
@@ -100,6 +102,15 @@ export function validateAdopterRecordSet(entries, schemas) {
   };
 }
 
+export async function validateAdopterRecordSetDetailed(entries, schemas, { contextDocument }) {
+  return {
+    ...validateAdopterRecordSet(entries, schemas),
+    warnings: await collectRecordWarnings(entries, {
+      contextDocument, documentLoader: localDocumentLoader(contextDocument),
+    }),
+  };
+}
+
 async function main() {
   const dirs = process.argv.slice(2).length > 0 ? process.argv.slice(2) : await discoverExampleRecordDirs();
 
@@ -109,6 +120,7 @@ async function main() {
   }
 
   const schemas = await loadSchemas(schemaDir);
+  const contextDocument = JSON.parse(await readFile(path.join(schemaDir, "context.jsonld"), "utf8"));
   const identity = await validatorIdentity();
   console.log(`Obligation-First validator v${identity.version} (${identity.commit}, ${identity.dirty})`);
   let total = 0;
@@ -138,7 +150,8 @@ async function main() {
     }
     total += entries.length;
 
-    const { shapeFailures, graphFailures } = validateAdopterRecordSet(entries, schemas);
+    const { shapeFailures, graphFailures, warnings } = await validateAdopterRecordSetDetailed(entries, schemas, { contextDocument });
+    printRecordWarnings(warnings);
 
     if (shapeFailures.length === 0 && graphFailures.length === 0) {
       console.log(`✓ ${path.relative(repoRoot, recordsDir)} (${entries.length} records)`);
