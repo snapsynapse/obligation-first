@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "scope": "Obligation-First v0.6.8 publication review",
+  "reviewed_head": "82ec7512aea314e85cd111f99412eb1e4fc24f68",
+  "base": "091b6081c92f992581639dfb4729ade157ef3746",
+  "publication_status": "authorized_after_final_checks",
+  "review_status": "completed_with_single_steward_waiver",
+  "outcome": {
+    "head": "82ec7512aea314e85cd111f99412eb1e4fc24f68",
+    "base": "091b6081c92f992581639dfb4729ade157ef3746",
+    "status": "block",
+    "errors": [],
+    "policy_sha256": "646818d24daad96e559faa397607758a31664ff40e3162ee02bb6960f5bbb1af",
+    "coverage_sha256": "cdb3fc8bb751741998f2a7029c35dabe6090dab2ac8fcde073c867542a40635a",
+    "planned_packets": 77,
+    "integration": "954e6a641ca95b3fd20fc216",
+    "reviewer": {
+      "id": "devstral-local",
+      "adapter": "ollama",
+      "vendor": "mistral",
+      "model": "devstral-small-2:24b",
+      "revision": "24277f07f62db8f9cb68e9dfc679ea1818a7fbac47a50eff0a701d3f645b63c8"
+    },
+    "completed_packets": 77,
+    "adjudicator": {
+      "id": "qwen-local",
+      "adapter": "ollama",
+      "vendor": "alibaba",
+      "model": "simplicity-qwen-review:latest",
+      "revision": "3160cd21854a27f55360aea5f2cd38e3cbd2c1318c2df56102c8358e6a2fab13"
+    }
+  },
+  "coverage": {
+    "files": 127,
+    "planned_packets": 77,
+    "completed_packets": 77,
+    "complete": true,
+    "coverage_sha256": "cdb3fc8bb751741998f2a7029c35dabe6090dab2ac8fcde073c867542a40635a",
+    "fresh_policy_run_reused_packets": 0,
+    "integration": "completed with actual fixed-source context"
+  },
+  "findings": [
+    {
+      "id": "779b0baf27728f095802",
+      "finding": {
+        "criterion": "dead-code",
+        "claim_type": "unused",
+        "evidence": [
+          {
+            "path": "scripts/test-graph-rule-mutations.mjs",
+            "start_line": 48,
+            "end_line": 48,
+            "quote": "console.log(`${GRAPH_RULE_MUTATIONS.length}/${expectedCodes.length} graph diagnostics covered by paired valid/invalid mutations across shared, example, and adopter paths.`);"
+          }
+        ],
+        "impact": "The console.log statement at line 48 in test-graph-rule-mutations.mjs is unused as it does not contribute to any test assertions or logic. It only outputs diagnostic information that is not consumed by the test framework.",
+        "requested_change": "Remove the unused console.log statement at line 48 in test-graph-rule-mutations.mjs."
+      },
+      "status": "confirmed",
+      "events": [
+        {
+          "head": "82ec7512aea314e85cd111f99412eb1e4fc24f68",
+          "base": "091b6081c92f992581639dfb4729ade157ef3746",
+          "packet_id": "1a1a8e020c722091ee6cecfa",
+          "reviewer": {
+            "id": "devstral-local",
+            "adapter": "ollama",
+            "vendor": "mistral",
+            "model": "devstral-small-2:24b",
+            "revision": "24277f07f62db8f9cb68e9dfc679ea1818a7fbac47a50eff0a701d3f645b63c8"
+          },
+          "disposition": "proposed",
+          "reused": false
+        },
+        {
+          "head": "82ec7512aea314e85cd111f99412eb1e4fc24f68",
+          "base": "091b6081c92f992581639dfb4729ade157ef3746",
+          "packet_id": "1a1a8e020c722091ee6cecfa",
+          "reviewer": {
+            "id": "devstral-local",
+            "adapter": "ollama",
+            "vendor": "mistral",
+            "model": "devstral-small-2:24b",
+            "revision": "24277f07f62db8f9cb68e9dfc679ea1818a7fbac47a50eff0a701d3f645b63c8"
+          },
+          "disposition": "proposed",
+          "reused": true
+        },
+        {
+          "head": "82ec7512aea314e85cd111f99412eb1e4fc24f68",
+          "base": "091b6081c92f992581639dfb4729ade157ef3746",
+          "packet_id": "1a1a8e020c722091ee6cecfa",
+          "reviewer": {
+            "id": "devstral-local",
+            "adapter": "ollama",
+            "vendor": "mistral",
+            "model": "devstral-small-2:24b",
+            "revision": "24277f07f62db8f9cb68e9dfc679ea1818a7fbac47a50eff0a701d3f645b63c8"
+          },
+          "disposition": "proposed",
+          "reused": false
+        },
+        {
+          "head": "82ec7512aea314e85cd111f99412eb1e4fc24f68",
+          "adjudicator": {
+            "id": "qwen-local",
+            "adapter": "ollama",
+            "vendor": "alibaba",
+            "model": "simplicity-qwen-review:latest",
+            "revision": "3160cd21854a27f55360aea5f2cd38e3cbd2c1318c2df56102c8358e6a2fab13"
+          },
+          "id": "779b0baf27728f095802",
+          "disposition": "confirmed",
+          "reason": "The console.log statement at line 48 is dead code. It outputs diagnostic information that is not consumed by the test framework or assertions, imposing a maintenance cost without contributing to the test logic.",
+          "evidence": [
+            {
+              "path": "scripts/test-graph-rule-mutations.mjs",
+              "start_line": 48,
+              "end_line": 48,
+              "quote": "console.log(`${GRAPH_RULE_MUTATIONS.length}/${expectedCodes.length} graph diagnostics covered by paired valid/invalid mutations across shared, example, and adopter paths.`);"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "local_tests": {
+    "command": "npm test",
+    "exit_code": 0,
+    "head": "82ec7512aea314e85cd111f99412eb1e4fc24f68",
+    "log_sha256": "397272526ad1eb3e4342a1d13c93565d51d9b332e8b160f3f24c88d2fa79e856"
+  },
+  "runner": {
+    "bundle": "simplicity-review",
+    "version": "0.3.1",
+    "local_commits": [
+      "9410d5e",
+      "d463ebb",
+      "134c497"
+    ],
+    "regressions": 63,
+    "isolated_portable_evaluation": "passed; zero failures and warnings"
+  },
+  "private_evidence": {
+    "root": "/Users/snap/.cache/simplicity-review/obligation-first-publication-2026-12-09",
+    "final_run": "82ec7512aea3-1796889477039861000",
+    "coverage_final_sha256": "7787a2b1c2c4152e5b5271e3761b6dbfe138a48655aca6000a78daab93501909",
+    "outcome_sha256": "34fde0598da9ef4f02cb06518ad37970dd80bb2ecfe524f0ad02e96344124718",
+    "ledger_sha256": "44e410418ad325e0b04f2fa40856336a40c46a86419d49c525feef8617ce1a21",
+    "earlier_incomplete_attempts": "retained; not counted as passes"
+  },
+  "recommendation": {
+    "action": "retain the human-facing coverage diagnostic",
+    "reason": "The finding treats output not consumed by test assertions as unused; the line reports exercised graph diagnostic coverage to human readers of local and CI logs. No concrete material defect was established. This author assessment does not override the independent confirmed disposition.",
+    "required_decision": "Granted explicitly by the steward on 2026-12-10 for this finding only; retain coverage output and proceed with authorized publication."
+  },
+  "preservation": {
+    "historical_release_changes": [],
+    "implementation_changed_during_review": false,
+    "release_pinned_changes_during_review": false,
+    "pushed": false,
+    "tag_created": false,
+    "github_release_created": false
+  },
+  "waiver": {
+    "finding_id": "779b0baf27728f095802",
+    "steward": "Sam Rogers",
+    "decision_date": "2026-12-10",
+    "instruction": "Keep the coverage log and explicitly waive this one finding. Record the waiver, then proceed with commit, push, tag, and release as authorized.",
+    "disposition": "explicit_steward_waiver",
+    "scope": "Only the confirmed unused-diagnostic finding for scripts/test-graph-rule-mutations.mjs:48 at reviewed HEAD 82ec7512aea314e85cd111f99412eb1e4fc24f68. Preserve the coverage log. Record this decision and complete authorized v0.6.8 publication after final checks.",
+    "limits": "Original model block, confirmed ledger, coverage and raw evidence remain unchanged. This is not a model pass, implementation remedy, global skill bypass, or waiver of tests, CI, hosted verification or v1 acceptance."
+  },
+  "receipt_commit_scope": "Only this JSON and its Markdown decision record are added after reviewed HEAD. Verify implementation, pinned artifacts and historical releases remain byte-identical to reviewed HEAD. The independent review covers the frozen candidate; these steward decision records are additional publication evidence."
+}
