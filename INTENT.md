@@ -1,6 +1,8 @@
 ---
 title: "Obligation-First INTENT"
 # of-version: intent-frontmatter
+
+Project status: WIP (repostatus.org), as of 2026-12-10.
 version: "0.6.8"
 last_updated: 2026-12-09
 status: working-hypothesis
