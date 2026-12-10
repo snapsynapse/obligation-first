@@ -46,9 +46,11 @@
   },
   "status_as_of": "2026-12-09",
   "candidate_publication": {
-    "state": "local-draft",
+    "state": "prepared-draft-reference",
     "last_published_reference": "0.6.7",
     "v1_acceptance": "pending",
-    "hosted_acceptance": "not_established_by_local_tests"
+    "hosted_acceptance": "not_established_by_local_tests",
+    "status_as_of": "2026-12-09",
+    "publication_evidence": "separate dated delivery record"
   }
 }

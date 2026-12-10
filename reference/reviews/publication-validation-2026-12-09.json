@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "scope": "v0.6.8 local publication preparation; no delivery clearance",
+  "committed_base": "462b229e26399c192068edfaa16677238892e01d",
+  "upstream_base": "091b6081c92f992581639dfb4729ade157ef3746",
+  "source_archive_sha256": "e8ccfe28bca0849c34f7bbfbe4ee6ff752f22bb33abcf3265ba91b2a4a518485",
+  "candidate_mode": "Committed base 462b229 plus 14 explicit uncommitted publication overlays. Original archive and initial two-file repair passed standalone full suites after fresh offline-cache install; final canonical working-source suite passed after public-copy reconciliation and unpublished v0.6.8 regeneration.",
+  "overlay_files_sha256": {
+    "README.md": "7503b911b8749dc17e224274a5c663a975000b77ca1c5ba6d252dc1f003575fc",
+    "docs/agents.json": "7c7ec4c70c87fadcd3781b51f468cb20bc23c07f1a62b4dd5e5fc167579cb96d",
+    "docs/atom.xml": "1008dfe173838752bd13a38dfd88195ac9c1b9b283acaad67086ab905f423ef6",
+    "docs/evaluation-status.json": "97e7a44dd1e4b52241b7052dfa1bc0213c6942d4649b9e597179122b030cc808",
+    "docs/feed.xml": "da85b4c506336419839dda06bf53f632e68b1c1800e7c94ee987aa74dc8d963d",
+    "docs/index.html": "f136499a34f380c3e940398e55dcf6db93465380b18062dfc6516bf0537d508a",
+    "docs/llms-full.txt": "cdcb514ac602a04c92516d237c0ccb08ca35162044ab8eec0d5734cbb31944ab",
+    "docs/llms.txt": "8a2a9edf1d81ea4e4de4849d234f5cc246864ae75992a1c6d15b73175217dd86",
+    "docs/releases/v0.6.8/RELEASE_NOTES-v0.6.8.md": "1a0dab781dde4a624eae8f247d9a5ec5a88ee7c2316dd1eeecfcd924e64c0cbf",
+    "docs/releases/v0.6.8/index.html": "e5eee4816228f2cf987b09a6dec1f3f4dfaac021bf4bcc457cfae0651bccdbea",
+    "docs/releases/v0.6.8/manifest.json": "5d02421edad02f8bffbe71c08e77c5f4e752a25db30a29a4747b0d6699fec242",
+    "docs/releases/v0.6.8/sha256.txt": "04f10bcf73de51f4b330bfda0e952158ee707c05c5d74bacc53b2305c3748891",
+    "reference/implementation-status.json": "97e7a44dd1e4b52241b7052dfa1bc0213c6942d4649b9e597179122b030cc808",
+    "scripts/test-colorado-evolution-companion.mjs": "35abae9ff404a7fd4ba4d82fe58d360957dd92d2d5440f0e425b971826d1c462"
+  },
+  "node": "v26.14.0",
+  "npm": "11.21.3",
+  "checks": [
+    {
+      "command": "npm ci --offline --ignore-scripts --no-audit --no-fund",
+      "exit_code": 0
+    },
+    {
+      "command": "npm test (committed archive)",
+      "exit_code": 0
+    },
+    {
+      "command": "npm test (initial accessibility overlay)",
+      "exit_code": 1,
+      "reason": "companion excerpt parser required exact pre opening tag; exact JSON equality assertion was retained while accepting attributes"
+    },
+    {
+      "command": "npm test (final two overlays)",
+      "exit_code": 0,
+      "f10_controls": 62
+    },
+    {
+      "command": "node scripts/test-colorado-evolution-companion.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "npm run validate:contracts",
+      "exit_code": 0
+    },
+    {
+      "command": "npm run validate:search",
+      "exit_code": 0,
+      "sitemap_pages": 23
+    },
+    {
+      "command": "historical release, guide, schema, examples and package byte comparison",
+      "exit_code": 0
+    },
+    {
+      "command": "npm test (final publication-prepared working source)",
+      "exit_code": 0,
+      "f10_controls": 62
+    },
+    {
+      "command": "node scripts/sync-version.mjs --check --date 2026-12-09",
+      "exit_code": 0
+    },
+    {
+      "command": "final generated package and prior-release preservation assertions",
+      "exit_code": 0,
+      "package_artifacts": 49,
+      "older_release_files": 67
+    }
+  ],
+  "accessibility": {
+    "scope": "local source homepage only, default Chromium sandbox; temporary loopback server stopped",
+    "before": {
+      "axe_version": "4.12.1",
+      "puppeteer_version": "25.16.0",
+      "gate": {
+        "mode": "major",
+        "status": "fail",
+        "major_impacts": [
+          "critical",
+          "serious"
+        ],
+        "confirmed_major_instances": 2,
+        "nonblocking_instances": 0,
+        "best_practice_only_instances": 0,
+        "unknown_impact_instances": 0,
+        "blocking_incomplete_instances": 4,
+        "advisory_incomplete_instances": 0,
+        "scan_error_count": 0,
+        "reasons": [
+          "confirmed-major-findings",
+          "blocking-incomplete-review"
+        ]
+      },
+      "findings": [
+        {
+          "rule": "scrollable-region-focusable",
+          "impact": "serious",
+          "target": ".code-block:nth-child(2) > pre"
+        },
+        {
+          "rule": "scrollable-region-focusable",
+          "impact": "serious",
+          "target": "pre[data-of-example=\"colorado-evolution\"]"
+        }
+      ],
+      "scan_errors": 0
+    },
+    "final": {
+      "axe_version": "4.12.1",
+      "puppeteer_version": "25.16.0",
+      "gate": {
+        "mode": "major",
+        "status": "pass",
+        "major_impacts": [
+          "critical",
+          "serious"
+        ],
+        "confirmed_major_instances": 0,
+        "nonblocking_instances": 0,
+        "best_practice_only_instances": 0,
+        "unknown_impact_instances": 0,
+        "blocking_incomplete_instances": 0,
+        "advisory_incomplete_instances": 0,
+        "scan_error_count": 0,
+        "reasons": []
+      },
+      "findings": [],
+      "scan_errors": 0
+    },
+    "intermediate_states": "No violations after focus repair, but four contrast incompletes for low-contrast decorative separators; aria-hidden alone did not resolve visual contrast evidence. Existing muted-text color resolved them.",
+    "raw_scan_sha256": {
+      "before": "db457476a13c660f2bc68b9a99a738018d13a5c607f70353b53534147e4e9fa1",
+      "after_focus": "fe577edcaa541fb1e5478a1f42d7d30bb6a34a871e550d4199c26168c92d0b4d",
+      "after_aria_hidden": "cf5e83b722a44c3c49e253c6b28c8e17a46cf62d38b2f2ac3dd3397e720a77f7",
+      "final": "e87bc34b2532a5e18b69bdb8578e224ef703e90758d4baea9bfe20995fd8c678",
+      "publication_copy_final": "2bd56712adc2cb2515c1d141b305fb0801b653bf0c1ab56f2442f71ec512004c"
+    },
+    "manual_wcag_or_live_acceptance": false
+  },
+  "independent_review": {
+    "head": "462b229e26399c192068edfaa16677238892e01d",
+    "base": "091b6081c92f992581639dfb4729ade157ef3746",
+    "exit_code": 3,
+    "status": "incomplete",
+    "error": "binary or oversized context: reference/reviews/v1-g2-g4-g8-2026-12-09/inventory.json",
+    "model_invoked": false,
+    "cloud_adapter_used": false,
+    "pass": false,
+    "required_followup": "Repair packet capacity or split the reviewable change set without omitting retained evidence, then complete qualified full-scope review at final committed HEAD."
+  },
+  "remote_observations": {
+    "repository_archived": false,
+    "open_prs": [],
+    "v0_6_8_remote_tag_present": false,
+    "v0_6_8_github_release_present": false,
+    "test_previous_main": "https://github.com/snapsynapse/obligation-first/actions/runs/46573896645",
+    "pages_previous_main": "https://github.com/snapsynapse/obligation-first/actions/runs/46573896637",
+    "a11y_live_failure": "https://github.com/snapsynapse/obligation-first/actions/runs/47936835277",
+    "exact_candidate_ci": "not run; candidate unpushed"
+  },
+  "log": "publication-validation-2026-12-09.txt",
+  "log_sha256": "f4866830d98e6ebb5f858b313d7500917c5c19f87d025d4c4d0e113eefccbb20",
+  "limitations": [
+    "No push, PR, tag, release upload, workflow dispatch or deployment. Public wording prepared for a draft-reference publication; delivery evidence remains separate.",
+    "Not a clean cold-network installation or Node 20 CI result. Existing npm cache used; no audit upload.",
+    "Local single-page axe result is not full-site or manual browser/device acceptance. No new live scan or provider provenance acceptance.",
+    "No final v1.0 gate award, actual final adopter conformance, source/legal acceptance, human attestation or maintenance commitment.",
+    "Fourteen publication/repair paths and preparation records remain uncommitted; no full-scope independent review verdict exists."
+  ],
+  "initial_accessibility_overlay_files_sha256": {
+    "docs/index.html": "51ebf19ecb7443940331faf8d8f333c128ee8fba9a328eeace5181a673ebacc2",
+    "scripts/test-colorado-evolution-companion.mjs": "35abae9ff404a7fd4ba4d82fe58d360957dd92d2d5440f0e425b971826d1c462"
+  },
+  "generated_package": {
+    "version": "0.6.8",
+    "status": "draft-reference",
+    "date": "2026-12-09",
+    "artifacts": 49,
+    "manifest_sha256": "5d02421edad02f8bffbe71c08e77c5f4e752a25db30a29a4747b0d6699fec242",
+    "checksum_index_sha256": "04f10bcf73de51f4b330bfda0e952158ee707c05c5d74bacc53b2305c3748891",
+    "only_unpublished_draft_regenerated": true,
+    "all_older_releases_preserved": true
+  }
+}

@@ -1,7 +1,7 @@
 # Obligation-First — full LLM context
 
 <!-- of-version: llms-full-current -->
-> An open upper schema for normative content (laws, cases, joint interpretations) bound to Semantic Arts gist. v0.6.8 is the local draft reference candidate; publication is not claimed. Record `@id` values are adopter-local, opaque, and permanent. Jurisdiction represents legal competence, with territorial and institutional scope modeled independently.
+> An open upper schema for normative content (laws, cases, joint interpretations) bound to Semantic Arts gist. v0.6.8 is a draft reference specification; publication and delivery evidence are separate. Record `@id` values are adopter-local, opaque, and permanent. Jurisdiction represents legal competence, with territorial and institutional scope modeled independently.
 
 This file is the deeper companion to llms.txt. Where llms.txt gives a one-screen summary, this file is the full context an LLM-powered tool needs to reason about Obligation-First, generate adopter records, or answer detailed questions without scraping.
 
@@ -75,7 +75,7 @@ v0.2 closed the open gist binding for of:Reparation per Semantic Arts feedback (
 - of:defeats (Term → Term[]) — Term-level override per Lawsky default logic / LegalRuleML §7.4. General/fallback defeasibility predicate.
 - of:rebuts (Term → Term[]) — subproperty of of:defeats. Defeating Term reaches the opposite conclusion (LegalRuleML §7.4 rebut). Entails of:defeats. Added in v0.2.
 - of:undercuts (Term → Term[]) — subproperty of of:defeats. Defeating Term denies the rule's applicability in this context (LegalRuleML §7.4 undercut). Entails of:defeats. Added in v0.2.
-- of:violationOf - Legacy key accepted for compatibility, deprecated for new authoring in the local candidate. Use triggers_on_violation_of on the Reparation pointing to the primary Obligation. No inverse inference or automatic conversion of legacy assertions is introduced.
+- of:violationOf - Legacy key accepted for compatibility, deprecated for new authoring in this reference candidate. Use triggers_on_violation_of on the Reparation pointing to the primary Obligation. No inverse inference or automatic conversion of legacy assertions is introduced.
 - of:supersedes (Instrument → Instrument[]) — post-enactment whole-Instrument replacement
 - of:wouldSupersede (Instrument → Instrument[]) — subjunctive form for proposed Instruments
 - of:executableEncoding (Term | Obligation → typed reference) — pointer to a Catala / Blawx / OpenFisca / other executable encoding. Both Term and Obligation accept the field.

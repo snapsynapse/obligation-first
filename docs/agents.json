@@ -110,7 +110,7 @@
       "rebuts": "Term \u2192 Term[] \u2014 subproperty of defeats; opposite-conclusion case (LegalRuleML \u00a77.4). Added in v0.2.",
       "undercuts": "Term \u2192 Term[] \u2014 subproperty of defeats; denies-applicability case (LegalRuleML \u00a77.4). Added in v0.2.",
       "triggers_on_violation_of": "Reparation \u2192 Obligation \u2014 Reparation-side assertion",
-      "violationOf": "Legacy declaration accepted for compatibility; deprecated for new authoring in the local draft. Use triggers_on_violation_of on the Reparation pointing to the primary Obligation. No inverse inference or automatic conversion of legacy assertions.",
+      "violationOf": "Legacy declaration accepted for compatibility; deprecated for new authoring in this reference candidate. Use triggers_on_violation_of on the Reparation pointing to the primary Obligation. No inverse inference or automatic conversion of legacy assertions.",
       "supersedes": "Instrument to Instrument enacted replacement; operative timing/scope/conditions are separate. This does not infer predecessor cessation or Term-level defeats.",
       "wouldSupersede": "Instrument \u2192 Instrument[] \u2014 subjunctive form for proposed Instruments",
       "executableEncoding": "Term | Obligation \u2192 typed reference (Catala / Blawx / OpenFisca / others)"
@@ -140,10 +140,11 @@
   "evaluation_status": "https://obligationfirst.org/evaluation-status.json",
   "vocabulary_documentation": "https://obligationfirst.org/v1/vocabulary/",
   "candidate_status": {
-    "state": "local-draft",
+    "state": "prepared-draft-reference",
     "last_published_reference": "0.6.7",
     "v1_acceptance": "pending",
-    "publication_evidence": "separate"
+    "publication_evidence": "separate dated delivery record; not established by source metadata",
+    "status_as_of": "2026-12-09"
   },
   "v1_acceptance": {
     "contract": "https://github.com/snapsynapse/obligation-first/blob/main/reference/v1-acceptance-contract.md",

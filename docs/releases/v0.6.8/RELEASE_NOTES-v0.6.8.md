@@ -1,6 +1,6 @@
-# Obligation-First v0.6.8 draft reference package
+# Obligation-First v0.6.8 reference package
 
-Preparation date: 2026-12-09. Status: local draft, not published. This is a v0.6 reference candidate, not v1.0 acceptance.
+Preparation date: 2026-12-09. This is a draft v0.6 reference specification, not v1.0 acceptance. Publication and hosted verification require separate dated delivery evidence.
 
 ## Changes
 
@@ -16,6 +16,6 @@ Existing release directories and frozen source/review evidence remain unchanged.
 
 ## Verification and remaining gates
 
-The exact local candidate validation receipt is reference/reviews/candidate-reconciliation-2026-12-09.json. It records actual checks and limitations separately from this preparation note. Package generation and local tests do not establish publication.
+The original F11 validation receipt is reference/reviews/candidate-reconciliation-2026-12-09.json; the subsequent publication-preparation receipt is reference/reviews/publication-validation-2026-12-09.json. It records actual checks and limitations separately from this preparation note. Package generation and local tests do not establish publication.
 
 Final v1 G1-G8 outcomes remain pending. Clean-checkout onboarding, pinned-standard semantic review, GuideCheck profile 2.0.0 Level 3 with verifier v2.1.0, exact final three-adopter compatibility and controlled live/offline acceptance require their own evidence. The unchanged assistant guide retains the documented v0.6 frozen-profile exception and is not an achieved Level 4 award. Push, tag, release, deployment and hosted/provider/browser verification remain separate actions.

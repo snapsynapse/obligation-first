@@ -13,7 +13,7 @@ A shared upper schema for normative content, including laws, cases, and agreemen
 Obligation-First is a methodology and a JSON-LD context. The methodology says that normative content is best modeled by what it requires, not what it says. The schema gives that methodology a machine-readable shape.
 
 <!-- of-version: readme-live -->
-**Canonical home: [obligationfirst.org](https://obligationfirst.org/). This repository prepares the v0.6.8 local draft reference package; publication is not claimed. Its v0.6 semantic contract is implemented across EveryAILaw, PubLedge, and AI Incident Law. Remaining v1.0 gates are tracked in [ROADMAP.md](ROADMAP.md).**
+**Canonical home: [obligationfirst.org](https://obligationfirst.org/). This repository describes the v0.6.8 draft reference package. Publication and delivery evidence are recorded separately. Its v0.6 semantic contract is implemented across EveryAILaw, PubLedge, and AI Incident Law. Remaining v1.0 gates are tracked in [ROADMAP.md](ROADMAP.md).**
 
 ## Scope continuity evaluation
 
@@ -209,7 +209,7 @@ The IRI prefix `https://obligationfirst.org/v1/` is the live resolution target. 
 ## Status
 
 <!-- of-version: readme-current -->
-v0.6.8 is the local draft reference candidate. The v0.6 semantic contract is implemented across Obligation-First, EveryAILaw, PubLedge, and AI Incident Law. It separates issuance, administration, enforcement, and adjudication; separates force, lifecycle, operative effect, and enforcement; distinguishes source text from editorial summary; adds Party, Jurisdiction, and Tombstone; and makes shared provenance and graph coherence testable. Legacy v0.5 record shapes remain schema-valid, while migrated profiles declare the v0.6 range and use the deterministic migration contract.
+v0.6.8 is a draft reference specification. The v0.6 semantic contract is implemented across Obligation-First, EveryAILaw, PubLedge, and AI Incident Law. It separates issuance, administration, enforcement, and adjudication; separates force, lifecycle, operative effect, and enforcement; distinguishes source text from editorial summary; adds Party, Jurisdiction, and Tombstone; and makes shared provenance and graph coherence testable. Legacy v0.5 record shapes remain schema-valid, while migrated profiles declare the v0.6 range and use the deterministic migration contract.
 
 The [accepted v1.0 contract](reference/v1-acceptance-contract.md) replaces the older external prerequisites. The accepted gates are reproducible onboarding (G1), a versioned conformance suite/report (G2), controlled canonical resolution and offline operation (G3), disclosed validation/manual-review coverage (G4), pinned-standard LegalRuleML alignment review (G5), GuideCheck profile 2.0.0 Level 3 with verifier v2.1.0 (G6), exact three-adopter compatibility (G7), and stable v1.x semantics with immutable releases and no service commitment (G8). These gates remain open for final candidate evidence; the local F04-F12 implementation and this documentation reconciliation do not award v1.0 acceptance.
 
