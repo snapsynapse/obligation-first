@@ -1,0 +1,84 @@
+{
+  "review_date": "2026-12-09",
+  "status": "pass",
+  "baseline_revision": "f7619765163de1670ae03a25c87d6998b6a5d72e",
+  "upstream_revision": "091b6081c92f992581639dfb4729ade157ef3746",
+  "ahead_behind": "1\t0",
+  "commands": [
+    {
+      "argv": [
+        "npm",
+        "test"
+      ],
+      "runs": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "log": "validation.txt"
+    },
+    {
+      "argv": [
+        "node",
+        "reference/reviews/v1-g2-g4-g8-2026-12-09/probe.mjs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "npm",
+        "run",
+        "validate:contracts"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "npm",
+        "run",
+        "validate:hashes"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "checks": {
+    "tracked_files_unchanged": true,
+    "index_unstaged": true,
+    "source_hashes_verified": 208,
+    "release_pinned_hashes_verified": 49,
+    "normative_occurrences_mapped": 45,
+    "schema_constraint_pointers_verified": 683,
+    "schema_documents": 14,
+    "graph_diagnostic_pairs": 28,
+    "probe_cases": 10,
+    "local_markdown_links_checked": true,
+    "new_file_whitespace_checked": true,
+    "historical_release_files_unchanged": 67,
+    "historical_release_inventory_sha256": "365990b6d1a7eaf7a1aaa89408650e36d909b9273a0659d1f36cf73bfe6cf13e"
+  },
+  "limitations": [
+    "G2/G4/G8 acceptance remains pending",
+    "No fresh owner federation, hosted audit, source/legal review, browser acceptance or GuideCheck run",
+    "Per-schema-constraint fixture coverage is pending",
+    "No staging, commit or push"
+  ],
+  "evidence_hashes": {
+    "findings.md": "fab535f161e0f227269466a4dcfe4d29bdbaf3a7521ae7c4b2ac139d895a0804",
+    "inventory.json": "3b4e09cd5fec0602876d6f1854520daabd111aedee315645974d9add6ffef43f",
+    "inventory.mjs": "95b4b1fcf94f2246e26885bec4011370b444eb362db995698cef13d5114473be",
+    "matrix.md": "99905e25f8c203c39b1e0d6fb5f3d1698112637de5ec20b7b7debf6106e0d015",
+    "probe-results.json": "16892b2d3bbc25064aa9de1e978922dcf9631e2a3348503097114938c0c45456",
+    "probe.mjs": "93ab0a7fb9f70c8f8a55bc5e90d1242753a6e3b5ca0d6685669dc4819e03303c",
+    "report-contract.md": "8602fd6ebcbdb1fe02755228f4b59f08bd627dad544222023b5fafcb6543e940",
+    "validation.txt": "1e128945001786dc479fa119ff2d53388bdb23cb9e8c973683dc021adc538481"
+  },
+  "errors": []
+}

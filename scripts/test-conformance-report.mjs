@@ -12,6 +12,7 @@ import { validateConformanceContract } from './lib/conformance-report-contract.m
 import { OF_CONTEXT, writeAdopterExport } from './lib/adopter-kit.mjs';
 import { createContinuityBaseline } from './lib/identifier-continuity.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
+const packageVersion = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8')).version;
 const temp = await mkdtemp(path.join(tmpdir(), 'of-report-'));
 const owner = path.join(temp, 'owner'), requestPath = path.join(temp, 'request.json');
 const json = async (file, value) => { await mkdir(path.dirname(file), { recursive: true }); await writeFile(file, JSON.stringify(value, null, 2) + '\n'); };
@@ -152,7 +153,7 @@ try {
   const failed = await invoke({ request: fulfilled(config, failPending.report) });
   assert.equal(failed.report.status, 'fail'); assert.equal(failed.report.complete, true); assert.equal(failed.report.accepted_level, null);
   await reset();
-  for (const [range, pass] of [['>0.6.7',false],['=0.6.7',true],['<0.6.7',false]]) {
+  for (const [range, pass] of [[`>${packageVersion}`,false],[`=${packageVersion}`,true],[`<${packageVersion}`,false]]) {
     const profile = await read(path.join(owner, 'profile.jsonld')); profile.appliesTo = `obligation-first ${range}`; await json(path.join(owner, 'profile.jsonld'), profile);
     const result = await invoke(); const profileCheck = result.report.checks.find(c => c.id === 'owner-local/profile');
     assert.equal(profileCheck.result, pass ? 'pass' : 'fail', range);

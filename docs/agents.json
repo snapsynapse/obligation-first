@@ -1,7 +1,7 @@
 {
   "name": "Obligation-First",
   "description": "An open upper schema for normative content (laws, cases, joint interpretations) bound to Semantic Arts gist.",
-  "version": "v0.6.7",
+  "version": "v0.6.8",
   "url": "https://obligationfirst.org/",
   "publisher": {
     "name": "PAICE.work PBC",
@@ -35,7 +35,7 @@
     "llms_txt": "https://obligationfirst.org/llms.txt",
     "llms_full": "https://obligationfirst.org/llms-full.txt",
     "evaluation_status": "https://obligationfirst.org/evaluation-status.json",
-    "release_package": "https://obligationfirst.org/releases/v0.6.7/",
+    "release_package": "https://obligationfirst.org/releases/v0.6.8/",
     "sitemap": "https://obligationfirst.org/sitemap.xml",
     "repo": "https://github.com/snapsynapse/obligation-first",
     "scope_evaluator": {
@@ -82,15 +82,15 @@
       "Permission",
       "Reparation"
     ],
-    "vocabulary_prefix": "https://w3id.org/of/v1/ is the planned permanent vocabulary prefix. It will resolve to https://obligationfirst.org/v1/ once the w3id.org redirect is filed. Until then, https://obligationfirst.org/v1/ is the live CI-verified resolution target and records should use @context: https://obligationfirst.org/v1/context.jsonld.",
-    "id_federation": "Record @id values are adopter-local, opaque, and permanent. An @id identifies the adopter's record about a legal entity, not the entity's canonical external identifier. Obligation-First does not prescribe slug grammar; each adopter declares its own. A namespace reorganization MUST keep the old @id resolving via HTTP 301 (W3C 'Cool URIs Don't Change'); a rename is therefore not a breaking change. Added in v0.3.",
+    "vocabulary_prefix": "Existing https://w3id.org/of/v1/ vocabulary identifiers are preserved. Upstream filing, acceptance and deployment remain external follow-up goals, not v1.0 prerequisites. Use @context https://obligationfirst.org/v1/context.jsonld without fetching unresolved vocabulary identifiers. Controlled canonical resolution and offline behavior require G3 evidence; local tests do not establish live acceptance.",
+    "id_federation": "Record @id values are adopter-local, opaque and permanent. Relocation of the same record requires HTTP 301 for claimed live relocation compatibility. Retirement via Tombstone and explicit reviewed-removal exceptions remain distinct local continuity decisions; local acceptance never verifies HTTP resolution. Standard identifiers are crosswalks, not record @id values.",
     "identifier_crosswalks": "Standard identifiers ride as typed crosswalks on the record, never as the @id. Cross-adopter joins key on crosswalks, not slugs. Matrix (RFC 2119, conditional on coverage): ELI (eli_uri, MUST for instruments where the jurisdiction issues ELIs), ECLI / neutral_citation (MUST for citable court decisions), Akoma Ntoso (akn_uri, SHOULD/MAY where an AKN representation exists), urn:lex (MAY, fallback where no ELI), Wikidata QID (sameAs, SHOULD for authorities with an entry), EuroVoc concept (sameAs/exactMatch, SHOULD where the subject has a concept). Added in v0.3.",
     "naming_profiles": "Each adopter publishes a naming profile, a JSON-LD of:NamingProfile document served at /.well-known/obligation-first-naming-profile.jsonld (application/ld+json) and validated by https://obligationfirst.org/v1/schema/naming-profile.schema.json. It declares, per entity type, VoID uriSpace and uriRegexPattern plus an RFC 6570 uriTemplate and a list of supplied crosswalks. A flat text/plain provenance sidecar at /.well-known/obligation-first-naming-profile-manifest.txt carries profile-sha256 and profile-bytes. The profile is adopter-owned and descriptive of what the adopter actually mints; Obligation-First consumes and validates against it, and never prescribes the slug grammar. Required to be 'bound' (Level 2). Concept added in v0.3; format defined in v0.4.",
     "jurisdiction": "of:Jurisdiction represents legal competence, not geography. territorial_scope uses geographic identifiers such as ISO 3166 where applicable; institutional_scope names organizations, treaty systems, standards bodies, or legal orders. Legacy gist:Jurisdiction plus ref remains valid during the v0.5 migration window.",
     "reparation_gist_binding": "gist:Requirement (secondary duty) + gist:Intention (declared intent on creating Term) + gist:Event (actuated reparation, via proceeding strand) \u2014 v0.2 binding-only refinement per Semantic Arts feedback; of:Reparation class preserved",
     "allegation_gist_binding": "gist:Content (assertion text) + gist:Intention (only when the claim is itself intent-bearing \u2014 libel, fraud, defamation). gist defines no gist:Statement class. Refined in v0.2 per Semantic Arts feedback.",
     "relations": {
-      "issuedBy": "Instrument | Determination \u2192 Authority[]; issuer or promulgator only",
+      "issuedBy": "Instrument or Determination to Authority issuer; legacy Proceeding issuedBy remains accepted as hearing spelling, while new authoring uses heardBy.",
       "heardBy": "Proceeding \u2192 Authority[]",
       "administeredBy": "Instrument \u2192 Authority[]",
       "regulatedBy": "Instrument \u2192 Authority[]",
@@ -110,8 +110,8 @@
       "rebuts": "Term \u2192 Term[] \u2014 subproperty of defeats; opposite-conclusion case (LegalRuleML \u00a77.4). Added in v0.2.",
       "undercuts": "Term \u2192 Term[] \u2014 subproperty of defeats; denies-applicability case (LegalRuleML \u00a77.4). Added in v0.2.",
       "triggers_on_violation_of": "Reparation \u2192 Obligation \u2014 Reparation-side assertion",
-      "violationOf": "Reparation \u2192 Obligation \u2014 inverse of triggers_on_violation_of; Obligation-side assertion. Added in v0.2.",
-      "supersedes": "Instrument \u2192 Instrument[] \u2014 post-enactment whole-Instrument replacement",
+      "violationOf": "Legacy declaration accepted for compatibility; deprecated for new authoring in the local draft. Use triggers_on_violation_of on the Reparation pointing to the primary Obligation. No inverse inference or automatic conversion of legacy assertions.",
+      "supersedes": "Instrument to Instrument enacted replacement; operative timing/scope/conditions are separate. This does not infer predecessor cessation or Term-level defeats.",
       "wouldSupersede": "Instrument \u2192 Instrument[] \u2014 subjunctive form for proposed Instruments",
       "executableEncoding": "Term | Obligation \u2192 typed reference (Catala / Blawx / OpenFisca / others)"
     },
@@ -138,5 +138,34 @@
     }
   ],
   "evaluation_status": "https://obligationfirst.org/evaluation-status.json",
-  "vocabulary_documentation": "https://obligationfirst.org/v1/vocabulary/"
+  "vocabulary_documentation": "https://obligationfirst.org/v1/vocabulary/",
+  "candidate_status": {
+    "state": "local-draft",
+    "last_published_reference": "0.6.7",
+    "v1_acceptance": "pending",
+    "publication_evidence": "separate"
+  },
+  "v1_acceptance": {
+    "contract": "https://github.com/snapsynapse/obligation-first/blob/main/reference/v1-acceptance-contract.md",
+    "gates": {
+      "G1": "reproducible onboarding",
+      "G2": "versioned conformance suite/report",
+      "G3": "controlled canonical resolution and offline operation",
+      "G4": "validation/manual-review coverage",
+      "G5": "pinned-standard LegalRuleML alignment review",
+      "G6": "GuideCheck profile 2.0.0 Level 3 with verifier v2.1.0",
+      "G7": "exact three-adopter compatibility",
+      "G8": "stable v1.x semantics and immutable releases without service commitment"
+    },
+    "all_final_outcomes": "pending",
+    "external_followups": [
+      "external adoption",
+      "independent certification",
+      "LegalRuleML community feedback",
+      "upstream w3id filing/acceptance/deployment"
+    ],
+    "shacl": "deferred until demonstrated RDF consumer need"
+  },
+  "stability_policy": "No breaking record, semantic, identifier or conformance changes within v1.x. Breaking changes require v2. Released artifacts remain immutable; corrections and deprecations are documented. No support period, update cadence, uptime, hosting duration or parallel maintenance is promised. A future v2 proposal defines its transition terms when proposed.",
+  "contribution_governance": "External-adopter-conditional 14-day comment window, explicit breaking-change changelog disclosure and migration notes remain required where applicable; external release-goal deferral does not waive governance."
 }

@@ -4,6 +4,14 @@ Current usage is indexed in the repository README; remaining work is in ROADMAP.
 
 | Reference | Scope and authority |
 |---|---|
+| [V1 acceptance contract](v1-acceptance-contract.md) | Authoritative eight gates; accepted criteria, not final acceptance |
+| [V1 review dispositions](v1-review-decisions-2026-12-09.md) | Accepted F01-F12 scope and later local implementation selections |
+| [Candidate reconciliation](v1-candidate-reconciliation.md) | F11 source/discovery inventory, local draft and preserved governance |
+| [Local conformance invocation](conformance-invocation.md) | F05 composition and actual record/profile checks |
+| [Conformance report v1](contracts/conformance-report-v1.md) | F10 report/request schemas, bound runner, manual limits and private replay |
+| [Canonical endpoint verification](canonical-endpoint-verification.md) | F09 complete route/MIME/content/byte checks; synthetic tests are not live acceptance |
+| [Deprecations](deprecations.md) | Compatibility-preserving legacy declarations and preferred spellings |
+| [Delayed replacement](delayed-replacement-colorado.md) | F08 enacted succession versus operative effect with preserved Colorado evidence boundaries |
 | [Implementation status](implementation-status.json) | Current released-reference and offline-tooling boundary; mirrored to `/evaluation-status.json` |
 | [Federation reconciliation](federation-reconciliation-v1.md) | Operational evidence evaluator; EveryAILaw owns collection and scheduling, independently of the released record schema |
 | [Adopter kit](adopter-kit.md) | Current schema, graph validation, and export writer usage |

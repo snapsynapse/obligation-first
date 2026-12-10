@@ -5,13 +5,23 @@
   <link href="https://obligationfirst.org/atom.xml" rel="self"/>
   <link href="https://obligationfirst.org/" rel="alternate"/>
   <id>https://obligationfirst.org/</id>
-  <updated>2026-11-08T12:00:00Z</updated>
+  <updated>2026-12-09T12:00:00Z</updated>
   <author>
     <name>Sam Rogers</name>
     <uri>https://www.linkedin.com/in/samrogers</uri>
   </author>
   <rights>CC BY 4.0 (spec) / Apache 2.0 (code)</rights>
   <generator uri="https://obligationfirst.org/">Obligation-First</generator>
+
+  <entry>
+    <title>Obligation-First v0.6.8 released</title>
+    <link href="https://obligationfirst.org/changelog.html" rel="alternate"/>
+    <id>https://obligationfirst.org/releases/v0.6.8</id>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <published>2026-12-09T12:00:00Z</published>
+    <summary>Local v0.6.8 draft: accepted documentation/discovery reconciliation and conformance tooling; historical artifacts and governance preserved; no v1 acceptance or publication claimed.</summary>
+    <category term="release"/>
+  </entry>
 
   <entry>
     <title>Obligation-First v0.6.7 released</title>

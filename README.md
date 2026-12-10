@@ -3,7 +3,7 @@
 ![Obligation-First — an open upper schema for normative content. Bound to gist. Aligned with LegalRuleML.](imgs/og.png)
 
 <!-- of-version: readme-badge -->
-[![Spec](https://img.shields.io/badge/spec-v0.6.7-orange)](PROTOCOL.md)
+[![Spec](https://img.shields.io/badge/spec-v0.6.8-orange)](PROTOCOL.md)
 [![Content license: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey)](LICENSE-CC-BY-4.0)
 [![Code license: Apache 2.0](https://img.shields.io/badge/code-Apache%202.0-lightgrey)](LICENSE-APACHE)
 [![Bound to gist](https://img.shields.io/badge/ontology-gist-green)](https://semanticarts.com/gist/)
@@ -13,7 +13,7 @@ A shared upper schema for normative content, including laws, cases, and agreemen
 Obligation-First is a methodology and a JSON-LD context. The methodology says that normative content is best modeled by what it requires, not what it says. The schema gives that methodology a machine-readable shape.
 
 <!-- of-version: readme-live -->
-**Live at [obligationfirst.org](https://obligationfirst.org/). This repository describes the v0.6.7 reference package. Its v0.6 semantic contract is implemented across EveryAILaw, PubLedge, and AI Incident Law. Remaining v1.0 gates are tracked in [ROADMAP.md](ROADMAP.md).**
+**Canonical home: [obligationfirst.org](https://obligationfirst.org/). This repository prepares the v0.6.8 local draft reference package; publication is not claimed. Its v0.6 semantic contract is implemented across EveryAILaw, PubLedge, and AI Incident Law. Remaining v1.0 gates are tracked in [ROADMAP.md](ROADMAP.md).**
 
 ## Scope continuity evaluation
 
@@ -28,7 +28,7 @@ Run `npm run test:scope` for the deterministic shared evals. Adopter checks requ
 ## Implementation status beyond the release package
 
 <!-- implementation-status:start -->
-The v0.6.7 reference package includes scope continuity evaluation. F14 qualified-time evaluation is released offline reference tooling: expected/fallback branches and evidence/date boundaries are tested, while the v0.6 record schema and production serialization are unchanged. These fixtures do not determine legal applicability or predecessor operative history.
+The v0.6.8 reference package includes scope continuity evaluation. F14 qualified-time evaluation is released offline reference tooling: expected/fallback branches and evidence/date boundaries are tested, while the v0.6 record schema and production serialization are unchanged. These fixtures do not determine legal applicability or predecessor operative history.
 <!-- implementation-status:end -->
 
 The [machine-readable evaluation status](https://obligationfirst.org/evaluation-status.json) supplements the release-versioned agent files. Its repository source is [implementation-status.json](reference/implementation-status.json); the served copy becomes available after deployment. It is not evidence of deployment or an immutable release manifest. See the [F14 contract](reference/contracts/qualified-time-fixture-v1.md), [reference index](reference/README.md), and [documentation audit](reference/documentation-audit-2026-09-05.md).
@@ -164,7 +164,7 @@ The released record and discovery artifacts are served at the URLs below. The pl
 | [`/llms.txt`](https://obligationfirst.org/llms.txt), [`/llms-full.txt`](https://obligationfirst.org/llms-full.txt) | LLM-readable summary + full context |
 | [`/agents.json`](https://obligationfirst.org/agents.json) | Agent capabilities and endpoint inventory |
 <!-- of-version: readme-release-url -->
-| [`/releases/v0.6.7/`](https://obligationfirst.org/releases/v0.6.7/) | Current release package manifest and checksums |
+| [`/releases/v0.6.8/`](https://obligationfirst.org/releases/v0.6.8/) | Current release package manifest and checksums |
 | [`/.well-known/assistant-guide.txt`](https://obligationfirst.org/.well-known/assistant-guide.txt) | GuideCheck Human-Verifiable Assistant Guide for assistant-assisted repo work |
 | [`/.well-known/assistant-guide-manifest.txt`](https://obligationfirst.org/.well-known/assistant-guide-manifest.txt) | GuideCheck hash and byte-count sidecar for the assistant guide |
 | [`/feed.xml`](https://obligationfirst.org/feed.xml) | Atom feed of releases |
@@ -172,7 +172,7 @@ The released record and discovery artifacts are served at the URLs below. The pl
 | [`/.well-known/security.txt`](https://obligationfirst.org/.well-known/security.txt) | Security disclosure (RFC 9116) |
 | [`/changelog.html`](https://obligationfirst.org/changelog.html) | Changelog (redirects to GitHub `CHANGELOG.md`) |
 
-The IRI prefix `https://obligationfirst.org/v1/` is the live resolution target. `https://w3id.org/of/v1/` is the planned permanent vocabulary prefix. The w3id.org contribution is prepared under `reference/w3id/of/` and tested locally, but it has not been filed; `https://w3id.org/of/v1/` returned HTTP 404 as of 2026-09-09. It will resolve to `https://obligationfirst.org/v1/` only after the contribution is filed, accepted by the w3id.org maintainers, and deployed, which are external actions targeted before v1.0 freeze.
+The IRI prefix `https://obligationfirst.org/v1/` is the live resolution target. `https://w3id.org/of/v1/` is the planned permanent vocabulary prefix. The w3id.org contribution is prepared under `reference/w3id/of/` and tested locally, but it has not been filed; `https://w3id.org/of/v1/` returned HTTP 404 as of 2026-09-09. It will resolve to `https://obligationfirst.org/v1/` only after the contribution is filed, accepted by the w3id.org maintainers, and deployed, which are external follow-up actions, not v1.0 release prerequisites. The dated HTTP observation is retained evidence, not a fresh probe.
 
 ## Repository layout
 
@@ -209,13 +209,17 @@ The IRI prefix `https://obligationfirst.org/v1/` is the live resolution target. 
 ## Status
 
 <!-- of-version: readme-current -->
-v0.6.7 is the current release. The v0.6 semantic contract is implemented across Obligation-First, EveryAILaw, PubLedge, and AI Incident Law. It separates issuance, administration, enforcement, and adjudication; separates force, lifecycle, operative effect, and enforcement; distinguishes source text from editorial summary; adds Party, Jurisdiction, and Tombstone; and makes shared provenance and graph coherence testable. Legacy v0.5 record shapes remain schema-valid, while migrated profiles declare the v0.6 range and use the deterministic migration contract.
+v0.6.8 is the local draft reference candidate. The v0.6 semantic contract is implemented across Obligation-First, EveryAILaw, PubLedge, and AI Incident Law. It separates issuance, administration, enforcement, and adjudication; separates force, lifecycle, operative effect, and enforcement; distinguishes source text from editorial summary; adds Party, Jurisdiction, and Tombstone; and makes shared provenance and graph coherence testable. Legacy v0.5 record shapes remain schema-valid, while migrated profiles declare the v0.6 range and use the deterministic migration contract.
 
-The v0.6 release and adopter-publication gates are complete. The remaining v1.0 gates include LegalRuleML community feedback, the permanent w3id.org redirect, SHACL and conformance work, and an external adopter.
+The [accepted v1.0 contract](reference/v1-acceptance-contract.md) replaces the older external prerequisites. The accepted gates are reproducible onboarding (G1), a versioned conformance suite/report (G2), controlled canonical resolution and offline operation (G3), disclosed validation/manual-review coverage (G4), pinned-standard LegalRuleML alignment review (G5), GuideCheck profile 2.0.0 Level 3 with verifier v2.1.0 (G6), exact three-adopter compatibility (G7), and stable v1.x semantics with immutable releases and no service commitment (G8). These gates remain open for final candidate evidence; the local F04-F12 implementation and this documentation reconciliation do not award v1.0 acceptance.
+
+External adoption, independent certification, LegalRuleML community feedback and upstream w3id filing, acceptance and deployment are follow-up goals, not v1.0 release prerequisites. SHACL is deferred until an RDF consumer demonstrates a need. No dates or maintenance obligations are attached to those goals.
+
+No breaking record, semantic, identifier or conformance changes within v1.x. Breaking changes require v2. Released artifacts remain immutable; corrections and deprecations are documented. No support period, update cadence, uptime, hosting duration or parallel maintenance is promised. A future v2 proposal defines its transition terms when proposed. The conditional 14-day contribution comment window, changelog disclosure and migration-note requirements remain intact; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 For anchor enrichment, run `npm run report:anchors` against the worked examples or `node scripts/report-anchor-graph.mjs <adopter-export> [...]` against sibling adopter exports.
 
-The IRI prefix `https://obligationfirst.org/v1/` is the live resolution target. `https://w3id.org/of/v1/` is the planned permanent vocabulary prefix. The w3id.org contribution is prepared but not yet filed (HTTP 404 as of 2026-09-09); filing is targeted before v1.0 freeze, and resolution also depends on acceptance and deployment by w3id.org.
+The IRI prefix `https://obligationfirst.org/v1/` is the live resolution target. `https://w3id.org/of/v1/` is the planned permanent vocabulary prefix. The w3id.org contribution is prepared but not yet filed (HTTP 404 as of 2026-09-09); filing, acceptance and deployment are follow-up goals. The historical HTTP observation is not refreshed by local validation.
 
 ## License
 

@@ -3,7 +3,7 @@
 > An open upper schema for normative content (laws, cases, joint interpretations) bound to Semantic Arts gist.
 
 <!-- of-version: llms-current -->
-Obligation-First is a small upper schema and JSON-LD context for normative content. It defines the Authority / Instrument / Term / Obligation spine, the Proceeding / Allegation / Determination strand, ObligationCategory concepts, and Party / Jurisdiction / Tombstone support. v0.6.7 is the current release. Its v0.6 semantic contract is implemented across EveryAILaw, PubLedge, and AI Incident Law. It separates issuer, administrator, enforcer, and hearing forum; separates normative force, lifecycle, operative effect, and enforcement; reserves Term.text for exact source text; and adds shared provenance plus graph-level validation. Legacy v0.5 shapes remain schema-valid. Migrated projections declare `obligation-first >=0.6.0 <0.7.0`.
+Obligation-First is a small upper schema and JSON-LD context for normative content. It defines the Authority / Instrument / Term / Obligation spine, the Proceeding / Allegation / Determination strand, ObligationCategory concepts, and Party / Jurisdiction / Tombstone support. v0.6.8 is the local draft reference candidate; publication is not claimed. Its v0.6 semantic contract is implemented across EveryAILaw, PubLedge, and AI Incident Law. It separates issuer, administrator, enforcer, and hearing forum; separates normative force, lifecycle, operative effect, and enforcement; reserves Term.text for exact source text; and adds shared provenance plus graph-level validation. Legacy v0.5 shapes remain schema-valid. Migrated projections declare `obligation-first >=0.6.0 <0.7.0`.
 
 ## Scope continuity evaluation
 
@@ -23,7 +23,7 @@ Run `npm run test:scope` for the deterministic shared evals. Adopter checks requ
 - **Force and lifecycle** — `normative_force`, `lifecycle_status`, `operative_status`, and `enforcement_status` are independent axes. Unknown, future, inactive, stayed, repealed, and not applicable remain distinct. Computed state carries `computed_as_of`; factual dates remain source assertions.
 - **Supersession** — `of:supersedes` (post-enactment Instrument-to-Instrument replacement) and `of:wouldSupersede` (subjunctive form for proposed Instruments). Distinct from `of:defeats`, which is Term-level. Supersedes does not auto-imply Term-level defeats.
 - **Defeasibility** — `of:defeats` predicate expresses cross-Term override (statutory exceptions) per Lawsky default logic and LegalRuleML §7.4. v0.2 adds subproperties `of:rebuts` (defeating Term reaches the opposite conclusion) and `of:undercuts` (defeating Term denies the rule's applicability in this context). Either entails `of:defeats`; the general predicate remains the v0.1-compatible binary case.
-- **Violation traversal** — `of:violationOf` is the symmetric/inverse of `triggers_on_violation_of`, added in v0.2 so SPARQL can query the violation relation from the primary-Obligation side. Adopters MAY assert from either side; if both directions are present, they must be consistent.
+- **Legacy violationOf** - Accepted for compatibility, deprecated for new authoring in the local candidate. Use `triggers_on_violation_of` on the Reparation pointing to the primary Obligation. This introduces no inferred inverse or automatic conversion of legacy assertions; see reference/deprecations.md in the repository.
 - **Polymorphic executableEncoding** — Optional pointer from a Term to a Catala scope, Blawx ruleset, OpenFisca formula, or other rules-as-code engine.
 - **Evidence-bearing Authority basis** — `authority_basis` is optional and multi-valued. When present it cites a source of legal competence. Missing evidence is omitted, never replaced with a fabricated self-reference.
 - **Actors and legal scope** — Party identifies concrete people and organizations. Controlled role IRIs stay separate from concrete identity. Jurisdiction is legal competence with independent territorial and institutional scope.
@@ -54,7 +54,7 @@ Run `npm run test:scope` for the deterministic shared evals. Adopter checks requ
 - Executable encoding schema: https://obligationfirst.org/v1/schema/executable-encoding.schema.json
 - Naming profile schema: https://obligationfirst.org/v1/schema/naming-profile.schema.json
 <!-- of-version: llms-release-url -->
-- Release package: https://obligationfirst.org/releases/v0.6.7/
+- Release package: https://obligationfirst.org/releases/v0.6.8/
 - Assistant guide: https://obligationfirst.org/.well-known/assistant-guide.txt
 - Assistant guide manifest: https://obligationfirst.org/.well-known/assistant-guide-manifest.txt
 
@@ -97,7 +97,17 @@ Assistants should fetch `https://obligationfirst.org/.well-known/assistant-guide
 ## Offline evaluation and vocabulary documentation
 
 <!-- implementation-status:start -->
-The v0.6.7 reference package includes scope continuity evaluation. F14 qualified-time evaluation is released offline reference tooling: expected/fallback branches and evidence/date boundaries are tested, while the v0.6 record schema and production serialization are unchanged. These fixtures do not determine legal applicability or predecessor operative history. Machine status: https://obligationfirst.org/evaluation-status.json
+The v0.6.8 reference package includes scope continuity evaluation. F14 qualified-time evaluation is released offline reference tooling: expected/fallback branches and evidence/date boundaries are tested, while the v0.6 record schema and production serialization are unchanged. These fixtures do not determine legal applicability or predecessor operative history. Machine status: https://obligationfirst.org/evaluation-status.json
 <!-- implementation-status:end -->
 
 Vocabulary documentation: https://obligationfirst.org/v1/vocabulary/ . The w3id contribution is prepared but has not been submitted; permanent-IRI resolution remains pending.
+
+## Candidate acceptance and stability
+
+The accepted gates are reproducible onboarding (G1), a versioned conformance suite/report (G2), controlled canonical resolution and offline operation (G3), disclosed validation/manual-review coverage (G4), pinned-standard LegalRuleML alignment review (G5), GuideCheck profile 2.0.0 Level 3 with verifier v2.1.0 (G6), exact three-adopter compatibility (G7), and stable v1.x semantics with immutable releases and no service commitment (G8). Final v1 acceptance remains pending; local test results do not establish legal accuracy, human attestation or hosted acceptance. The accepted contract is https://github.com/snapsynapse/obligation-first/blob/main/reference/v1-acceptance-contract.md .
+
+External adoption, independent certification, LegalRuleML community feedback and upstream w3id filing, acceptance and deployment are follow-up goals, not v1.0 release prerequisites. SHACL is deferred until an RDF consumer demonstrates a need. No dates or maintenance obligations are attached to those goals.
+
+No breaking record, semantic, identifier or conformance changes within v1.x. Breaking changes require v2. Released artifacts remain immutable; corrections and deprecations are documented. No support period, update cadence, uptime, hosting duration or parallel maintenance is promised. A future v2 proposal defines its transition terms when proposed.
+
+The conditional 14-day contribution comment window, changelog disclosure and migration notes remain required where applicable. Local conformance composition and the versioned report runner are documented at https://github.com/snapsynapse/obligation-first/blob/main/reference/conformance-invocation.md and https://github.com/snapsynapse/obligation-first/blob/main/reference/contracts/conformance-report-v1.md . Reports preserve warnings, unknowns, manual evidence and explicit evaluation dates. Enacted succession does not establish immediate predecessor cessation; delayed or conditional effect and unknown operative/enforcement states remain distinct.

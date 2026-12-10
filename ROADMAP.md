@@ -1,7 +1,7 @@
 # Roadmap
 
 <!-- of-version: roadmap-current -->
-## v0.6.7 (current)
+## v0.6.8 (current)
 
 Current evaluator work: [scope inventory contract v1](reference/contracts/scope-contract-v1.md) implements F11 and the issue 7 non-territorial issuer regression in the v0.6.4 reference package. Adopter inventories and exact scope baselines preserve recognition independently from coverage. Coordinated delivery and exact CI pins are verified in the [v0.6.4 delivery record](reference/release-delivery-v0.6.4.json).
 
@@ -104,7 +104,7 @@ Remaining directions from the historical v0.2 plan:
 
 ## v1.0
 
-The steward-approved [v1.0 acceptance contract](reference/v1-acceptance-contract.md), decided December 8, 2026, replaces the earlier external prerequisites. V1.0 is a stable, usable and reproducibly tested contract. No release date is selected. Acceptance decisions are settled; implementation and final evidence remain pending.
+The steward-approved [v1.0 acceptance contract](reference/v1-acceptance-contract.md), decided December 8, 2026, replaces the earlier external prerequisites. V1.0 is a stable, usable and reproducibly tested contract. No release date is selected. Acceptance decisions are settled. F04-F10 tooling and F11 documentation/discovery preparation are locally implemented; final v1 candidate evidence and the remaining gates below are pending.
 
 - [ ] G1: Reproduce onboarding and small-dataset binding from a clean checkout using public instructions only.
 - [ ] G2: Produce a versioned conformance suite and reproducible report with requirement coverage, valid and invalid fixtures, exact identities and disclosed manual checks.
@@ -116,6 +116,8 @@ The steward-approved [v1.0 acceptance contract](reference/v1-acceptance-contract
 - [ ] G8: Reconcile normative and public wording with stable v1.x semantics, immutable releases and documented corrections, without a support-period, update-cadence, uptime or parallel-maintenance promise.
 
 External adoption, independent certification, LegalRuleML community feedback and upstream w3id redirect acceptance remain follow-up goals. They cannot block v1.0. Earlier unchecked historical freeze items below or above do not reinstate those prerequisites. Source-owner admission, legal currentness and human verification dates remain separate from conformance.
+
+The December 9 [review decisions and remaining work](reference/v1-review-decisions-2026-12-09.md) record the accepted F01-F12 dispositions and deferred implementation/candidate scope. The accepted v1 gates remain pending their own evidence; documentation decisions do not complete them.
 
 Current baseline: three PAICE adopters publish v0.6 projections and the local schema, graph, JSON-LD and semantic regression tools exist. That baseline is not a fresh v1.0 acceptance proof. Released PROTOCOL.md and discovery text still contain older gates or commitments; reconcile them during release-compatible preparation without changing immutable v0.6 packages.
 

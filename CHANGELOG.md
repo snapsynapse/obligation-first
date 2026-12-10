@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.8 - 2026-12-09 (local draft)
+
+- Reconcile the accepted F01-F12 protocol/reference documentation and current README, site, structured FAQ and discovery claims with the eight-gate v1.0 contract. Remove the parallel-maintenance promise and obsolete external adoption, certification, feedback, SHACL and upstream-filing release prerequisites; retain those follow-ups without service guarantees.
+- Preserve the external-adopter-conditional 14-day comment window, explicit breaking-change changelog disclosure and migration-note requirements. No governance waiver or final v1 gate completion is claimed.
+- Include locally implemented warning-only diagnostics, F05 conformance composition, continuity/HTTP distinctions, legacy/inverse and delayed/conditional fixtures, complete endpoint verification, and F10 versioned report runner. These are local engineering tools and evidence, not adopter/legal/hosted acceptance.
+- Document compatibility-preserving legacy spellings and deprecation guidance. Record identifiers, v0.6 record schema shapes and JSON-LD mappings, parent-only acceptance, reviewed removal, unknown states and the wouldSupersede guard remain preserved. The context comment updates its version only; no adopter migration is selected.
+- Generate a new draft reference package and managed version/date/hash surfaces. Preserve every existing release package and dated source/review evidence. Publication, GuideCheck profile migration, clean-checkout onboarding, exact final three-adopter compatibility and final v1 acceptance remain pending.
+
 ## v0.6.7 - 2026-11-08
 
 - Carry the retained lockfile security repair: fast-uri 3.1.5 to 3.1.9 and Undici 6.28.1 to 6.29.1.

@@ -2,16 +2,16 @@
 "@type": "https://w3id.org/semanticarts/ns/ontology/gist/Specification"
 title: "Obligation-First Protocol"
 # of-version: protocol-frontmatter
-version: "0.6.7"
+version: "0.6.8"
 license: "CC-BY-4.0"
 created: 2026-05-04
-modified: 2026-09-12
+modified: 2026-12-09
 ---
 
 # Obligation-First Protocol
 
 <!-- of-version: protocol-status -->
-> **Status: v0.6.7.** This release implements the shared semantic contract exercised by EveryAILaw, PubLedge, and AI Incident Law. It separates issuance from administration, enforcement, and adjudication; separates normative force from lifecycle, operative effect, and enforcement; adds Party, Jurisdiction, and Tombstone records; reserves `text` for exact source text; adds shared provenance; and replaces concept membership through `exactMatch` with `gist:isCategorizedBy`. Existing v0.5 records remain schema-valid. Adopters using the v0.6 vocabulary declare `obligation-first >=0.6.0 <0.7.0` and migrate their projections with the supplied fixture and validator.
+> **Status: v0.6.8.** This release implements the shared semantic contract exercised by EveryAILaw, PubLedge, and AI Incident Law. It separates issuance from administration, enforcement, and adjudication; separates normative force from lifecycle, operative effect, and enforcement; adds Party, Jurisdiction, and Tombstone records; reserves `text` for exact source text; adds shared provenance; and replaces concept membership through `exactMatch` with `gist:isCategorizedBy`. Existing v0.5 records remain schema-valid. Adopters using the v0.6 vocabulary declare `obligation-first >=0.6.0 <0.7.0` and migrate their projections with the supplied fixture and validator.
 
 ## What this protocol specifies
 
@@ -21,7 +21,7 @@ A shared upper schema for normative content, expressed as a JSON-LD `@context` a
 
 1. **Obligation-first modeling** — normative content is mapped through the Obligations it creates, interprets, or allocates, not through the text of the source document.
 2. **Bind to existing standards** — gist for upper ontology, LegalRuleML for deontic operators, Akoma Ntoso / ELI / ECLI / USLM for source-text IRIs. Reference, do not duplicate.
-3. **Permanent IRIs** — `https://w3id.org/of/v1/` is the planned permanent vocabulary prefix and will resolve to `https://obligationfirst.org/v1/` once the w3id.org redirect is filed (planned before v1.0 freeze; see ROADMAP). Until then, `https://obligationfirst.org/v1/` is the live resolution target and the only prefix whose resolution is CI-verified.
+3. **Permanent IRIs** — `https://w3id.org/of/v1/` is the planned permanent vocabulary prefix and will resolve to `https://obligationfirst.org/v1/` after the upstream contribution is filed, accepted and deployed. Those external actions are follow-up goals, not v1.0 prerequisites. Preserve existing vocabulary identifiers and use the canonical context locally without fetching them. Controlled canonical endpoints under `https://obligationfirst.org/v1/` and offline behavior require separate G3 evidence; a local test does not establish live resolution.
 4. **Small core, explicit extensions** — the spine, the proceeding strand, the deontic quartet, the category layer. Everything else is a downstream extension.
 
 ## Entity model
@@ -89,11 +89,11 @@ Categories are adopter-published, like every other record. The spec defines the 
 
 | of: term | Domain | Range | Meaning |
 |---|---|---|---|
-| `of:issuedBy` | Instrument or Determination | Authority | The evidenced issuer or promulgator. Array-capable for joint issuance |
+| `of:issuedBy` | Instrument or Determination; legacy Proceeding | Authority | The evidenced issuer or promulgator on Instruments and Determinations. Array-capable for joint issuance. On a Proceeding, accepted only as the legacy v0.5 spelling for its hearing authority; new authoring uses `heardBy`. |
 | `of:administeredBy` | Instrument | Authority | The body administering the Instrument |
 | `of:regulatedBy` | Instrument | Authority | The body exercising a regulatory role over the Instrument |
 | `of:enforcedBy` | Instrument | Authority | The body with an evidenced enforcement role |
-| `of:heardBy` | Proceeding | Authority | The body hearing the matter. Do not use `issuedBy` for this relation |
+| `of:heardBy` | Proceeding | Authority | The body hearing the matter. Use this spelling for new Proceeding records; the legacy `issuedBy` spelling remains accepted for compatibility. |
 | `of:hasTerm` | Instrument | Term | Composition |
 | `of:creates` | Term | Obligation | The deontic content of a Term |
 | `of:recognizedBy` | Obligation | Determination | A pre-existing duty recognized by a Determination, including common-law duties |
@@ -111,12 +111,24 @@ Categories are adopter-published, like every other record. The spec defines the 
 | `of:defeats` | Term | Term | Term-level override (Lawsky default logic, LegalRuleML §7.4). General/fallback defeasibility predicate. Distinct from `anchors`: defeats is override; anchors is interpretation without override. |
 | `of:rebuts` | Term | Term | Subproperty of `of:defeats`. Defeating Term denies the *conclusion* of the defeated Term (a counter-rule that asserts the opposite outcome). Per LegalRuleML §7.4 rebut/undercut distinction. Any `of:rebuts` assertion also entails `of:defeats`. |
 | `of:undercuts` | Term | Term | Subproperty of `of:defeats`. Defeating Term denies the *applicability* of the defeated Term in this context (an exception that says the rule doesn't fire here, without contradicting it elsewhere). Per LegalRuleML §7.4. Any `of:undercuts` assertion also entails `of:defeats`. |
-| `of:violationOf` | Reparation | Obligation | Symmetric/inverse predicate of `triggers_on_violation_of`. Adopters MAY assert it from either side; if both directions are present, they must be consistent. Added in v0.2 so SPARQL queries can traverse the violation relation from the primary-Obligation side without walking the trigger field. |
-| `of:supersedes` | Instrument | Instrument | Whole-Instrument replacement (post-enactment) |
+| `of:violationOf` | Reparation (legacy declaration) | Obligation (legacy declaration) | Deprecated for new authoring in the next release candidate. Use `triggers_on_violation_of` on the Reparation, pointing to the primary Obligation. Existing schema acceptance, context mapping, vocabulary IRI and record values remain preserved. This deprecation introduces no inverse inference or automatic conversion of legacy assertions. See [deprecation record](reference/deprecations.md). |
+| `of:supersedes` | Instrument | Instrument | Enacted whole-Instrument replacement relationship. Its operative timing and effect on particular duties require separate scoped evidence; enactment alone does not establish that predecessor duties have ceased. |
 | `of:wouldSupersede` | Instrument | Instrument | Whole-Instrument replacement (pre-enactment, subjunctive) |
 | `of:repeals` | Instrument | Instrument | Ends a prior Instrument without asserting a replacement |
 | `of:amends` | Instrument or Term | same source level | Partially changes a prior Instrument or Term. Cross-level amendment is invalid |
 | `of:executableEncoding` | Term \| Obligation | (typed reference) | Pointer to a Catala / Blawx / OpenFisca / other executable encoding. Both Term and Obligation accept the field; schemas (`schema/term.schema.json`, `schema/obligation.schema.json`) reflect this. |
+
+### Graph validation boundaries
+
+The legacy Proceeding `issuedBy` exception preserves its hearing-authority meaning; it does not make that Proceeding an issuer or change `issuedBy` semantics on Instruments and Determinations. Existing legacy records remain accepted without an automatic rewrite. All supplied authority references remain subject to the applicable shape and target-type checks.
+
+The shared inverse-consistency checks are directional:
+- If an Instrument lists a Term in `hasTerm`, that Term must point back through `parent_instrument`.
+- If a Term lists an Obligation in `creates`, that Obligation must point back through `created_by`.
+- If a Determination lists an Obligation in `recognizes`, that Obligation must point back through `recognized_by`.
+- If a Determination lists an Obligation in `imposes`, that Obligation must point back through `imposed_by`.
+
+A supplied parent or grounding reference does not require the corresponding forward list to be emitted. For example, `created_by` can identify a Term without requiring that Term to publish a `creates` list. The supplied references must still satisfy their own schema, domain, range and target-resolution rules. These consistency checks neither infer missing links nor require every relationship to be published in both directions. Their coverage is limited to the explicitly checked fields; retaining a predicate in an identity fingerprint does not establish graph validation of that predicate.
 
 ## Normative force, lifecycle, operative effect, and enforcement
 
@@ -158,12 +170,16 @@ The cost of this separation is one extra hop for adopters who want to display "s
 | Predicate | Domain | Range | Scope | When |
 |---|---|---|---|---|
 | `of:defeats` | Term | Term | Cross-Term override within an Obligation graph | Always, when a specific exception applies |
-| `of:supersedes` | Instrument | Instrument | Whole-Instrument replacement | Post-enactment of the superseding Instrument |
+| `of:supersedes` | Instrument | Instrument | Whole-Instrument replacement | After enactment; operative timing and scope assessed separately |
 | `of:wouldSupersede` | Instrument | Instrument | Whole-Instrument replacement, subjunctive | Pre-enactment of the prospectively-superseding Instrument |
 
 `of:supersedes` does **not** automatically imply `of:defeats` for child Terms. Adopters MUST assert Term-level defeats explicitly where they matter. This is a deliberate choice: most real supersessions carry savings clauses, transitional provisions, or partially exempted sections, and inferring blanket Term-level defeats from an Instrument-level supersession would steamroll those nuances. Validators MAY warn when a `superseded` Instrument has Terms with no incoming `defeats` from the superseding Instrument's Terms, but MUST NOT infer them.
 
-`of:wouldSupersede` is used by `proposed` (or `amended`-in-flux) Instruments that do not yet have legal force. Once such an Instrument enacts, adopters SHOULD migrate the relation to `of:supersedes` and update the predecessor Instrument's `status` to `superseded`. The historical `wouldSupersede` assertion MAY be retained for audit, but `of:supersedes` is what makes the replacement authoritative.
+Use `of:wouldSupersede` for a proposed replacement before enactment, including the existing supported amended-in-flux case. Once the replacement is enacted and supported by source evidence, represent the enacted relationship with `of:supersedes`. That relationship does not by itself establish when replacement effects operate, whether a condition is satisfied, or when any predecessor duty ceases. Adopters MUST NOT infer predecessor lifecycle, operative status, enforcement, or child-Term defeat solely from successor enactment or the presence of `supersedes`.
+
+Represent delayed or conditional effects separately using source-supported scope, dates, conditions and an explicit evaluation as-of. Term/Obligation-level facts can differ within one Instrument; do not impose a single whole-Instrument effective date when scoped exceptions make it misleading. Preserve unknown and conflicted evidence rather than selecting a branch by assumption. The existing offline qualified-time fixture tests scoped date branches; it is not a production applicability serializer or a complete model of conditional replacement.
+
+Historical `wouldSupersede` assertions MAY remain in preserved prior representations for audit. Historical retention does not replace representation of still-pending or conditional effects in the current model. The current graph policy continues to reject `wouldSupersede` on an enacted record; no new mixed-direction or conditional-edge semantics are introduced here. Any missing structured qualification requires separate compatibility and demonstrated production-need review before shared schema expansion. See [the Colorado worked example](reference/delayed-replacement-colorado.md).
 
 Both `of:supersedes` and `of:wouldSupersede` are array-valued: a consolidating Instrument can replace several earlier ones.
 
@@ -187,7 +203,7 @@ authority:
     institutional_scope: ["Utah Office of Artificial Intelligence Policy"]
 ```
 
-`authority_basis` is array-capable and must cite an Instrument, source URL, or source citation. A validator rejects fabricated self-fragments as evidence. `issuedBy` means issuer or promulgator only. Administration, regulation, enforcement, and hearing use their dedicated predicates.
+`authority_basis` is array-capable and must cite an Instrument, source URL, or source citation. Current validation checks the declared basis structure and URI shapes; it checks an `instrument_ref` target type when that exact target is present in the loaded record set. It does not authenticate cited documents or determine whether a source establishes the claimed authority. A self-referential fragment alone does not establish that authority, and a valid fragment reference is not presumed fabricated. Evidence adequacy requires source review. The detailed adopter and JSON-LD validation paths provide a warning-only self-reference diagnostic without changing acceptance; see [the diagnostic contract](reference/record-warning-diagnostics.md). On Instruments and Determinations, `issuedBy` means issuer or promulgator only. Administration, regulation, enforcement, and hearing use their dedicated predicates; Proceeding `issuedBy` remains accepted solely as the legacy hearing-authority spelling described above.
 
 `Term.text` is exact source text. Editorial paraphrase belongs in `summary`. Shared provenance fields are `source`, `source_citation`, `source_locator`, `source_version`, `language`, `evidence_type`, `verified`, `retrieved`, and `asserted_by_adopter`. Adopter-specific metadata belongs in a named extension context rather than the shared `of:` vocabulary.
 
@@ -203,7 +219,7 @@ These URIs MUST return HTTP 200 with the appropriate content type. They are part
 - `https://obligationfirst.org/v1/schema/` lists fourteen schemas: eleven record schemas (`authority`, `jurisdiction`, `party`, `instrument`, `term`, `obligation`, `obligation-category`, `proceeding`, `allegation`, `determination`, `tombstone`) plus `common`, `executable-encoding`, and `naming-profile`.
 - `https://obligationfirst.org/v1/` — namespace landing page (`text/html`)
 
-If any of these 404, the spec is broken. They're CI-verified on every push (see `.github/workflows/test.yml`).
+These routes are required publication endpoints. The current Test workflow runs the local suite on pushes to main, pull requests targeting main and manual dispatch. Its post-deployment-labelled endpoint job runs only on pushes to main, after the local suite and a homepage version-marker wait. The F09 probe now performs bounded GET checks across the complete canonical route inventory, verifies MIME/content and expected artifact bytes, and reuses hosted-verifier transport and immutable-source helpers. Its default local-checkout byte comparison is distinct from an explicitly requested immutable tag/revision comparison. Neither a version-marker match nor a matching body establishes deployment provenance or browser acceptance. See [the implemented endpoint contract](reference/canonical-endpoint-verification.md); synthetic regressions do not constitute a live acceptance run.
 
 ### SHOULD resolve
 
@@ -228,7 +244,12 @@ Record `@id` values are adopter-local, opaque, and permanent. An `@id` identifie
 
 External standard identifiers (ELI, ECLI, Akoma Ntoso, urn:lex, Wikidata, and the rest) are carried as typed crosswalk properties on the record, never as the `@id`. Cross-adopter joins key on these crosswalks, not on slugs: two adopters referencing the same statute agree on its `eli_uri`, not on whether one wrote `colorado-sb24-205` and the other `us-co-legislature-statute-2024-sb24-205`.
 
-Permanence: once published, an `@id` does not change. If an adopter reorganizes its namespace, the old `@id` MUST continue to resolve via an HTTP 301 redirect (W3C "Cool URIs Don't Change"). A rename is therefore never a breaking change as long as the redirect persists. This is what lets canonical identity and "do not restructure anyone's files" coexist. See `reference/iri-naming-and-crosswalks.md` for the full decision record.
+Permanence preserves record identity and its history. A published `@id` must not be silently reassigned to a different record. Distinguish three cases:
+- Relocation: the same record moves to a different serving location. An adopter claiming live relocation compatibility MUST preserve the old identifier through an HTTP 301 redirect to the relocated representation. A local continuity result does not verify that redirect or its destination.
+- Retirement: the former representation is no longer an active record. Prefer an `of:Tombstone` preserving the old `@id`, former type, retirement information and any replacement relationship, rather than presenting a retired record as a live one. A Tombstone is not a relocation redirect.
+- Reviewed removal: the existing continuity-baseline exception remains available. Record the retired identifier, review date, reason and replacement disposition explicitly. A replacement disposition of `none` has no replacement targets; `replaced` identifies different active replacement records. Passing this local exception does not establish that the old URL resolves, redirects or serves a Tombstone. Existing Tombstones remain subject to the continuity rules that prohibit their disappearance or reactivation.
+
+Local identifier continuity and live HTTP acceptance are separate claims. Record an unavailable or unverified route accurately; a reviewed-removal exception does not turn it into a successful HTTP check. These rules promise no hosting duration, uptime, support period or maintenance cadence. See [the identity decision](reference/iri-naming-and-crosswalks.md) for context.
 
 ### Worked-example records
 
@@ -352,29 +373,29 @@ Organizations such as OECD, G7, Council of Europe, and ISO belong in institution
 
 ### Identifier crosswalk matrix
 
-Requirements are RFC 2119 and conditional on coverage; an adopter is never failed for an identifier its jurisdiction does not issue. This is the recommended baseline. An adopter's actual obligations are whatever its naming profile declares.
+This matrix recommends crosswalk policies for adopter-owned naming profiles. The suggested policies are defaults for profile authors, not additional universal Level 3 requirements. Level 3 requires the crosswalks declared by the adopter's naming profile on every applicable record; an adopter is never failed for an identifier its jurisdiction does not issue.
 
-| Entity | Crosswalk | Req | Condition |
+| Entity | Crosswalk | Suggested profile policy | Condition |
 |---|---|---|---|
-| Authority | Wikidata QID (`sameAs`) | SHOULD | body has an entry |
-| Authority | LCNAF, ISNI, EU Named Authority List | MAY | supplements or substitutes |
-| Instrument | ELI (`eli_uri`) | MUST | jurisdiction issues ELIs |
-| Instrument | `citation` | SHOULD | always |
-| Instrument | urn:lex | MAY | fallback where no ELI |
-| Instrument | Akoma Ntoso (`akn_uri`) | MAY | AKN encoding exists |
-| Term | Akoma Ntoso element IRI (`akn_uri`) | SHOULD | provision has an AKN representation |
-| Term | `section` | MUST | always |
-| Term | executable encoding | MAY | executable logic exists |
-| Obligation | LegalRuleML deontic alignment | SHOULD | the `of:` deontic class already maps |
-| Obligation | EuroVoc concept (`sameAs`) | SHOULD | subject has a EuroVoc concept |
-| Proceeding | ECLI | MUST | ECLI jurisdiction |
-| Proceeding | neutral citation | MUST | common-law neutral-citation jurisdiction, no ECLI |
-| Proceeding | docket / CourtListener id | SHOULD | US and other docket systems |
-| Allegation | doctrine / legal-concept ref | MAY | claim maps to a named doctrine |
-| Determination | ECLI / neutral citation | MUST | citable court decision |
-| Determination | urn:lex / source-document id | SHOULD | administrative determination |
+| Authority | Wikidata QID (`sameAs`) | Recommend | body has an entry |
+| Authority | LCNAF, ISNI, EU Named Authority List | Optional | supplements or substitutes |
+| Instrument | ELI (`eli_uri`) | Require | jurisdiction issues ELIs |
+| Instrument | `citation` | Recommend | always |
+| Instrument | urn:lex | Optional | fallback where no ELI |
+| Instrument | Akoma Ntoso (`akn_uri`) | Optional | AKN encoding exists |
+| Term | Akoma Ntoso element IRI (`akn_uri`) | Recommend | provision has an AKN representation |
+| Term | `section` | Require | always |
+| Term | executable encoding | Optional | executable logic exists |
+| Obligation | LegalRuleML deontic alignment | Recommend | the `of:` deontic class already maps |
+| Obligation | EuroVoc concept (`sameAs`) | Recommend | subject has a EuroVoc concept |
+| Proceeding | ECLI | Require | ECLI jurisdiction |
+| Proceeding | neutral citation | Require | common-law neutral-citation jurisdiction, no ECLI |
+| Proceeding | docket / CourtListener id | Recommend | US and other docket systems |
+| Allegation | doctrine / legal-concept ref | Optional | claim maps to a named doctrine |
+| Determination | ECLI / neutral citation | Require | citable court decision |
+| Determination | urn:lex / source-document id | Recommend | administrative determination |
 
-The crosswalk fields above are optional at the JSON-Schema layer; the matrix governs Level 3 conformance, not schema validity. The crosswalk properties (`sameAs`, `exactMatch`, `neutral_citation`, `urn_lex`, `jurisdiction`, and the `*_uri` identifiers) are declared in `context.jsonld` and in the per-entity schemas, and entity records remain open (`additionalProperties: true`) for crosswalks not yet declared.
+The crosswalk fields above remain optional at the JSON-Schema layer. Level 3 completeness is assessed against the adopter's declared naming-profile crosswalks and their applicability, not against undeclared rules from this recommended matrix. For example, a missing `section` does not by itself fail Level 3 when the adopter's naming profile does not require it. Schema validity alone does not establish Level 3 conformance. The crosswalk properties (`sameAs`, `exactMatch`, `neutral_citation`, `urn_lex`, `jurisdiction`, and the `*_uri` identifiers) are declared in `context.jsonld` and in the per-entity schemas, and entity records remain open (`additionalProperties: true`) for crosswalks not yet declared.
 
 ## Defeasibility semantics
 
@@ -415,9 +436,9 @@ An adopter binds to Obligation-First at one of three levels. Legacy v0.5 shapes 
 
 ### Level 1 — IRI-only
 
-The adopter publishes records using `of:` IRIs as `@id` and `@type` values, but does not validate against the JSON Schemas. Records are discoverable by any consumer that resolves IRIs.
+The adopter publishes records with adopter-local, permanent `@id` IRIs and canonical `of:` IRIs as `@type` values, but does not validate against the JSON Schemas. Records are discoverable by any consumer that resolves IRIs.
 
-Required: `@id` and `@type` use canonical `of:` IRIs. JSON-LD `@context` references `https://obligationfirst.org/v1/context.jsonld` — the context document itself, which serves `application/ld+json` and is processable by any JSON-LD processor. (The bare namespace URL `https://obligationfirst.org/v1/` serves the HTML landing page and is not a valid context reference.) Records published prior to v0.4.x used the bare namespace form as their `@context`; consumers MAY accept it for those legacy records, but new records MUST reference the context document.
+Required: `@id` values are adopter-local and permanent; `@type` values use canonical `of:` IRIs. JSON-LD `@context` references `https://obligationfirst.org/v1/context.jsonld` — the context document itself, which serves `application/ld+json` and is processable by any JSON-LD processor. (The bare namespace URL `https://obligationfirst.org/v1/` serves the HTML landing page and is not a valid context reference.) Records published prior to v0.4.x used the bare namespace form as their `@context`; consumers MAY accept it for those legacy records, but new records MUST reference the context document.
 
 ### Level 2 — Schema-and-graph-conformant (recommended)
 
@@ -429,7 +450,7 @@ Required: all of Level 1; every record validates against the appropriate `schema
 
 The adopter additionally carries, on every applicable record, each identifier crosswalk its naming profile declares — with the matrix in "Naming profiles and identifier crosswalks" as the recommended baseline. In practice this means ELI or Akoma Ntoso for instruments where the jurisdiction issues them, ECLI or neutral citation for proceedings and determinations, and the deontic and subject alignments for obligations.
 
-Required: all of Level 2, plus every crosswalk declared in the adopter's profile is present where applicable, and at least one standard legal-source or case identifier round-trips where the source jurisdiction publishes one.
+Required: all of Level 2, plus every crosswalk declared in the adopter's profile is present where applicable, and at least one standard legal-source or case identifier round-trips where the source jurisdiction publishes one. The recommended matrix does not add requirements that the profile has not declared.
 
 The released v0.6 projections for PubLedge, EveryAILaw, and AI Incident Law pass Level 2 federation validation. Within the federated graph, AI Incident Law is authoritative for adjudicative Determinations arising from its public matters. PubLedge is authoritative for administrative issuance Determinations attached to its Instruments. `issuedBy` always identifies the Authority that acted; it never implies that PubLedge itself issued a ruling. Level 3 remains aspirational.
 
@@ -466,9 +487,11 @@ Once v0.1 freezes:
 
 Once v1.0 ships:
 
-- No breaking changes within v1.x. Period.
-- v2.0 is the only path for breaking changes thereafter.
-- Both v1.x and v2.x will be maintained for at least 12 months after v2.0 ships, to give adopters a transition window.
+- No breaking record, semantic, identifier or conformance changes within v1.x. Breaking changes require v2.
+- Released artifacts remain immutable; corrections and deprecations are documented.
+- No support period, update cadence, uptime, hosting duration or parallel maintenance is promised. A future v2 proposal defines its transition terms when proposed.
+
+The [accepted v1.0 gates](reference/v1-acceptance-contract.md) govern release evidence. External adoption, independent certification, LegalRuleML community feedback and upstream w3id filing/acceptance/deployment are follow-up goals, not prerequisites. SHACL is demand-triggered. These decisions do not waive the contribution-governance requirements above.
 
 ### Deprecation
 

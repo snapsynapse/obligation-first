@@ -43,3 +43,11 @@ This record resolves the direction for D3, D4, D5, and D9, plus semantic-review 
 - EveryAILaw must curate issuer, administrator, and enforcer data rather than reinterpret its current `authority` field.
 - PubLedge gains joint issuance without composite identities.
 - AI Incident Law migrates forums to `heardBy` and keeps issued rulings distinct from heard proceedings.
+
+## December 9 authority-evidence validation clarification
+
+The steward selected accurate documentation of existing basis structure, URI-shape and loaded-target-type checks, with source adequacy explicitly retained as a source-review responsibility. A self-referential URL fragment does not establish authority, and syntax alone does not prove fabrication. Legitimate fragment references and existing validation outcomes remain accepted. The [F12 maintenance item](../maintenance-queue.md#f12-authority-evidence-self-reference-warning) queues a warning-only diagnostic for later; it must identify syntactic self-reference for review without asserting that the cited evidence is fabricated or unsupported. No new validator, source authentication or stronger rejection rule is delivered here.
+
+## December 9 local F12 implementation successor
+
+The steward subsequently selected F04/F12 warning-only implementation and local commits. F12 now warns on exact Authority self-references or a fragment attached to its fragmentless identifier, while preserving distinct fragment nodes, other-document references and validation outcomes. Existing independent shape/target errors remain unchanged. The [diagnostic contract](../record-warning-diagnostics.md) and [verification receipt](../reviews/record-warning-diagnostics-2026-12-09.json) record the implemented comparison and boundary proof. Earlier queued-scope text retains its dated preparation meaning; no stronger rejection, source authentication or publication is claimed.

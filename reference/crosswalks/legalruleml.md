@@ -65,7 +65,7 @@ The Term's `@id` is adopter-local and opaque, following the adopter's `.well-kno
 ## Current status of the original questions
 
 <!-- executable-snippet:start id="legalruleml-original-questions" classification="historical" -->
-The shared `of:legalRuleMLEncoding` predicate remains deferred under ROADMAP item 14 until a Term has an authoritative LegalRuleML encoding. The rebut/undercut subtypes landed in v0.2 and are present in the context and Term schema; priority hierarchies remain deferred. The following questions preserve the original discussion, not the current implementation queue. LegalRuleML community feedback remains a separate v1.0 gate.
+The shared `of:legalRuleMLEncoding` predicate remains deferred under ROADMAP item 14 until a Term has an authoritative LegalRuleML encoding. The rebut/undercut subtypes landed in v0.2 and are present in the context and Term schema; priority hierarchies remain deferred. The following questions preserve the original discussion, not the current implementation queue. LegalRuleML community feedback is a post-release goal, not a release prerequisite. G5 still requires a documented review against the pinned standard, exact source sections, worked examples and regression evidence; this wording reconciliation does not complete that semantic review. See [the accepted gates](../v1-acceptance-contract.md).
 
 1. Should Obligation-First formalize a `of:legalRuleMLEncoding` predicate in v0.1 (parallel to `of:executableEncoding`), or defer to v0.2?
 2. LegalRuleML has richer defeasibility constructs than `of:defeats` alone (priority hierarchies, rebut/undercut distinction). Should `of:defeats` carry sub-types, or stay binary?
