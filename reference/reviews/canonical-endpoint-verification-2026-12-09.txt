@@ -1,0 +1,241 @@
+
+> obligation-first@0.6.7 test
+> npm run validate:search && npm run validate:publication-hygiene && npm run validate:lockfile && npm run validate && npm run validate:graphs && npm run validate:adopter-kit && npm run validate:adopter-kit-writers && npm run test:graph-rules && npm run validate:jsonld && npm run test:jsonld && npm run test:continuity && npm run test:hardening && npm run test:migration && npm run report:anchors && npm run validate:naming-profile && npm run validate:published && npm run validate:contracts && npm run validate:hashes
+
+
+> obligation-first@0.6.7 validate:search
+> node scripts/check-search.mjs
+
+check-search: 22 sitemap pages, 0 defects, 0 infrastructure failures
+
+> obligation-first@0.6.7 validate:publication-hygiene
+> node scripts/check-publication-hygiene.mjs
+
+Publication hygiene passed (candidate source): no handoff files.
+
+> obligation-first@0.6.7 validate:lockfile
+> npm ci --dry-run --ignore-scripts --no-audit --no-fund
+
+
+up to date in 136ms
+
+> obligation-first@0.6.7 validate
+> node scripts/validate-examples.mjs
+
+✓ examples/air-canada/records/allegation-misrep.json  (of:Allegation)
+✓ examples/air-canada/records/allegation-reliance.json  (of:Allegation)
+✓ examples/air-canada/records/authority-bccrt.json  (of:Authority)
+✓ examples/air-canada/records/determination-bccrt-149.json  (of:Determination)
+✓ examples/air-canada/records/obligation-reasonable-care.json  (of:Requirement)
+✓ examples/air-canada/records/party-air-canada.json  (of:Party)
+✓ examples/air-canada/records/party-moffatt.json  (of:Party)
+✓ examples/air-canada/records/proceeding-moffatt.json  (of:Proceeding)
+✓ examples/colorado-evolution/records/instrument-co-sb24-205-predecessor.json  (of:Instrument)
+✓ examples/colorado-evolution/records/instrument-co-sb26-189-successor.json  (of:Instrument)
+✓ examples/colorado-sb24-205/records/allegation-co-sb24-205-enforcement-challenge.json  (of:Allegation)
+✓ examples/colorado-sb24-205/records/authority-co-attorney-general.json  (of:Authority)
+✓ examples/colorado-sb24-205/records/authority-co-general-assembly.json  (of:Authority)
+✓ examples/colorado-sb24-205/records/authority-us-co-ai-policy-work-group.json  (of:Authority)
+✓ examples/colorado-sb24-205/records/authority-us-co-federal-district-court.json  (of:Authority)
+✓ examples/colorado-sb24-205/records/determination-co-ag-non-enforcement-statement.json  (of:Determination)
+✓ examples/colorado-sb24-205/records/determination-co-sb24-205-stay-order.json  (of:Determination)
+✓ examples/colorado-sb24-205/records/instrument-co-sb24-205.json  (of:Instrument)
+✓ examples/colorado-sb24-205/records/instrument-co-sb26-189.json  (of:Instrument)
+✓ examples/colorado-sb24-205/records/obligation-reasonable-care.json  (of:Requirement)
+✓ examples/colorado-sb24-205/records/obligation-violation-reparation.json  (of:Reparation)
+✓ examples/colorado-sb24-205/records/proceeding-co-sb24-205-federal-litigation.json  (of:Proceeding)
+✓ examples/colorado-sb24-205/records/term-co-sb24-205-1703-duty-of-care.json  (of:Term)
+✓ examples/eu-ai-act-article-50/records/authority-eu-commission.json  (of:Authority)
+✓ examples/eu-ai-act-article-50/records/authority-eu-parliament-council.json  (of:Authority)
+✓ examples/eu-ai-act-article-50/records/instrument-eu-ai-act.json  (of:Instrument)
+✓ examples/eu-ai-act-article-50/records/instrument-eu-art50-cop.json  (of:Instrument)
+✓ examples/eu-ai-act-article-50/records/instrument-eu-art50-guidelines.json  (of:Instrument)
+✓ examples/eu-ai-act-article-50/records/obligation-deployer-disclose-ai-interaction.json  (of:Requirement)
+✓ examples/eu-ai-act-article-50/records/obligation-disclose-ai-generated-text.json  (of:Requirement)
+✓ examples/eu-ai-act-article-50/records/obligation-disclose-emotion-biometric.json  (of:Requirement)
+✓ examples/eu-ai-act-article-50/records/obligation-label-deepfake-content.json  (of:Requirement)
+✓ examples/eu-ai-act-article-50/records/obligation-mark-synthetic-content.json  (of:Requirement)
+✓ examples/eu-ai-act-article-50/records/obligation-provider-design-for-disclosure.json  (of:Requirement)
+✓ examples/eu-ai-act-article-50/records/term-art-50-1.json  (of:Term)
+✓ examples/eu-ai-act-article-50/records/term-art-50-2.json  (of:Term)
+✓ examples/eu-ai-act-article-50/records/term-art-50-3.json  (of:Term)
+✓ examples/eu-ai-act-article-50/records/term-art-50-4.json  (of:Term)
+✓ examples/eu-ai-act-article-50/records/term-art-50-5.json  (of:Term)
+✓ examples/eu-ai-act-article-50/records/term-guidelines-4-2-1-para69.json  (of:Term)
+✓ examples/eu-ai-act-article-50/records/term-guidelines-section-3-chatbot-disclosure.json  (of:Term)
+✓ examples/eu-ai-act-article-50/records/term-guidelines-section-5-emotion-biometric.json  (of:Term)
+✓ examples/eu-ai-act-article-50/records/term-guidelines-section-6-deepfakes.json  (of:Term)
+✓ examples/eu-ai-act-article-50/records/term-guidelines-section-7-ai-text.json  (of:Term)
+✓ examples/eu-ai-act-article-50/records/term-recital-132.json  (of:Term)
+✓ examples/eu-ai-act-article-50/records/term-recital-133.json  (of:Term)
+✓ examples/eu-ai-act-article-50/records/term-recital-134.json  (of:Term)
+✓ examples/eu-ai-act-article-50/records/term-recital-135.json  (of:Term)
+✓ examples/eu-ai-act-article-50/records/term-recital-136.json  (of:Term)
+✓ examples/migration-v0.5-v0.6/input/category.json  (of:ObligationCategory)
+✓ examples/migration-v0.5-v0.6/input/deprecated-obligation.json  (of:Requirement)
+✓ examples/migration-v0.5-v0.6/input/obligation.json  (of:Requirement)
+✓ examples/migration-v0.5-v0.6/input/proceeding.json  (of:Proceeding)
+✓ examples/migration-v0.5-v0.6/input/term.json  (of:Term)
+✓ examples/migration-v0.5-v0.6/output/category.json  (of:ObligationCategory)
+✓ examples/migration-v0.5-v0.6/output/deprecated-obligation.json  (of:Tombstone)
+✓ examples/migration-v0.5-v0.6/output/obligation.json  (of:Requirement)
+✓ examples/migration-v0.5-v0.6/output/proceeding.json  (of:Proceeding)
+✓ examples/migration-v0.5-v0.6/output/term.json  (of:Term)
+✓ examples/publedge-jia-utah-72/records/authority-us-ut-oaip.json  (of:Authority)
+✓ examples/publedge-jia-utah-72/records/instrument-us-ut-oaip-jia-2026-001.json  (of:Instrument)
+✓ examples/publedge-jia-utah-72/records/obligation-us-ut-oaip-jia-2026-001-display-disclosure.json  (of:Requirement)
+✓ examples/publedge-jia-utah-72/records/term-us-ut-oaip-jia-2026-001-1.json  (of:Term)
+
+63/63 valid
+
+> obligation-first@0.6.7 validate:graphs
+> node scripts/validate-example-graphs.mjs
+
+✓ examples/air-canada/records (8 records)
+✓ examples/colorado-evolution/records (2 records)
+✓ examples/colorado-sb24-205/records (13 records)
+✓ examples/eu-ai-act-article-50/records (26 records)
+✓ examples/publedge-jia-utah-72/records (4 records)
+
+5/5 record sets semantically valid
+
+> obligation-first@0.6.7 validate:adopter-kit
+> node scripts/validate-adopter-records.mjs
+
+fatal: not a git repository (or any of the parent directories): .git
+Obligation-First validator v0.6.7 (unknown, unknown)
+✓ examples/air-canada/records (8 records)
+✓ examples/colorado-evolution/records (2 records)
+✓ examples/colorado-sb24-205/records (13 records)
+✓ examples/eu-ai-act-article-50/records (26 records)
+✓ examples/publedge-jia-utah-72/records (4 records)
+
+53 record(s) checked
+
+> obligation-first@0.6.7 validate:adopter-kit-writers
+> node scripts/test-adopter-kit-writers.mjs
+
+Adopter-kit writer helpers are clean-export safe.
+
+> obligation-first@0.6.7 test:graph-rules
+> node scripts/test-graph-rule-mutations.mjs
+
+28/28 graph diagnostics covered by paired valid/invalid mutations across shared, example, and adopter paths.
+Legacy hearing/directional inverse boundaries: 69 real-schema fixtures passed across shared, adopter and example graph paths; hearing JSON-LD round trips preserved.
+
+> obligation-first@0.6.7 validate:jsonld
+> node scripts/validate-jsonld-roundtrip.mjs
+
+✓ examples/air-canada/records (8 records)
+✓ examples/colorado-evolution/records (2 records)
+✓ examples/colorado-sb24-205/records (13 records)
+✓ examples/eu-ai-act-article-50/records (26 records)
+✓ examples/publedge-jia-utah-72/records (4 records)
+
+53 JSON-LD record(s) expanded and round-tripped
+
+> obligation-first@0.6.7 test:jsonld
+> node scripts/test-jsonld-roundtrip.mjs
+
+JSON-LD exact-IRI, extension, remapping, remote-context, Tombstone, and round-trip checks passed.
+
+> obligation-first@0.6.7 test:continuity
+> node scripts/test-identifier-continuity.mjs
+
+Identifier continuity removal, type, Tombstone, duplicate-state, and replacement checks passed.
+Identifier continuity/HTTP boundaries: 57 fixtures and CLI controls passed (no network).
+
+> obligation-first@0.6.7 test:hardening
+> node scripts/test-hardening-regressions.mjs
+
+Hardening regression checks passed.
+Source projection fresh: fixture (1 artifacts)
+Semantic federation retarget, provenance, entity-conflict, required-comparison coverage, and stale-source mutations rejected.
+Record warning boundaries passed (45 cases; scoped JSON-LD, authority references, structured diagnostics and unchanged CLI outcomes).
+Conformance: 57 boundary fixtures and CLI exit checks passed.
+Lifecycle relationship regressions passed (target correspondence, pure repeal, proposed/enacted transition, required coverage and uncertainty).
+Independent relation coverage: 49 top-level and 3 nested predicates, 11 justified exclusions; omitted/new relation mutations rejected.
+Scope contract evals passed: 26 seeded mutations; schema-derived path coverage, legacy compatibility, CLI failure and writer protection verified.
+Qualified-time synthetic checks passed (60).
+Implementation-status checks passed (baseline plus 26 drift mutations).
+Federation reconciliation rejects edge, freshness, compatibility, deployment, boundary, and review-due mutations without repeat alerts.
+F13 target/rule inventory passed: 136 terms, unknown paths rejected.
+Adopter admission boundary regressions passed (14 invalid reports and 6 process cases).
+Adopter CLI aggregate-export hint passed: bare and records/ layouts diagnosed, typed index.json and record directories unaffected.
+Fingerprint regressions passed (13 nested mutations and 8 owner-evidence mutations; exact paths, digests and unknown states retained).
+Causal date regressions passed (filing/decision, vacating/decision, future evidence, lapsed sunset; precision and retrospective limits retained).
+Consumer traversal regressions passed (three journeys; retargeting, missing/conflicted/inferred evidence and draft boundaries; EV02 answer contract with 16 meaning-strengthening controls, including a draft-created duty and source provenance).
+Consumer report regressions passed (34 controls; deterministic inputs, safe field differences, stale-success rejection, output aliases and uncertainty preservation).
+Relationship migration checks passed (53 cases; committed baseline, exact transition, receipt and owner admission).
+PubLedge unissued-proposal issuer withdrawal passed (24 cases; exact removal, owner receipt, immutable predecessor and source evidence).
+EAL Malta derived-retirement adapter regressions passed.
+EAL source-category withdrawal adapter regressions passed.
+EAL source-role correction adapter regressions passed.
+EAL Italy authority derived-retirement regressions passed.
+Admission base regressions passed: PR, push, explicit manual, scheduled owner transitions, sibling isolation, missing/self/unavailable/divergent bases.
+Source-meaning scorer tests passed; synthetic control outputs are not an evaluation result.
+Term boundary tests passed: declared intersections/exclusions, locator drift, partial dates, parent identity and draft state; applicability stays unknown.
+Release metadata regressions passed (identity, calendar dates, bundle parity, no invalid output).
+Core gate regressions passed (search defect blocks canonical test and Pages dependency chain).
+Synced version 0.6.7 and date 2026-09-13 across 18 files.
+Synced version 0.6.7 and date 2026-09-13 across 18 files.
+Synced version 0.6.7 and date 2026-09-13 across 18 files.
+Synced version 0.6.7 and date 2026-09-13 across 18 files.
+Synced version 0.6.7 and date 2026-09-13 across 18 files.
+Synced version 0.6.7 and date 2026-09-13 across 18 files.
+Synced version 0.6.7 and date 2026-09-13 across 18 files.
+Synced version 0.7.0 and date 2026-10-01 across 18 files.
+version sync tests passed: patch/minor, dates, status mirror, markers, drift, idempotence, and historical immutability
+Executable documentation example checks passed (baseline plus 5 drift mutations).
+Frozen source-meaning initial/final replay integrity checks passed.
+Hosted-artifact verifier regressions passed (good bytes, digest, inventory, network, MIME, redirects, size, and source tag/revision evidence).
+Complete endpoint verification: 51 boundary cases passed across 108 canonical routes, plus CLI controls (synthetic GETs only).
+Colorado evolution companion and preserved historical record bytes passed.
+Delayed/conditional replacement boundaries: 41 cases passed (real schemas, unchanged lifecycle guard, scoped Colorado dates, conditional unknown/conflicted evidence; no source refresh).
+Publication hygiene regressions passed (source archives, ignored queues, tracked handoffs, staged vs unstaged deletion).
+RUML example passed with 10 schema, reference, pinning and meaning-preservation negative controls.
+
+> obligation-first@0.6.7 test:migration
+> node scripts/test-v0.6-migration.mjs
+
+v0.5 to v0.6 migration fixture and property checks passed (5 records, 6 rules).
+
+> obligation-first@0.6.7 report:anchors
+> node scripts/report-anchor-graph.mjs
+
+Anchor graph report
+Records scanned: 53
+Records with anchors field: 9
+Records with populated anchors: 9
+Anchors: 13
+Resolved locally: 11
+Unresolved external: 2
+Cross-host anchors: 2
+
+Edges by host:
+- obligationfirst.org -> everyailaw.com: 2
+- obligationfirst.org -> obligationfirst.org: 11
+
+Unresolved anchors:
+- examples/publedge-jia-utah-72/records/obligation-us-ut-oaip-jia-2026-001-display-disclosure.json -> https://everyailaw.com/obligation-category/transparency.json
+- examples/publedge-jia-utah-72/records/term-us-ut-oaip-jia-2026-001-1.json -> https://everyailaw.com/term/utah-sb149-chatbot-disclosure.json
+
+> obligation-first@0.6.7 validate:naming-profile
+> node scripts/validate-naming-profile.mjs
+
+Naming profile schema, worked profiles, and manifests are valid.
+
+> obligation-first@0.6.7 validate:published
+> node scripts/validate-published-artifacts.mjs
+
+Published artifact mirror matches schema/ and examples/.
+
+> obligation-first@0.6.7 validate:contracts
+> node scripts/validate-repo-contracts.mjs
+
+Repo URL, context, and endpoint contracts are valid.
+
+> obligation-first@0.6.7 validate:hashes
+> node scripts/validate-hashes.mjs
+
+Content hashes are valid.

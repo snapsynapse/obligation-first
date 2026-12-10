@@ -76,6 +76,10 @@ export async function releaseArtifactInventory(root, version) {
 export async function publicProbeInventory(root, version) {
   return [
     ...await coreEndpointInventory(root),
+    `${SITE}/v1/`,
+    `${SITE}/v1/schema/`,
+    `${SITE}/v1/vocabulary/`,
+    `${SITE}/v1/vocabulary/terms.json`,
     `${SITE}/llms.txt`,
     `${SITE}/agents.json`,
     `${SITE}/sitemap.xml`,
