@@ -49,3 +49,7 @@ dist/
 build/
 .venv/
 venv/
+
+# --- baseline additions (automated audit 2026-12-10) ---
+.vercel/
+working/
