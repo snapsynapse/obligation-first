@@ -242,8 +242,8 @@ function validateReference({ from, field, targetId, expectedType, byId, fail, re
   return target;
 }
 
-export function validateRecordGraphDetailed(entries) {
-  const failures = causalDateDiagnostics(entries);
+export function validateRecordGraphDetailed(entries, { asOf } = {}) {
+  const failures = causalDateDiagnostics(entries, asOf);
   const byId = new Map();
   const fail = (code, message, details = {}) => failures.push({ code, message, ...details });
 
@@ -629,8 +629,8 @@ export function validateRecordGraphDetailed(entries) {
   return failures;
 }
 
-export function validateRecordGraph(entries) {
-  return validateRecordGraphDetailed(entries).map(formatGraphDiagnostic);
+export function validateRecordGraph(entries, options) {
+  return validateRecordGraphDetailed(entries, options).map(formatGraphDiagnostic);
 }
 
 async function cleanDir(dir, shouldClean) {

@@ -125,12 +125,12 @@ async function checkManifest(profileFile, profileBytes, failures) {
 
 // Reuse the worked-profile rules for adopter-supplied profiles without copying
 // files into this repository's examples directory.
-export async function validateNamingProfileDocument(profile, file = "profile") {
+export async function validateNamingProfileDocument(profile, file = "profile", { schemaRoot = repoRoot } = {}) {
   const ajv = new Ajv2020({ strict: false, allErrors: true });
   addFormats(ajv);
-  const common = JSON.parse(await readFile(commonSchemaPath, "utf8"));
+  const common = JSON.parse(await readFile(path.join(schemaRoot, "schema/common.schema.json"), "utf8"));
   ajv.addSchema(common, common.$id);
-  const validate = ajv.compile(JSON.parse(await readFile(schemaPath, "utf8")));
+  const validate = ajv.compile(JSON.parse(await readFile(path.join(schemaRoot, "schema/naming-profile.schema.json"), "utf8")));
   const failures = [];
   if (!validate(profile)) {
     for (const error of validate.errors) failures.push(`${file}: ${error.instancePath || "/"} ${error.message}`);

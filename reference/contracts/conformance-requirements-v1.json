@@ -1,0 +1,666 @@
+{
+  "version": "1.0.0",
+  "scope": "Explicit local checks plus manual source review; v1-candidate requires all accepted gates. This inventory does not claim every protocol rule has automated coverage.",
+  "requirements": [
+    {
+      "id": "CF-INVENTORY",
+      "check": "inventory",
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "released-reference",
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "automated",
+      "source": {
+        "path": "PROTOCOL.md",
+        "section": "Conformance levels",
+        "pointer": null
+      },
+      "fixtures": [
+        "export-valid",
+        "export-shape",
+        "export-graph",
+        "export-naming",
+        "export-jsonld",
+        "export-parity",
+        "export-warning",
+        "export-level3",
+        "export-level3-missing"
+      ]
+    },
+    {
+      "id": "CF-PROFILE",
+      "check": "profile",
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "released-reference",
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "automated",
+      "source": {
+        "path": "PROTOCOL.md",
+        "section": "Conformance levels",
+        "pointer": null
+      },
+      "fixtures": [
+        "export-valid",
+        "export-shape",
+        "export-graph",
+        "export-naming",
+        "export-jsonld",
+        "export-parity",
+        "export-warning",
+        "export-level3",
+        "export-level3-missing"
+      ]
+    },
+    {
+      "id": "CF-RECORD-NAMING",
+      "check": "record-naming",
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "released-reference",
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "automated",
+      "source": {
+        "path": "PROTOCOL.md",
+        "section": "Conformance levels",
+        "pointer": null
+      },
+      "fixtures": [
+        "export-valid",
+        "export-shape",
+        "export-graph",
+        "export-naming",
+        "export-jsonld",
+        "export-parity",
+        "export-warning",
+        "export-level3",
+        "export-level3-missing"
+      ]
+    },
+    {
+      "id": "CF-SHAPE",
+      "check": "shape",
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "released-reference",
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "automated",
+      "source": {
+        "path": "PROTOCOL.md",
+        "section": "Conformance levels",
+        "pointer": null
+      },
+      "fixtures": [
+        "export-valid",
+        "export-shape",
+        "export-graph",
+        "export-naming",
+        "export-jsonld",
+        "export-parity",
+        "export-warning",
+        "export-level3",
+        "export-level3-missing"
+      ]
+    },
+    {
+      "id": "CF-GRAPH",
+      "check": "graph",
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "released-reference",
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "automated",
+      "source": {
+        "path": "PROTOCOL.md",
+        "section": "Conformance levels",
+        "pointer": null
+      },
+      "fixtures": [
+        "graph/OF-TIME-FUTURE-EVIDENCE/positive",
+        "graph/OF-TIME-FUTURE-EVIDENCE/negative",
+        "graph/OF-TIME-DECISION-BEFORE-FILING/positive",
+        "graph/OF-TIME-DECISION-BEFORE-FILING/negative",
+        "graph/OF-TIME-VACATES-BEFORE-DECISION/positive",
+        "graph/OF-TIME-VACATES-BEFORE-DECISION/negative",
+        "graph/OF-TIME-SUNSET-OPERATIVE/positive",
+        "graph/OF-TIME-SUNSET-OPERATIVE/negative",
+        "graph/OF-GRAPH-MISSING-ID/positive",
+        "graph/OF-GRAPH-MISSING-ID/negative",
+        "graph/OF-GRAPH-DUPLICATE-ID/positive",
+        "graph/OF-GRAPH-DUPLICATE-ID/negative",
+        "graph/OF-GRAPH-MISSING-LOCAL-REFERENCE/positive",
+        "graph/OF-GRAPH-MISSING-LOCAL-REFERENCE/negative",
+        "graph/OF-GRAPH-WRONG-REFERENCE-TYPE/positive",
+        "graph/OF-GRAPH-WRONG-REFERENCE-TYPE/negative",
+        "graph/OF-GRAPH-INVALID-FIELD-DOMAIN/positive",
+        "graph/OF-GRAPH-INVALID-FIELD-DOMAIN/negative",
+        "graph/OF-GRAPH-HAS-TERM-INVERSE/positive",
+        "graph/OF-GRAPH-HAS-TERM-INVERSE/negative",
+        "graph/OF-GRAPH-CREATES-INVERSE/positive",
+        "graph/OF-GRAPH-CREATES-INVERSE/negative",
+        "graph/OF-GRAPH-RECOGNIZES-INVERSE/positive",
+        "graph/OF-GRAPH-RECOGNIZES-INVERSE/negative",
+        "graph/OF-GRAPH-IMPOSES-INVERSE/positive",
+        "graph/OF-GRAPH-IMPOSES-INVERSE/negative",
+        "graph/OF-GRAPH-SELF-TRIGGER/positive",
+        "graph/OF-GRAPH-SELF-TRIGGER/negative",
+        "graph/OF-GRAPH-CATEGORY-EXACT-MATCH/positive",
+        "graph/OF-GRAPH-CATEGORY-EXACT-MATCH/negative",
+        "graph/OF-GRAPH-DUPLICATE-RELATION-ALIAS/positive",
+        "graph/OF-GRAPH-DUPLICATE-RELATION-ALIAS/negative",
+        "graph/OF-GRAPH-ISSUED-DETERMINATION-DECIDES/positive",
+        "graph/OF-GRAPH-ISSUED-DETERMINATION-DECIDES/negative",
+        "graph/OF-GRAPH-ISSUED-DETERMINATION-TARGET/positive",
+        "graph/OF-GRAPH-ISSUED-DETERMINATION-TARGET/negative",
+        "graph/OF-GRAPH-ADJUDICATIVE-DETERMINATION-DECIDES/positive",
+        "graph/OF-GRAPH-ADJUDICATIVE-DETERMINATION-DECIDES/negative",
+        "graph/OF-GRAPH-WOULD-SUPERSEDE-LIFECYCLE/positive",
+        "graph/OF-GRAPH-WOULD-SUPERSEDE-LIFECYCLE/negative",
+        "graph/OF-GRAPH-FUTURE-ENFORCEMENT/positive",
+        "graph/OF-GRAPH-FUTURE-ENFORCEMENT/negative",
+        "graph/OF-GRAPH-VOLUNTARY-ENFORCEMENT-BASIS/positive",
+        "graph/OF-GRAPH-VOLUNTARY-ENFORCEMENT-BASIS/negative",
+        "graph/OF-GRAPH-INACTIVE-ENFORCEMENT/positive",
+        "graph/OF-GRAPH-INACTIVE-ENFORCEMENT/negative",
+        "graph/OF-GRAPH-FUTURE-OPERATIVE/positive",
+        "graph/OF-GRAPH-FUTURE-OPERATIVE/negative",
+        "graph/OF-GRAPH-PROCEEDING-DETERMINATION-SCOPE/positive",
+        "graph/OF-GRAPH-PROCEEDING-DETERMINATION-SCOPE/negative",
+        "graph/OF-GRAPH-CONSTRAINED-ENFORCEMENT-EVIDENCE/positive",
+        "graph/OF-GRAPH-CONSTRAINED-ENFORCEMENT-EVIDENCE/negative",
+        "graph/OF-GRAPH-VACATED-DETERMINATION-RELATION/positive",
+        "graph/OF-GRAPH-VACATED-DETERMINATION-RELATION/negative",
+        "graph/OF-GRAPH-DEFEASIBILITY-CYCLE/positive",
+        "graph/OF-GRAPH-DEFEASIBILITY-CYCLE/negative"
+      ]
+    },
+    {
+      "id": "CF-JSONLD",
+      "check": "jsonld",
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "released-reference",
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "automated",
+      "source": {
+        "path": "PROTOCOL.md",
+        "section": "Conformance levels",
+        "pointer": null
+      },
+      "fixtures": [
+        "export-valid",
+        "export-shape",
+        "export-graph",
+        "export-naming",
+        "export-jsonld",
+        "export-parity",
+        "export-warning",
+        "export-level3",
+        "export-level3-missing"
+      ]
+    },
+    {
+      "id": "CF-EXPORT-PARITY",
+      "check": "export-parity",
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "released-reference",
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "automated",
+      "source": {
+        "path": "PROTOCOL.md",
+        "section": "Conformance levels",
+        "pointer": null
+      },
+      "fixtures": [
+        "export-valid",
+        "export-shape",
+        "export-graph",
+        "export-naming",
+        "export-jsonld",
+        "export-parity",
+        "export-warning",
+        "export-level3",
+        "export-level3-missing"
+      ]
+    },
+    {
+      "id": "CF-IDENTIFIER-CONTINUITY",
+      "check": "identifier-continuity",
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "released-reference",
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "automated",
+      "source": {
+        "path": "PROTOCOL.md",
+        "section": "Conformance levels",
+        "pointer": null
+      },
+      "fixtures": [
+        "export-valid",
+        "export-shape",
+        "export-graph",
+        "export-naming",
+        "export-jsonld",
+        "export-parity",
+        "export-warning",
+        "export-level3",
+        "export-level3-missing"
+      ]
+    },
+    {
+      "id": "CF-LEVEL3",
+      "check": "level3",
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "released-reference",
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "automated",
+      "source": {
+        "path": "PROTOCOL.md",
+        "section": "Conformance levels",
+        "pointer": null
+      },
+      "fixtures": [
+        "export-valid",
+        "export-shape",
+        "export-graph",
+        "export-naming",
+        "export-jsonld",
+        "export-parity",
+        "export-warning",
+        "export-level3",
+        "export-level3-missing"
+      ]
+    },
+    {
+      "id": "MR-SOURCE",
+      "check": null,
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "released-reference",
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "manual",
+      "source": {
+        "path": "PROTOCOL.md",
+        "section": "Authority and source interface",
+        "pointer": null
+      },
+      "fixtures": []
+    },
+    {
+      "id": "MR-LEVEL3",
+      "check": null,
+      "levels": [
+        3
+      ],
+      "profiles": [
+        "released-reference",
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "manual",
+      "source": {
+        "path": "PROTOCOL.md",
+        "section": "Conformance levels",
+        "pointer": null
+      },
+      "fixtures": []
+    },
+    {
+      "id": "G1",
+      "check": null,
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "manual",
+      "source": {
+        "path": "reference/v1-acceptance-contract.md",
+        "section": "G1",
+        "pointer": null
+      },
+      "fixtures": []
+    },
+    {
+      "id": "G2",
+      "check": null,
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "manual",
+      "source": {
+        "path": "reference/v1-acceptance-contract.md",
+        "section": "G2",
+        "pointer": null
+      },
+      "fixtures": []
+    },
+    {
+      "id": "G3",
+      "check": null,
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "manual",
+      "source": {
+        "path": "reference/v1-acceptance-contract.md",
+        "section": "G3",
+        "pointer": null
+      },
+      "fixtures": []
+    },
+    {
+      "id": "G4",
+      "check": null,
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "manual",
+      "source": {
+        "path": "reference/v1-acceptance-contract.md",
+        "section": "G4",
+        "pointer": null
+      },
+      "fixtures": []
+    },
+    {
+      "id": "G5",
+      "check": null,
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "manual",
+      "source": {
+        "path": "reference/v1-acceptance-contract.md",
+        "section": "G5",
+        "pointer": null
+      },
+      "fixtures": []
+    },
+    {
+      "id": "G6",
+      "check": null,
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "manual",
+      "source": {
+        "path": "reference/v1-acceptance-contract.md",
+        "section": "G6",
+        "pointer": null
+      },
+      "fixtures": []
+    },
+    {
+      "id": "G7",
+      "check": null,
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "manual",
+      "source": {
+        "path": "reference/v1-acceptance-contract.md",
+        "section": "G7",
+        "pointer": null
+      },
+      "fixtures": []
+    },
+    {
+      "id": "G8",
+      "check": null,
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "manual",
+      "source": {
+        "path": "reference/v1-acceptance-contract.md",
+        "section": "G8",
+        "pointer": null
+      },
+      "fixtures": []
+    },
+    {
+      "id": "RUN-SNAPSHOT",
+      "check": null,
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "released-reference",
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "automated",
+      "source": {
+        "path": "reference/contracts/conformance-report-v1.md",
+        "section": "RUN-SNAPSHOT",
+        "pointer": null
+      },
+      "fixtures": [
+        "export-valid"
+      ]
+    },
+    {
+      "id": "RUN-SOURCE-IDENTITY",
+      "check": null,
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "released-reference",
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "automated",
+      "source": {
+        "path": "reference/contracts/conformance-report-v1.md",
+        "section": "RUN-SOURCE-IDENTITY",
+        "pointer": null
+      },
+      "fixtures": [
+        "export-valid"
+      ]
+    },
+    {
+      "id": "RUN-FIXTURE-COVERAGE",
+      "check": null,
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "released-reference",
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "automated",
+      "source": {
+        "path": "reference/contracts/conformance-report-v1.md",
+        "section": "RUN-FIXTURE-COVERAGE",
+        "pointer": null
+      },
+      "fixtures": [
+        "export-valid"
+      ]
+    },
+    {
+      "id": "RUN-OFFLINE",
+      "check": null,
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "released-reference",
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "automated",
+      "source": {
+        "path": "reference/contracts/conformance-report-v1.md",
+        "section": "RUN-OFFLINE",
+        "pointer": null
+      },
+      "fixtures": [
+        "export-valid"
+      ]
+    },
+    {
+      "id": "RUN-DEPENDENCIES",
+      "check": null,
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "released-reference",
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "automated",
+      "source": {
+        "path": "reference/contracts/conformance-report-v1.md",
+        "section": "RUN-DEPENDENCIES",
+        "pointer": null
+      },
+      "fixtures": [
+        "export-valid"
+      ]
+    },
+    {
+      "id": "RUN-COMPONENTS",
+      "check": null,
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "released-reference",
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "optional",
+      "source": {
+        "path": "reference/contracts/conformance-report-v1.md",
+        "section": "RUN-COMPONENTS",
+        "pointer": null
+      },
+      "fixtures": [
+        "export-valid"
+      ]
+    },
+    {
+      "id": "MR-NORMATIVE-GAPS",
+      "check": null,
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "released-reference",
+        "v1-candidate"
+      ],
+      "severity": "error",
+      "mode": "manual",
+      "source": {
+        "path": "reference/v1-acceptance-contract.md",
+        "section": "G4: Validation coverage without a SHACL dependency",
+        "pointer": null
+      },
+      "fixtures": []
+    }
+  ]
+}

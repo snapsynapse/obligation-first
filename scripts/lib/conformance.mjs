@@ -51,7 +51,7 @@ async function loadSurface(dir) {
 }
 
 /** Local deterministic checks only. No network, publication, or legal attestation. */
-export async function validateConformance(config, { baseDir = process.cwd() } = {}) {
+export async function validateConformance(config, { baseDir = process.cwd(), specRoot = repoRoot, evaluationAsOf } = {}) {
   const checks = CONFORMANCE_CHECKS.map(name => ({ name, status: 'not-run', failures: [] }));
   const result = { checks, failures: [], warnings: [], recordCount: 0 };
   const run = async (name, action) => {
@@ -153,10 +153,10 @@ export async function validateConformance(config, { baseDir = process.cwd() } = 
   const allSurfaces = [...aggregate, ...flat, ...deprecated, ...companion];
   result.recordCount = entries.length;
   await run('profile', async () => {
-    const failures = await validateNamingProfileDocument(profile, config.profile);
+    const failures = await validateNamingProfileDocument(profile, config.profile, { schemaRoot: specRoot });
     const declaration = typeof profile.appliesTo === 'string' && profile.appliesTo.match(/^obligation-first\s+(.+)$/i);
     const parsedRange = declaration && range(declaration[1]);
-    const version = parseVersion((await json(path.join(repoRoot, 'package.json'))).version);
+    const version = parseVersion((await json(path.join(specRoot, 'package.json'))).version);
     if (!parsedRange || !parsedRange.test(version)) failures.push('profile appliesTo is invalid or excludes this validator version');
     if (text(config.profileManifest)) {
       const raw = await readFile(resolve(config.profileManifest), 'utf8');
@@ -186,11 +186,11 @@ export async function validateConformance(config, { baseDir = process.cwd() } = 
     }
     return failures;
   });
-  const schemas = await loadSchemas(path.join(repoRoot, 'schema'));
+  const schemas = await loadSchemas(path.join(specRoot, 'schema'));
   await run('shape', async () => validateRecordShapes(allSurfaces, schemas).map(item => `${item.entry.rel}: ${item.message} ${JSON.stringify(item.errors)}`));
-  await run('graph', async () => validateRecordGraph(entries));
+  await run('graph', async () => validateRecordGraph(entries, { asOf: evaluationAsOf }));
   await run('jsonld', async () => {
-    const output = await validateJsonLdRecordsDetailed(allSurfaces, { contextDocument: await json(path.join(repoRoot, 'schema/context.jsonld')) });
+    const output = await validateJsonLdRecordsDetailed(allSurfaces, { contextDocument: await json(path.join(specRoot, 'schema/context.jsonld')) });
     const seen = new Set();
     result.warnings = output.warnings.filter(warning => { const key = JSON.stringify(warning); if (seen.has(key)) return false; seen.add(key); return true; });
     return output.failures.map(item => `[${item.code}] ${item.message}`);
