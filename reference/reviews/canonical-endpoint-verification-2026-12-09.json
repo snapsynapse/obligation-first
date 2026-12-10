@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "scope": "F09 complete canonical endpoint verification, explicit MIME/content/bytes and boundary fixtures",
+  "date": "2026-12-09",
+  "base_revision": "2be748e7996395265346871351bd0051431489a6",
+  "candidate_mode": "git archive of base plus explicit file overlays; no Git metadata; reused installed dependencies",
+  "node": "v26.14.0",
+  "npm": "11.21.3",
+  "files_sha256": {
+    "scripts/lib/hosted-artifact-verifier.mjs": "c6dc322c5f1a7a49b824887b1fb5d1d8fe0e0daaf2fb1c63bfc23290b4883935",
+    "scripts/lib/contract-inventory.mjs": "583894bc98258e56e96c418ea6a5cc9e17fe17cb5a7ae333863f323a89ce7798",
+    "scripts/lib/endpoint-verifier.mjs": "4b4192a625db622da4ba306d96ad2e7db72c6ca2776032cdbed14c0426ed1d3c",
+    "scripts/probe-public-endpoints.mjs": "77825391d0d013de1cf56f8277dd8a74f6d30af9eb3be73dfae978867e89b396",
+    "scripts/test-endpoint-verifier.mjs": "fa4170892981dc939545a26617ebc08637c49d0b75ab5d3ac4fcb2358cfc4d7b",
+    "scripts/test-hardening-regressions.mjs": "8bd4fb6dc5aa27e0a26135656ac27a5501fdaaac02ec733e7d735aede358006d",
+    "reference/canonical-endpoint-verification.md": "be7f6cfeff799b6a01f5f528899cf9ce8a39c47aa5229623d34b40d2355f8d0e"
+  },
+  "unchanged_publication_and_workflow_sha256": {
+    ".github/workflows/test.yml": "d1c4e77abfefa781314052f0f4f22e0c2398ca0466f23235da746868048862f4",
+    "docs/releases/v0.6.7/manifest.json": "feb4441269ff2252016ddb6d7d6dd98221ce0ea1fa8438bc2ffcd312cbf047a3",
+    "docs/releases/v0.6.7/sha256.txt": "94a786237caeeb35cca342fb62b8635f42502ba044b4e8818b8262dd64563815",
+    "package.json": "b9f51123fbd942ca0342766ee7f86d7e54dca252d76e33ca1a86d3f7cf527b52",
+    "package-lock.json": "b715e3a9f452ae74233bb81daf798eab4987683a7162023b5297d3a0edeafe13",
+    "schema/context.jsonld": "d2655e0de009ea6f32e227efb2ab1793e593619f3ade3e6987a36e40724bc27e",
+    "docs/v1/index.html": "67258ecb475fbacc141bb7472a042e7ae89d038c39f4d6b9a385bfd039d3c3df",
+    "docs/v1/schema/index.html": "f1f49f25b9ca0072145abed75cb634c7548dbd785a7a810a3b4c64a81b3a5b4d",
+    "docs/v1/vocabulary/index.html": "eb2eab56ae03dd8c02f3fe0e91b64b9b47ba194b6e551f3736f2ebbab30e3d93",
+    "docs/v1/vocabulary/terms.json": "ca29be2b1dd3914ef4fb97b9569624775de3bd3fac0a74f081d565ef03e6ca38"
+  },
+  "checks": [
+    {
+      "command": "node scripts/test-hosted-artifact-verifier.mjs",
+      "exit_code": 0,
+      "scope": "existing bounded GET/digest/redirect and immutable source-tag/revision regressions"
+    },
+    {
+      "command": "node scripts/test-endpoint-verifier.mjs",
+      "exit_code": 0,
+      "boundary_cases": 51,
+      "canonical_routes": 108,
+      "scope": "synthetic complete local/immutable responses; route/MIME/content/byte failures, inventories, redirect/network/bounds controls and CLI usage/list paths"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "scope": "exact implementation-only candidate; full existing gate including prior F04-F08 fixtures, publication hygiene, mirrors, contracts and hashes"
+    }
+  ],
+  "log": "canonical-endpoint-verification-2026-12-09.txt",
+  "log_sha256": "68c7d2cf7d5caf4a8c35fcaf07ff030e69845627776fab10ec584c8ab4579094",
+  "outcome": "Complete canonical route inventory verified with bounded GETs, explicit MIME and expected content, and exact artifact bytes; local-checkout versus immutable tag/revision evidence stays distinct; existing hosted verifier helpers reused",
+  "limitations": [
+    "All endpoint/source responses in tests are synthetic; no live endpoint or GitHub source acceptance run occurred",
+    "Deployment provenance, browser/accessibility, upstream w3id availability and full repository-release artifact acceptance are separate claims",
+    "No workflow change or dispatch, remote configuration, publication, release preparation, deployment or owner mutation occurred",
+    "No fresh Node 20 CI run or clean-install onboarding; source archive emits the existing Git identity diagnostic while the suite completes with exit 0",
+    "Earlier uncommitted protocol/review edits are excluded; their known v0.6.7 protocol digest mismatch remains in the working tree",
+    "No release-pinned artifact, schema, context, served artifact or historical release package changed"
+  ]
+}

@@ -5,7 +5,7 @@ import path from "node:path";
 const SHA256 = /^[a-f0-9]{64}$/;
 const COMMIT = /^[a-f0-9]{40}$/;
 const REDIRECT_STATUS = new Set([301, 302, 303, 307, 308]);
-const DEFAULT_LIMITS = Object.freeze({ timeoutMs: 20_000, maxBytes: 2 * 1024 * 1024, maxRedirects: 3 });
+export const DEFAULT_LIMITS = Object.freeze({ timeoutMs: 20_000, maxBytes: 2 * 1024 * 1024, maxRedirects: 3 });
 
 function issue(code, detail) {
   return { code, detail };
@@ -53,7 +53,7 @@ function isSafeArtifactPath(value) {
     && !value.includes("\\");
 }
 
-function exactInventoryErrors(manifest, expectedInventory) {
+export function exactInventoryErrors(manifest, expectedInventory) {
   const errors = [];
   const actual = Array.isArray(manifest.artifacts) ? manifest.artifacts : [];
   const expectedByPath = new Map(expectedInventory.map(item => [item.path, item]));
@@ -79,7 +79,7 @@ function exactInventoryErrors(manifest, expectedInventory) {
   return errors;
 }
 
-function identityErrors(manifest, identity) {
+export function identityErrors(manifest, identity) {
   const errors = [];
   if (!identity || typeof identity !== "object") return [issue("IDENTITY_MISSING", "identity is required")];
   if (manifest.name !== identity.name) errors.push(issue("IDENTITY_NAME_MISMATCH", `${manifest.name} != ${identity.name}`));
@@ -144,6 +144,10 @@ async function fetchBounded({ fetchImpl, url, limits, expectedContentTypes, allo
     } catch (error) {
       return { ok: false, url: currentUrl, redirects, errors: [issue("NETWORK_ERROR", error.message)] };
     }
+    if (response.redirected || (response.url && response.url !== currentUrl)) {
+      await discardBody(response);
+      return { ok: false, url: currentUrl, redirects, errors: [issue("RESPONSE_URL_MISMATCH", "response followed a redirect or came from a different URL")] };
+    }
     if (REDIRECT_STATUS.has(response.status)) {
       const location = response.headers.get("location");
       if (!location) {
@@ -182,7 +186,7 @@ async function fetchBounded({ fetchImpl, url, limits, expectedContentTypes, allo
   return { ok: false, url: currentUrl, redirects, errors: [issue("REDIRECT_LIMIT", String(limits.maxRedirects))] };
 }
 
-async function resolveSourceTag({ fetchImpl, identity, limits }) {
+export async function resolveSourceTag({ fetchImpl, identity, limits }) {
   const parsed = parseGitHubRoot(identity.expectedRoot);
   const base = `https://api.github.com/repos/${parsed.owner}/${parsed.repository}`;
   const refUrl = `${base}/git/ref/tags/${encodeURIComponent(identity.sourceTag)}`;
@@ -223,14 +227,14 @@ async function resolveSourceTag({ fetchImpl, identity, limits }) {
   return { ok: true, ...evidence };
 }
 
-function sourceUrl(identity, path) {
+export function sourceUrl(identity, path) {
   const { owner, repository } = parseGitHubRoot(identity.expectedRoot);
   return `https://raw.githubusercontent.com/${owner}/${repository}/${identity.sourceRevision}/${path.split("/").map(encodeURIComponent).join("/")}`;
 }
 
-async function verifyOne({ kind, artifact, url, fetchImpl, limits, allowedRedirects }) {
-  const expectedContentTypes = allowedContentTypes(artifact.path, kind);
-  const checked = await fetchBounded({ fetchImpl, url, limits, expectedContentTypes, allowedRedirects });
+export async function verifyOne({ kind, artifact, url, fetchImpl, limits, allowedRedirects,
+  captureBody = false, expectedContentTypes = allowedContentTypes(artifact.path, kind) }) {
+  const checked = await fetchBounded({ fetchImpl, url, limits, expectedContentTypes, allowedRedirects, captureBody });
   const result = {
     kind,
     path: artifact.path,

@@ -1,0 +1,129 @@
+{
+  "evidence_as_of": "2026-09-05",
+  "scenario_as_of": "2026-12-09",
+  "source_sha256": "87a8824f9071c63d2d47b736e414d28e216f5387ef5602484e53127bc94b283e",
+  "scope": "Retained teaching evidence only; no new source review, Colorado commencement contingency or current legal-status claim. Dates compare only within each named scope.",
+  "cases": [
+    {
+      "version": 1,
+      "id": "general-commencement",
+      "subject": "Section 5(1) general commencement, excluding section 5(2) exceptions",
+      "as_of": "2026-12-09",
+      "condition": {
+        "description": "The retained signed act specifies this scheduled date for this scope; this is not a finding of whole-Instrument applicability or enforcement.",
+        "status": "satisfied",
+        "observed_on": "2026-09-05",
+        "source": {
+          "url": "https://leg.colorado.gov/bill_files/116489/download",
+          "locator": "Retained signed act section 5(1), pages 23-24; September 5 evidence boundary"
+        }
+      },
+      "expected": {
+        "date": "2027-01-01",
+        "source": {
+          "url": "https://leg.colorado.gov/bill_files/116489/download",
+          "locator": "Retained signed act section 5(1), pages 23-24; September 5 evidence boundary"
+        }
+      },
+      "fallback": {
+        "date": null,
+        "source": null
+      },
+      "assertion": {
+        "branch": "expected",
+        "date": "2027-01-01",
+        "state": "before"
+      }
+    },
+    {
+      "version": 1,
+      "id": "upon-passage-exceptions",
+      "subject": "Section 5(2) enumerated upon-passage exceptions in titles 6 and 10 and sections 4, 5 and 6 of the act",
+      "as_of": "2026-12-09",
+      "condition": {
+        "description": "The retained signed act specifies this scheduled date for this scope; this is not a finding of whole-Instrument applicability or enforcement.",
+        "status": "satisfied",
+        "observed_on": "2026-09-05",
+        "source": {
+          "url": "https://leg.colorado.gov/bill_files/116489/download",
+          "locator": "Retained signed act section 5(2), pages 23-24; September 5 evidence boundary"
+        }
+      },
+      "expected": {
+        "date": "2026-05-14",
+        "source": {
+          "url": "https://leg.colorado.gov/bill_files/116489/download",
+          "locator": "Retained signed act section 5(2), pages 23-24; September 5 evidence boundary"
+        }
+      },
+      "fallback": {
+        "date": null,
+        "source": null
+      },
+      "assertion": {
+        "branch": "expected",
+        "date": "2026-05-14",
+        "state": "on-or-after"
+      }
+    },
+    {
+      "version": 1,
+      "id": "decision-cutoff",
+      "subject": "Section 5(3) consequential-decision cutoff, not universal commencement",
+      "as_of": "2026-12-09",
+      "condition": {
+        "description": "The retained signed act specifies this scheduled date for this scope; this is not a finding of whole-Instrument applicability or enforcement.",
+        "status": "satisfied",
+        "observed_on": "2026-09-05",
+        "source": {
+          "url": "https://leg.colorado.gov/bill_files/116489/download",
+          "locator": "Retained signed act section 5(3), pages 23-24; September 5 evidence boundary"
+        }
+      },
+      "expected": {
+        "date": "2027-01-01",
+        "source": {
+          "url": "https://leg.colorado.gov/bill_files/116489/download",
+          "locator": "Retained signed act section 5(3), pages 23-24; September 5 evidence boundary"
+        }
+      },
+      "fallback": {
+        "date": null,
+        "source": null
+      },
+      "assertion": {
+        "branch": "expected",
+        "date": "2027-01-01",
+        "state": "before"
+      }
+    },
+    {
+      "version": 1,
+      "id": "predecessor-history",
+      "subject": "Predecessor operative history, unresolved by the section 1 replacement relationship",
+      "as_of": "2026-12-09",
+      "condition": {
+        "description": "Independent evidence establishes predecessor operative history; successor enactment alone does not establish it.",
+        "status": "unknown",
+        "observed_on": "2026-09-05",
+        "source": {
+          "url": "https://leg.colorado.gov/bill_files/116489/download",
+          "locator": "Retained section 1 relationship does not resolve prior operation, commencement, intervening legislation or judicial orders."
+        }
+      },
+      "expected": {
+        "date": null,
+        "source": null
+      },
+      "fallback": {
+        "date": null,
+        "source": null
+      },
+      "assertion": {
+        "branch": "unknown",
+        "date": null,
+        "state": "unknown"
+      }
+    }
+  ]
+}

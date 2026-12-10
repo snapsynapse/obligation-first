@@ -1,0 +1,490 @@
+{
+  "review_only": true,
+  "cases": [
+    {
+      "id": "baseline",
+      "intent": "pass",
+      "records": [
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/instrument",
+          "@type": "of:Instrument",
+          "title": "Synthetic instrument",
+          "kind": "statute"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/term",
+          "@type": "of:Term",
+          "parent_instrument": "https://example.org/instrument",
+          "summary": "Synthetic clause",
+          "creates": [
+            "https://example.org/primary",
+            "https://example.org/repair"
+          ]
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/primary",
+          "@type": "of:Requirement",
+          "title": "Synthetic primary duty",
+          "created_by": "https://example.org/term"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/repair",
+          "@type": "of:Reparation",
+          "title": "Synthetic secondary duty",
+          "created_by": "https://example.org/term",
+          "triggers_on_violation_of": [
+            "https://example.org/primary"
+          ]
+        }
+      ],
+      "shape": [],
+      "graph": [],
+      "jsonld": [],
+      "accepted": true
+    },
+    {
+      "id": "missing-context-control",
+      "intent": "reject",
+      "records": [
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/instrument",
+          "@type": "of:Instrument",
+          "title": "Synthetic instrument",
+          "kind": "statute"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/term",
+          "@type": "of:Term",
+          "parent_instrument": "https://example.org/instrument",
+          "summary": "Synthetic clause",
+          "creates": [
+            "https://example.org/primary",
+            "https://example.org/repair"
+          ]
+        },
+        {
+          "@id": "https://example.org/primary",
+          "@type": "of:Requirement",
+          "title": "Synthetic primary duty",
+          "created_by": "https://example.org/term"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/repair",
+          "@type": "of:Reparation",
+          "title": "Synthetic secondary duty",
+          "created_by": "https://example.org/term",
+          "triggers_on_violation_of": [
+            "https://example.org/primary"
+          ]
+        }
+      ],
+      "shape": [
+        {
+          "rel": "synthetic/2.json",
+          "message": "@context must reference https://obligationfirst.org/v1/context.jsonld",
+          "errors": []
+        }
+      ],
+      "graph": [],
+      "jsonld": [
+        {
+          "code": "OF-JSONLD-PROCESSOR",
+          "message": "synthetic/2.json: Invalid JSON-LD syntax; @context must be an object.",
+          "rel": "synthetic/2.json"
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "id": "dangling-trigger-control",
+      "intent": "reject",
+      "records": [
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/instrument",
+          "@type": "of:Instrument",
+          "title": "Synthetic instrument",
+          "kind": "statute"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/term",
+          "@type": "of:Term",
+          "parent_instrument": "https://example.org/instrument",
+          "summary": "Synthetic clause",
+          "creates": [
+            "https://example.org/primary",
+            "https://example.org/repair"
+          ]
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/primary",
+          "@type": "of:Requirement",
+          "title": "Synthetic primary duty",
+          "created_by": "https://example.org/term"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/repair",
+          "@type": "of:Reparation",
+          "title": "Synthetic secondary duty",
+          "created_by": "https://example.org/term",
+          "triggers_on_violation_of": [
+            "https://example.org/absent"
+          ]
+        }
+      ],
+      "shape": [],
+      "graph": [
+        {
+          "code": "OF-GRAPH-MISSING-LOCAL-REFERENCE",
+          "message": "synthetic/3.json: triggers_on_violation_of points to missing local record https://example.org/absent",
+          "rel": "synthetic/3.json",
+          "field": "triggers_on_violation_of",
+          "target": "https://example.org/absent"
+        }
+      ],
+      "jsonld": [],
+      "accepted": false
+    },
+    {
+      "id": "adopter-local-id",
+      "intent": "pass",
+      "records": [
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/instrument",
+          "@type": "of:Instrument",
+          "title": "Synthetic instrument",
+          "kind": "statute"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/term",
+          "@type": "of:Term",
+          "parent_instrument": "https://example.org/instrument",
+          "summary": "Synthetic clause",
+          "creates": [
+            "https://example.org/primary",
+            "https://example.org/repair"
+          ]
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/primary",
+          "@type": "of:Requirement",
+          "title": "Synthetic primary duty",
+          "created_by": "https://example.org/term"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/repair",
+          "@type": "of:Reparation",
+          "title": "Synthetic secondary duty",
+          "created_by": "https://example.org/term",
+          "triggers_on_violation_of": [
+            "https://example.org/primary"
+          ]
+        }
+      ],
+      "shape": [],
+      "graph": [],
+      "jsonld": [],
+      "accepted": true
+    },
+    {
+      "id": "term-without-section",
+      "intent": "coverage-gap",
+      "records": [
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/instrument",
+          "@type": "of:Instrument",
+          "title": "Synthetic instrument",
+          "kind": "statute"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/term",
+          "@type": "of:Term",
+          "parent_instrument": "https://example.org/instrument",
+          "summary": "Synthetic clause",
+          "creates": [
+            "https://example.org/primary",
+            "https://example.org/repair"
+          ]
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/primary",
+          "@type": "of:Requirement",
+          "title": "Synthetic primary duty",
+          "created_by": "https://example.org/term"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/repair",
+          "@type": "of:Reparation",
+          "title": "Synthetic secondary duty",
+          "created_by": "https://example.org/term",
+          "triggers_on_violation_of": [
+            "https://example.org/primary"
+          ]
+        }
+      ],
+      "shape": [],
+      "graph": [],
+      "jsonld": [],
+      "accepted": true
+    },
+    {
+      "id": "violationOf-dangling",
+      "intent": "coverage-gap",
+      "records": [
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/instrument",
+          "@type": "of:Instrument",
+          "title": "Synthetic instrument",
+          "kind": "statute"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/term",
+          "@type": "of:Term",
+          "parent_instrument": "https://example.org/instrument",
+          "summary": "Synthetic clause",
+          "creates": [
+            "https://example.org/primary",
+            "https://example.org/repair"
+          ]
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/primary",
+          "@type": "of:Requirement",
+          "title": "Synthetic primary duty",
+          "created_by": "https://example.org/term"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/repair",
+          "@type": "of:Reparation",
+          "title": "Synthetic secondary duty",
+          "created_by": "https://example.org/term",
+          "triggers_on_violation_of": [
+            "https://example.org/primary"
+          ],
+          "violationOf": [
+            "https://example.org/absent"
+          ]
+        }
+      ],
+      "shape": [],
+      "graph": [],
+      "jsonld": [],
+      "accepted": true
+    },
+    {
+      "id": "violationOf-inconsistent",
+      "intent": "coverage-gap",
+      "records": [
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/instrument",
+          "@type": "of:Instrument",
+          "title": "Synthetic instrument",
+          "kind": "statute"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/term",
+          "@type": "of:Term",
+          "parent_instrument": "https://example.org/instrument",
+          "summary": "Synthetic clause",
+          "creates": [
+            "https://example.org/primary",
+            "https://example.org/repair"
+          ]
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/primary",
+          "@type": "of:Requirement",
+          "title": "Synthetic primary duty",
+          "created_by": "https://example.org/term"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/repair",
+          "@type": "of:Reparation",
+          "title": "Synthetic secondary duty",
+          "created_by": "https://example.org/term",
+          "triggers_on_violation_of": [
+            "https://example.org/primary"
+          ],
+          "violationOf": [
+            "https://example.org/term"
+          ]
+        }
+      ],
+      "shape": [],
+      "graph": [],
+      "jsonld": [],
+      "accepted": true
+    },
+    {
+      "id": "unmapped-extension",
+      "intent": "coverage-gap",
+      "records": [
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/instrument",
+          "@type": "of:Instrument",
+          "title": "Synthetic instrument",
+          "kind": "statute"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/term",
+          "@type": "of:Term",
+          "parent_instrument": "https://example.org/instrument",
+          "summary": "Synthetic clause",
+          "creates": [
+            "https://example.org/primary",
+            "https://example.org/repair"
+          ]
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/primary",
+          "@type": "of:Requirement",
+          "title": "Synthetic primary duty",
+          "created_by": "https://example.org/term",
+          "private_editorial_flag": "synthetic"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/repair",
+          "@type": "of:Reparation",
+          "title": "Synthetic secondary duty",
+          "created_by": "https://example.org/term",
+          "triggers_on_violation_of": [
+            "https://example.org/primary"
+          ]
+        }
+      ],
+      "shape": [],
+      "graph": [],
+      "jsonld": [],
+      "accepted": true
+    },
+    {
+      "id": "authority-self-fragment",
+      "intent": "coverage-gap",
+      "records": [
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/instrument",
+          "@type": "of:Instrument",
+          "title": "Synthetic instrument",
+          "kind": "statute"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/term",
+          "@type": "of:Term",
+          "parent_instrument": "https://example.org/instrument",
+          "summary": "Synthetic clause",
+          "creates": [
+            "https://example.org/primary",
+            "https://example.org/repair"
+          ]
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/primary",
+          "@type": "of:Requirement",
+          "title": "Synthetic primary duty",
+          "created_by": "https://example.org/term"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/repair",
+          "@type": "of:Reparation",
+          "title": "Synthetic secondary duty",
+          "created_by": "https://example.org/term",
+          "triggers_on_violation_of": [
+            "https://example.org/primary"
+          ]
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/authority",
+          "@type": "of:Authority",
+          "organization": {
+            "@type": "gist:Organization",
+            "name": "Synthetic organization"
+          },
+          "authority_basis": {
+            "kind": "statutory",
+            "instrument_ref": "https://example.org/authority#invented-basis"
+          }
+        }
+      ],
+      "shape": [],
+      "graph": [],
+      "jsonld": [],
+      "accepted": true
+    },
+    {
+      "id": "reverse-composition-missing",
+      "intent": "coverage-boundary",
+      "records": [
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/instrument",
+          "@type": "of:Instrument",
+          "title": "Synthetic instrument",
+          "kind": "statute"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/term",
+          "@type": "of:Term",
+          "parent_instrument": "https://example.org/instrument",
+          "summary": "Synthetic clause"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/primary",
+          "@type": "of:Requirement",
+          "title": "Synthetic primary duty",
+          "created_by": "https://example.org/term"
+        },
+        {
+          "@context": "https://obligationfirst.org/v1/context.jsonld",
+          "@id": "https://example.org/repair",
+          "@type": "of:Reparation",
+          "title": "Synthetic secondary duty",
+          "created_by": "https://example.org/term",
+          "triggers_on_violation_of": [
+            "https://example.org/primary"
+          ]
+        }
+      ],
+      "shape": [],
+      "graph": [],
+      "jsonld": [],
+      "accepted": true
+    }
+  ]
+}

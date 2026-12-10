@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "repository": "https://github.com/snapsynapse/obligation-first",
+  "profile": "open-spec",
+  "authority": "R2",
+  "start_head": "462b229e26399c192068edfaa16677238892e01d",
+  "candidate_head": null,
+  "candidate_version": "0.6.8",
+  "updated_at": "2026-12-10T05:06:39.747340+00:00",
+  "steps": [
+    {
+      "id": "candidate-package",
+      "status": "completed",
+      "evidence": "Original F11 package at 462b229 is preserved in its dated receipt. Unpublished v0.6.8 draft regenerated for publication wording; all older releases unchanged; final hashes are in the publication validation receipt.",
+      "head": null
+    },
+    {
+      "id": "remote-reconciliation",
+      "status": "completed",
+      "evidence": "Read-only fetch: main nine ahead, zero behind; no open PR, remote v0.6.8 tag or GitHub Release. Previous-main Test/Pages successful; latest live monthly A11y failed at two scrollable nodes.",
+      "head": null
+    },
+    {
+      "id": "clean-source-install-and-test",
+      "status": "completed",
+      "evidence": "Exact 462b229 source archive, no preseeded node_modules; offline cache npm ci --ignore-scripts --no-audit --no-fund and full npm test passed. Node26/npm11; not Node20 CI or cold public installation.",
+      "head": "462b229e26399c192068edfaa16677238892e01d"
+    },
+    {
+      "id": "accessibility-repair",
+      "status": "completed",
+      "evidence": "Two keyboard-focus regions repaired; four decorative separators excluded from assistive text and made legible. Axe4.12.1/Puppeteer25.16.0 final homepage scan: zero violations, incompletes, errors. Excerpt parser preserves one excerpt and exact JSON parity. Exact selectors, scan gates, overlay hashes and before/final outcomes are in reference/reviews/publication-validation-2026-12-09.json.",
+      "head": null
+    },
+    {
+      "id": "final-overlay-suite",
+      "status": "completed",
+      "evidence": "Final canonical npm test passed after public-copy preparation and draft-package regeneration. 14 exact uncommitted overlay hashes, prior standalone fresh-install/full-suite passes, final axe gate and all limitations are in reference/reviews/publication-validation-2026-12-09.json and .txt.",
+      "head": null
+    },
+    {
+      "id": "independent-simplicity-review",
+      "status": "ready",
+      "evidence": "Steward selected bounded runner repair followed by full-candidate Devstral primary / Qwen adjudication. The previous oversized-input attempt remains incomplete evidence; the new private coverage/ledger receipts will bind the frozen actual HEAD.",
+      "head": null
+    },
+    {
+      "id": "publication-wording-selection",
+      "status": "completed",
+      "evidence": "Prepared v0.6.8 draft-reference wording without claiming publication or final v1 acceptance; README/site/discovery/status/feed summaries aligned; unpublished v0.6.8 package regenerated; older releases unchanged.",
+      "head": null
+    },
+    {
+      "id": "local-preparation-commit",
+      "status": "ready",
+      "evidence": "Steward authorized scoped local commits and then push/tag/release once tests and full review pass. This state captures preparation before its self-containing commit; the review receipts identify the actual frozen candidate.",
+      "head": null
+    },
+    {
+      "id": "push-and-draft-pr",
+      "status": "not_started",
+      "evidence": "Planned codex/publish-v0.6.8 -> main; requires completed independent review, final committed scope and explicit delivery authority. No remote write performed. Subsequent steward instruction authorizes the necessary commit/push/tag/release path after passing tests and full review; do not request that unchanged authority again.",
+      "head": null
+    },
+    {
+      "id": "exact-head-ci-and-merge",
+      "status": "not_started",
+      "evidence": "Exact candidate Test CI unknown; old-main runs are not candidate proof. Merge and automatic Pages need separate authority. Subsequent steward instruction authorizes the necessary commit/push/tag/release path after passing tests and full review; do not request that unchanged authority again.",
+      "head": null
+    },
+    {
+      "id": "tag-and-github-release",
+      "status": "not_started",
+      "evidence": "Planned signed v0.6.8 plus manifest/checksum assets; requires explicit authority and verified delivered commit. Subsequent steward instruction authorizes the necessary commit/push/tag/release path after passing tests and full review; do not request that unchanged authority again.",
+      "head": null
+    },
+    {
+      "id": "hosted-provider-browser-verification",
+      "status": "not_started",
+      "evidence": "After selected delivery, verify complete endpoints, tag/source-bound bytes and source archive; distinguish provider and browser/device evidence.",
+      "head": null
+    },
+    {
+      "id": "npm-mcp-publication",
+      "status": "not_applicable",
+      "evidence": "Reference distribution; no registry publication selected.",
+      "head": null
+    },
+    {
+      "id": "final-v1-acceptance",
+      "status": "not_started",
+      "evidence": "G1-G8 remain separate; this is v0.6.8 preparation only.",
+      "head": null
+    }
+  ]
+}

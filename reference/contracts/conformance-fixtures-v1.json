@@ -1,0 +1,531 @@
+{
+  "version": "1.0.0",
+  "fixtures": [
+    {
+      "id": "export-valid",
+      "implementation": "export-variants",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "run"
+    },
+    {
+      "id": "export-shape",
+      "implementation": "export-variants",
+      "expected_errors": [
+        "CF-SHAPE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "run"
+    },
+    {
+      "id": "export-graph",
+      "implementation": "export-variants",
+      "expected_errors": [
+        "OF-GRAPH-WRONG-REFERENCE-TYPE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "run"
+    },
+    {
+      "id": "export-naming",
+      "implementation": "export-variants",
+      "expected_errors": [
+        "CF-RECORD-NAMING",
+        "OF-CONTINUITY-REMOVED-ID"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "run"
+    },
+    {
+      "id": "export-jsonld",
+      "implementation": "export-variants",
+      "expected_errors": [
+        "OF-JSONLD-REMOTE-CONTEXT"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "run"
+    },
+    {
+      "id": "export-parity",
+      "implementation": "export-variants",
+      "expected_errors": [
+        "CF-EXPORT-PARITY"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "run"
+    },
+    {
+      "id": "export-warning",
+      "implementation": "export-variants",
+      "expected_errors": [],
+      "expected_warnings": [
+        "OF-WARN-UNMAPPED-VOCABULARY"
+      ],
+      "evaluation_as_of": "run"
+    },
+    {
+      "id": "export-level3",
+      "implementation": "export-variants",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "run"
+    },
+    {
+      "id": "export-level3-missing",
+      "implementation": "export-variants",
+      "expected_errors": [
+        "CF-INVENTORY"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "run"
+    },
+    {
+      "id": "graph/OF-TIME-FUTURE-EVIDENCE/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-TIME-FUTURE-EVIDENCE/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-TIME-FUTURE-EVIDENCE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-TIME-DECISION-BEFORE-FILING/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-TIME-DECISION-BEFORE-FILING/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-TIME-DECISION-BEFORE-FILING"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-TIME-VACATES-BEFORE-DECISION/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-TIME-VACATES-BEFORE-DECISION/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-TIME-VACATES-BEFORE-DECISION"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-TIME-SUNSET-OPERATIVE/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-TIME-SUNSET-OPERATIVE/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-TIME-SUNSET-OPERATIVE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-MISSING-ID/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-MISSING-ID/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-MISSING-ID"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-DUPLICATE-ID/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-DUPLICATE-ID/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-DUPLICATE-ID"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-MISSING-LOCAL-REFERENCE/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-MISSING-LOCAL-REFERENCE/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-MISSING-LOCAL-REFERENCE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-WRONG-REFERENCE-TYPE/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-WRONG-REFERENCE-TYPE/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-WRONG-REFERENCE-TYPE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-INVALID-FIELD-DOMAIN/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-INVALID-FIELD-DOMAIN/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-INVALID-FIELD-DOMAIN"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-HAS-TERM-INVERSE/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-HAS-TERM-INVERSE/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-HAS-TERM-INVERSE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-CREATES-INVERSE/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-CREATES-INVERSE/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-CREATES-INVERSE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-RECOGNIZES-INVERSE/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-RECOGNIZES-INVERSE/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-RECOGNIZES-INVERSE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-IMPOSES-INVERSE/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-IMPOSES-INVERSE/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-IMPOSES-INVERSE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-SELF-TRIGGER/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-SELF-TRIGGER/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-SELF-TRIGGER"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-CATEGORY-EXACT-MATCH/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-CATEGORY-EXACT-MATCH/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-CATEGORY-EXACT-MATCH"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-DUPLICATE-RELATION-ALIAS/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-DUPLICATE-RELATION-ALIAS/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-DUPLICATE-RELATION-ALIAS"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-ISSUED-DETERMINATION-DECIDES/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-ISSUED-DETERMINATION-DECIDES/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-ISSUED-DETERMINATION-DECIDES"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-ISSUED-DETERMINATION-TARGET/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-ISSUED-DETERMINATION-TARGET/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-ISSUED-DETERMINATION-TARGET"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-ADJUDICATIVE-DETERMINATION-DECIDES/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-ADJUDICATIVE-DETERMINATION-DECIDES/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-ADJUDICATIVE-DETERMINATION-DECIDES"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-WOULD-SUPERSEDE-LIFECYCLE/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-WOULD-SUPERSEDE-LIFECYCLE/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-WOULD-SUPERSEDE-LIFECYCLE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-FUTURE-ENFORCEMENT/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-FUTURE-ENFORCEMENT/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-FUTURE-ENFORCEMENT"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-VOLUNTARY-ENFORCEMENT-BASIS/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-VOLUNTARY-ENFORCEMENT-BASIS/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-VOLUNTARY-ENFORCEMENT-BASIS"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-INACTIVE-ENFORCEMENT/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-INACTIVE-ENFORCEMENT/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-INACTIVE-ENFORCEMENT"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-FUTURE-OPERATIVE/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-FUTURE-OPERATIVE/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-FUTURE-OPERATIVE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-PROCEEDING-DETERMINATION-SCOPE/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-PROCEEDING-DETERMINATION-SCOPE/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-PROCEEDING-DETERMINATION-SCOPE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-CONSTRAINED-ENFORCEMENT-EVIDENCE/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-CONSTRAINED-ENFORCEMENT-EVIDENCE/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-CONSTRAINED-ENFORCEMENT-EVIDENCE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-VACATED-DETERMINATION-RELATION/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-VACATED-DETERMINATION-RELATION/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-VACATED-DETERMINATION-RELATION"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-DEFEASIBILITY-CYCLE/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-DEFEASIBILITY-CYCLE/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-DEFEASIBILITY-CYCLE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    }
+  ]
+}

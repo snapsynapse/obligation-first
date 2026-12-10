@@ -1,0 +1,209 @@
+[
+  {
+    "base": "https://everyailaw.com/api/v1/of/",
+    "artifacts": [
+      {
+        "url": "https://everyailaw.com/api/v1/of/index.json",
+        "final_url": "https://everyailaw.com/api/v1/of/index.json",
+        "status": 200,
+        "sha256": "8308a23ea9ce76ea28ecfb6e881ac677585725ef050e5430d15cb7e1bce4cdc4",
+        "bytes": 1544
+      },
+      {
+        "url": "https://everyailaw.com/api/v1/of/authorities.json",
+        "final_url": "https://everyailaw.com/api/v1/of/authorities.json",
+        "status": 200,
+        "sha256": "7abaa600ee6c73588b2a4811cf644b84e5bc252593c21e4dcc8e5277bd5faf98",
+        "bytes": 127463,
+        "violationOf_properties": []
+      },
+      {
+        "url": "https://everyailaw.com/api/v1/of/instruments.json",
+        "final_url": "https://everyailaw.com/api/v1/of/instruments.json",
+        "status": 200,
+        "sha256": "8ae96669461c11b51152c92d93f7ab842e0e831266ec0fa6f3ed2419a969360d",
+        "bytes": 335431,
+        "violationOf_properties": []
+      },
+      {
+        "url": "https://everyailaw.com/api/v1/of/terms.json",
+        "final_url": "https://everyailaw.com/api/v1/of/terms.json",
+        "status": 200,
+        "sha256": "d83fd7bcf6df8e3304586e78c1cbb8b465d6254798396ece111da05dce6858f7",
+        "bytes": 1188922,
+        "violationOf_properties": []
+      },
+      {
+        "url": "https://everyailaw.com/api/v1/of/obligations.json",
+        "final_url": "https://everyailaw.com/api/v1/of/obligations.json",
+        "status": 200,
+        "sha256": "09adddceed8488ed35204248fc431ca65364df20c9c0f72a4991b6736563feb5",
+        "bytes": 1337641,
+        "violationOf_properties": []
+      },
+      {
+        "url": "https://everyailaw.com/api/v1/of/obligationCategories.json",
+        "final_url": "https://everyailaw.com/api/v1/of/obligationCategories.json",
+        "status": 200,
+        "sha256": "9d6ca46ffe8ae0208572859dca20f6335c3013fe3d9ff632a3d70251413407bb",
+        "bytes": 13661,
+        "violationOf_properties": []
+      },
+      {
+        "url": "https://everyailaw.com/api/v1/of/tombstones.json",
+        "final_url": "https://everyailaw.com/api/v1/of/tombstones.json",
+        "status": 200,
+        "sha256": "e28e095b9ccd111255cc9109ec38190af9924506a0f65aee527bf2a13a350ac2",
+        "bytes": 32069,
+        "violationOf_properties": []
+      }
+    ],
+    "errors": [],
+    "declared_counts": {
+      "authorities": 82,
+      "instruments": 94,
+      "terms": 277,
+      "obligations": 273,
+      "obligationCategories": 10,
+      "tombstones": 17
+    }
+  },
+  {
+    "base": "https://publedge.org/api/v1/of/",
+    "artifacts": [
+      {
+        "url": "https://publedge.org/api/v1/of/index.json",
+        "final_url": "https://publedge.org/api/v1/of/index.json",
+        "status": 200,
+        "sha256": "06c550e65833bd3802afed2ff3f73eee0d55615b2f44cbe078cad4e8900dcfa4",
+        "bytes": 494
+      },
+      {
+        "url": "https://publedge.org/api/v1/of/authorities.json",
+        "final_url": "https://publedge.org/api/v1/of/authorities.json",
+        "status": 200,
+        "sha256": "41e9af64cb528d8cd1ec2e8b67a80ef40ed73fd9c6f5583d0fafbddadafc749a",
+        "bytes": 13770,
+        "violationOf_properties": []
+      },
+      {
+        "url": "https://publedge.org/api/v1/of/parties.json",
+        "final_url": "https://publedge.org/api/v1/of/parties.json",
+        "status": 200,
+        "sha256": "2a815ce55ecea62d4576a9590b28b4edaac08b1a634d3965e99c420edd17fcd0",
+        "bytes": 63377,
+        "violationOf_properties": []
+      },
+      {
+        "url": "https://publedge.org/api/v1/of/instruments.json",
+        "final_url": "https://publedge.org/api/v1/of/instruments.json",
+        "status": 200,
+        "sha256": "ff80b4517fbca7d386e91b691a07605ea1f8e69b796dcc2f0b9c3d44aaa7018b",
+        "bytes": 85610,
+        "violationOf_properties": []
+      },
+      {
+        "url": "https://publedge.org/api/v1/of/terms.json",
+        "final_url": "https://publedge.org/api/v1/of/terms.json",
+        "status": 200,
+        "sha256": "c78ec06d5ab62d2a5b83436bdfd3c338f87e245da6cb9b397b0ef230c6e0fb09",
+        "bytes": 94065,
+        "violationOf_properties": []
+      },
+      {
+        "url": "https://publedge.org/api/v1/of/obligations.json",
+        "final_url": "https://publedge.org/api/v1/of/obligations.json",
+        "status": 200,
+        "sha256": "789a65788518aa42e626c348d0e2e6b2b87fd999d9eb4d3fbf508e222da92606",
+        "bytes": 436226,
+        "violationOf_properties": []
+      },
+      {
+        "url": "https://publedge.org/api/v1/of/determinations.json",
+        "final_url": "https://publedge.org/api/v1/of/determinations.json",
+        "status": 200,
+        "sha256": "359e78cb868b3f6bc9f33747055bf9a92257e7fd6ef5667227ec66f094764c8f",
+        "bytes": 66462,
+        "violationOf_properties": []
+      }
+    ],
+    "errors": [],
+    "declared_counts": {
+      "authorities": 8,
+      "parties": 15,
+      "instruments": 18,
+      "terms": 16,
+      "obligations": 56,
+      "determinations": 17
+    }
+  },
+  {
+    "base": "https://aiincidentlaw.org/api/v1/of/",
+    "artifacts": [
+      {
+        "url": "https://aiincidentlaw.org/api/v1/of/index.json",
+        "final_url": "https://aiincidentlaw.org/api/v1/of/index.json",
+        "status": 200,
+        "sha256": "54796bcf1439f9dae1e92a5c065882ecd3742c63760364a87bb7ad3118b57561",
+        "bytes": 495
+      },
+      {
+        "url": "https://aiincidentlaw.org/api/v1/of/authorities.json",
+        "final_url": "https://aiincidentlaw.org/api/v1/of/authorities.json",
+        "status": 200,
+        "sha256": "cecdb8f82c94224c0eefbc70a953b3c3fa84fb20531bc3135babc7b65e985e87",
+        "bytes": 134897,
+        "violationOf_properties": []
+      },
+      {
+        "url": "https://aiincidentlaw.org/api/v1/of/parties.json",
+        "final_url": "https://aiincidentlaw.org/api/v1/of/parties.json",
+        "status": 200,
+        "sha256": "d2f78643003986067312d77ec0e22cbb6ca4393e44300a994657c91c0020ef20",
+        "bytes": 121664,
+        "violationOf_properties": []
+      },
+      {
+        "url": "https://aiincidentlaw.org/api/v1/of/proceedings.json",
+        "final_url": "https://aiincidentlaw.org/api/v1/of/proceedings.json",
+        "status": 200,
+        "sha256": "e51ccc6e6c153194a5be3fda294cea7b72ec282d2663bf970a87b373e09b4d90",
+        "bytes": 204264,
+        "violationOf_properties": []
+      },
+      {
+        "url": "https://aiincidentlaw.org/api/v1/of/allegations.json",
+        "final_url": "https://aiincidentlaw.org/api/v1/of/allegations.json",
+        "status": 200,
+        "sha256": "61343717c6864445d9bcb4c62e7fbebab1f98d086e13cf8103c38370babf6abd",
+        "bytes": 228842,
+        "violationOf_properties": []
+      },
+      {
+        "url": "https://aiincidentlaw.org/api/v1/of/determinations.json",
+        "final_url": "https://aiincidentlaw.org/api/v1/of/determinations.json",
+        "status": 200,
+        "sha256": "588a6b22bb80927c2d9d3aa16bc0dd5cbca1cf008d819e998eb5bd2bbdbfe588",
+        "bytes": 213674,
+        "violationOf_properties": []
+      },
+      {
+        "url": "https://aiincidentlaw.org/api/v1/of/tombstones.json",
+        "final_url": "https://aiincidentlaw.org/api/v1/of/tombstones.json",
+        "status": 200,
+        "sha256": "189232ecdb022b58695124e846c6ef352c8c55fc9db0684a3d3398d30a4a1f0c",
+        "bytes": 15527,
+        "violationOf_properties": []
+      }
+    ],
+    "errors": [],
+    "declared_counts": {
+      "authorities": 63,
+      "parties": 72,
+      "proceedings": 74,
+      "allegations": 72,
+      "determinations": 68,
+      "tombstones": 8
+    }
+  }
+]

@@ -10,6 +10,7 @@ Status: v0.6 repository helper. It is versioned with the specification and is no
 
 - `scripts/lib/adopter-kit.mjs`: shared helpers for loading records, validating schemas, validating local graph links, and writing aggregate JSON bundles.
 - `scripts/validate-adopter-records.mjs`: CLI validator for one or more record directories.
+- `scripts/validate-conformance.mjs`: [complete local invocation](conformance-invocation.md) covering a supplied profile, actual IDs, declared export surfaces and continuity baseline.
 - `npm run validate:adopter-kit`: validates the five worked record sets discovered under `examples/*/records/`.
 
 F14's [qualified-time fixture](contracts/qualified-time-fixture-v1.md) is separate offline reference tooling distributed since v0.6.5. It is not an addition to the writer's production record shape. The full federation command requires EveryAILaw/PubLedge owner sidecars and requires EveryAILaw's native two-date mapping; AI Incident Law participates in the existing regression lanes.

@@ -72,7 +72,7 @@ assert.deepEqual(successor.describesSameEntityAs, [
   'https://publedge.org/instrument/us-co-legislature-statute-2026-sb26-189.json',
 ]);
 const homepage = await readFile(path.join(root, 'docs/index.html'), 'utf8');
-const snippets = [...homepage.matchAll(/<pre data-of-example="colorado-evolution">([\s\S]*?)<\/pre>/g)];
+const snippets = [...homepage.matchAll(/<pre\b(?=[^>]*\bdata-of-example="colorado-evolution")[^>]*>([\s\S]*?)<\/pre>/g)];
 assert.equal(snippets.length, 1, 'homepage must expose one current companion excerpt');
 assert.deepEqual(JSON.parse(snippets[0][1]), Object.fromEntries(['@context', '@type', '@id', 'title', 'operative_status', 'enforcement_status', 'computed_as_of', 'describesSameEntityAs'].map(key => [key, predecessor[key]])), 'homepage excerpt must match the companion');
 console.log('Colorado evolution companion and preserved historical record bytes passed.');

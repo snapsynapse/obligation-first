@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "scope": "F08 delayed and conditional replacement boundary fixtures; tests/reference fixtures/documentation only",
+  "date": "2026-12-09",
+  "base_revision": "6df9c9ac0750b392fe19c9b84ac59ce1ff4edbc7",
+  "candidate_mode": "git archive of base plus explicit file overlays; no Git metadata; reused installed dependencies",
+  "node": "v26.14.0",
+  "npm": "11.21.3",
+  "files_sha256": {
+    "scripts/test-delayed-replacement-boundaries.mjs": "87d35b8260635c2b9cbb8444e539618929b14e841768e8c70d04c0e227a43bc2",
+    "scripts/test-hardening-regressions.mjs": "c5934af598546b8aec86813ecdf6fe88d5d2ba684728762184c3a5ea3016cb11",
+    "reference/delayed-replacement-boundaries.md": "4085afc4b25cdebc7a58470502cf4a4d89709440cc3b85b3ed179dfe96aefec5",
+    "reference/fixtures/replacement-boundaries-v1/colorado-scopes.json": "24d0e5fa8a53fe0711f9720e72e1960f25d8ae03ae78c4e8c795f6f9e6e806e7",
+    "reference/fixtures/replacement-boundaries-v1/conditional-effect.json": "a69673cb89ee6a3bda5cb082d8bd90ebd08395ea1387bc2f90a0318b8996c4f6"
+  },
+  "unchanged_contract_and_colorado_sha256": {
+    "scripts/lib/adopter-kit.mjs": "43b48592ffc4f692476dda6747737bd930bc8919052a045ab4c2d9975d0b76f6",
+    "scripts/check-entity-agreement.mjs": "89a0c1fd7c546dea6b5e195a837242889aa620b5b7087ba4e343d722c611b543",
+    "scripts/lib/qualified-time.mjs": "5f7fadda28cf9dde021ff1c69f3dd7c120b3ce16c7f928a29f8b3dbcd21b2f38",
+    "scripts/test-qualified-time.mjs": "484defcd940b32fef7479e0d6420fda0fa3f535dc4291fa9d44cfa1d4a3febdc",
+    "scripts/test-colorado-evolution-companion.mjs": "b153ec848f026f778c437c4ac36c9a10fa7dba9c305b527670b3317cbdb1c4c8",
+    "schema/common.schema.json": "cd3380f994135dbd0cc5553552a3073929dfdea55c83f56e784e8da85375f5e1",
+    "schema/instrument.schema.json": "dea85420c2fa47f461022023355acdd1478d5dff2ed2ef6cd3f3d1c4861eecb2",
+    "schema/term.schema.json": "56520814d7eaaa7e2117b7abfa744120140b575b79e04f2e84c5e85c8875d682",
+    "schema/obligation.schema.json": "eec4293dd5208d38fb7fcd2a78064c6f5abefe6d5c853954842579f0bf91e924",
+    "reference/contracts/qualified-time-fixture-v1.schema.json": "b4e3ed509ff3ab33fb633bc382deb9b3e127ee3a7c974adcd8b271e682021c37",
+    "reference/fixtures/qualified-time-v1/pending-amendment.json": "ffec46c2f2956624d208e38c2f2498f5db684127eb95d20bb9b9b69588560f0c",
+    "examples/colorado-sb24-205/records/allegation-co-sb24-205-enforcement-challenge.json": "866898ae6a1c190d3f85f0e313db7d32cee1adf7a6659e60d3fd06ccf892d593",
+    "examples/colorado-sb24-205/records/authority-co-attorney-general.json": "15cd2958316f53401d8c7681ebd1b92986085cde78d2f3dc33091dedac510d18",
+    "examples/colorado-sb24-205/records/authority-co-general-assembly.json": "d8fa2a40081c47a5892aee77b6b98a32613a8a426485dd2525ac3aff09395ff5",
+    "examples/colorado-sb24-205/records/authority-us-co-ai-policy-work-group.json": "2d179a76d10c93b39f733007c6f40a8ba2d9522efdbc98acd9b3a01b138ff1e8",
+    "examples/colorado-sb24-205/records/authority-us-co-federal-district-court.json": "e6045da16011895a898783d287475dc4db6c60a5c52598c0c41f272d5fb88368",
+    "examples/colorado-sb24-205/records/determination-co-ag-non-enforcement-statement.json": "b423b13e5eecbfea99daf2f68305b495b67eacda9421191869100d2b2809ff3b",
+    "examples/colorado-sb24-205/records/determination-co-sb24-205-stay-order.json": "764e5989da1603689293f5ed6747f2a7b265cadc1570dc785c27f323975f918d",
+    "examples/colorado-sb24-205/records/instrument-co-sb24-205.json": "c3c4205ce3ce6bd56c10fd8245428222431712ce010c45bd808a1ae192a93eae",
+    "examples/colorado-sb24-205/records/instrument-co-sb26-189.json": "e006797fd3f7667921064b816d8816007efb86cb63273eb5b442b67c6373b9e6",
+    "examples/colorado-sb24-205/records/obligation-reasonable-care.json": "96d92a430e1b5f12d11dd1150901688bc320f726808bc1c8a31e6c2e1619ef58",
+    "examples/colorado-sb24-205/records/obligation-violation-reparation.json": "123c63ed5724cf5fd1cb441eda27b680133b4257a44023fba6ee73e217799b30",
+    "examples/colorado-sb24-205/records/proceeding-co-sb24-205-federal-litigation.json": "8752a611ed81fa3804207c6a9d0fc358009e689ec39d9013f7c77bae64109fd3",
+    "examples/colorado-sb24-205/records/term-co-sb24-205-1703-duty-of-care.json": "82295c26debea1591a33119e2d14b2840e7d271b28fdd74483c721a4c04a55c3",
+    "examples/colorado-evolution/records/instrument-co-sb24-205-predecessor.json": "16794eadf43d66071a771fb4f8b294082f0359f9adef48c79b8491d2313ca97e",
+    "examples/colorado-evolution/records/instrument-co-sb26-189-successor.json": "c5d01a13d4390432406beca71f1ed4af385ab8b70f6d2400fe74a932bb57f0fd",
+    "docs/v1/examples/colorado-sb24-205/records/allegation-co-sb24-205-enforcement-challenge.json": "866898ae6a1c190d3f85f0e313db7d32cee1adf7a6659e60d3fd06ccf892d593",
+    "docs/v1/examples/colorado-sb24-205/records/authority-co-attorney-general.json": "15cd2958316f53401d8c7681ebd1b92986085cde78d2f3dc33091dedac510d18",
+    "docs/v1/examples/colorado-sb24-205/records/authority-co-general-assembly.json": "d8fa2a40081c47a5892aee77b6b98a32613a8a426485dd2525ac3aff09395ff5",
+    "docs/v1/examples/colorado-sb24-205/records/authority-us-co-ai-policy-work-group.json": "2d179a76d10c93b39f733007c6f40a8ba2d9522efdbc98acd9b3a01b138ff1e8",
+    "docs/v1/examples/colorado-sb24-205/records/authority-us-co-federal-district-court.json": "e6045da16011895a898783d287475dc4db6c60a5c52598c0c41f272d5fb88368",
+    "docs/v1/examples/colorado-sb24-205/records/determination-co-ag-non-enforcement-statement.json": "b423b13e5eecbfea99daf2f68305b495b67eacda9421191869100d2b2809ff3b",
+    "docs/v1/examples/colorado-sb24-205/records/determination-co-sb24-205-stay-order.json": "764e5989da1603689293f5ed6747f2a7b265cadc1570dc785c27f323975f918d",
+    "docs/v1/examples/colorado-sb24-205/records/instrument-co-sb24-205.json": "c3c4205ce3ce6bd56c10fd8245428222431712ce010c45bd808a1ae192a93eae",
+    "docs/v1/examples/colorado-sb24-205/records/instrument-co-sb26-189.json": "e006797fd3f7667921064b816d8816007efb86cb63273eb5b442b67c6373b9e6",
+    "docs/v1/examples/colorado-sb24-205/records/obligation-reasonable-care.json": "96d92a430e1b5f12d11dd1150901688bc320f726808bc1c8a31e6c2e1619ef58",
+    "docs/v1/examples/colorado-sb24-205/records/obligation-violation-reparation.json": "123c63ed5724cf5fd1cb441eda27b680133b4257a44023fba6ee73e217799b30",
+    "docs/v1/examples/colorado-sb24-205/records/proceeding-co-sb24-205-federal-litigation.json": "8752a611ed81fa3804207c6a9d0fc358009e689ec39d9013f7c77bae64109fd3",
+    "docs/v1/examples/colorado-sb24-205/records/term-co-sb24-205-1703-duty-of-care.json": "82295c26debea1591a33119e2d14b2840e7d271b28fdd74483c721a4c04a55c3",
+    "docs/v1/examples/colorado-evolution/records/instrument-co-sb24-205-predecessor.json": "16794eadf43d66071a771fb4f8b294082f0359f9adef48c79b8491d2313ca97e",
+    "docs/v1/examples/colorado-evolution/records/instrument-co-sb26-189-successor.json": "c5d01a13d4390432406beca71f1ed4af385ab8b70f6d2400fe74a932bb57f0fd"
+  },
+  "checks": [
+    {
+      "command": "node scripts/test-delayed-replacement-boundaries.mjs",
+      "exit_code": 0,
+      "boundary_cases": 41,
+      "scope": "real schemas and shared/adopter graph paths; entity warnings/conflicts; scoped Colorado inventory and date comparisons; F14 unknown/conflicted branches; input preservation"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "scope": "exact fixture/documentation candidate; existing original Colorado/historical byte checks, lifecycle/qualified-time controls, prior F04-F07 fixtures, contracts and hashes included"
+    }
+  ],
+  "log": "delayed-replacement-boundaries-2026-12-09.txt",
+  "log_sha256": "eff49ab8c071a2aed58214f54c2e691e239ddc8998e9cc1f530c028b763be8f0",
+  "outcome": "Existing wouldSupersede guard preserved; enacted replacement does not infer predecessor cessation, enforcement or child defeat; conditional evidence and scope/as-of boundaries remain separate; retained Colorado date subjects stay distinct and predecessor history remains unknown",
+  "limitations": [
+    "No fresh legal research, source refresh, current Colorado applicability conclusion or predecessor operative-history resolution",
+    "Supported operative old-duty scenario is synthetic; no additional Colorado commencement condition is asserted",
+    "Offline F14 evaluation does not establish production applicability, qualified-time serialization or the second-adopter production threshold",
+    "No fresh Node 20 CI run or clean-install onboarding; source archive emits the existing Git identity diagnostic while the suite completes with exit 0",
+    "Earlier uncommitted protocol/review edits are excluded; their known v0.6.7 protocol digest mismatch remains in the working tree",
+    "No validator, schema, context, release-pinned artifact, original example, historical release, owner export or route changed"
+  ]
+}

@@ -33,7 +33,7 @@ Warnings are returned in the report's `warnings` array and do not change the CLI
 
 The predecessor warning implements the existing protocol's recommended lifecycle reconciliation without turning it into an automatic legal conclusion. It cannot choose commencement dates, savings clauses, historical operation, enforcement or child-Term effects. A future-effective successor's enactment does not establish when every predecessor duty ceased. Partial `amends` does not require whole-Instrument retirement.
 
-The current graph validator rejects `wouldSupersede` on an enacted record. The protocol permits retaining the historical assertion for audit. This candidate preserves that existing validator policy: transition fixtures remove `wouldSupersede` from the current record when adding `supersedes`; historical snapshots remain separate. It does not resolve that broader protocol/validator compatibility question.
+The October 26 candidate preserved the existing graph rejection of `wouldSupersede` on enacted records and left the protocol interpretation open. The December 9 steward decision now distinguishes enacted replacement from its operative effect: `supersedes` does not retire old duties by inference, and pending scoped/conditional effects remain current information. Historical proposal assertions can remain in prior snapshots. The [Colorado worked example](delayed-replacement-colorado.md) records the accepted distinction; implementation and additional boundary fixtures remain queued. The graph validator itself is unchanged.
 
 ## Issue 4 production-evidence assessment
 

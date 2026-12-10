@@ -743,6 +743,9 @@ console.log("Hardening regression checks passed.");
 
 // Cross-repository semantics are tested with synthetic, redistributable fixtures.
 await import("./test-semantic-federation.mjs");
+await import("./test-record-warnings.mjs");
+await import("./test-conformance.mjs");
+await import("./test-conformance-report.mjs");
 await import("./test-lifecycle-relations.mjs");
 await import("./test-relation-coverage.mjs");
 await import("./test-scope-contract.mjs");
@@ -772,6 +775,8 @@ await import("./test-version-sync.mjs");
 await import("./test-executable-doc-examples.mjs");
 await import("./test-source-meaning-replay.mjs");
 await import("./test-hosted-artifact-verifier.mjs");
+await import("./test-endpoint-verifier.mjs");
 await import("./test-colorado-evolution-companion.mjs");
+await import("./test-delayed-replacement-boundaries.mjs");
 await import("./test-publication-hygiene.mjs");
 await import("./test-ruml-example.mjs");

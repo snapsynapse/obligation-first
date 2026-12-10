@@ -1,5 +1,6 @@
 import jsonld from "jsonld";
 import { OF_CONTEXT } from "./adopter-kit.mjs";
+import { collectRecordWarnings } from "./record-warnings.mjs";
 
 export const JSONLD_DIAGNOSTIC_CODES = Object.freeze({
   CORE_TERM_REMAP: "OF-JSONLD-CORE-TERM-REMAP",
@@ -119,4 +120,14 @@ export async function validateJsonLdRecord(entry, { contextDocument, expectedIri
 export async function validateJsonLdRecords(entries, options) {
   const results = await Promise.all(entries.map((entry) => validateJsonLdRecord(entry, options)));
   return results.flat();
+}
+
+// Preserve the established failure-array APIs; callers opt into the separate
+// advisory channel without treating warnings as validation failures.
+export async function validateJsonLdRecordsDetailed(entries, options) {
+  const failures = await validateJsonLdRecords(entries, options);
+  const warnings = await collectRecordWarnings(entries, {
+    ...options, documentLoader: localDocumentLoader(options.contextDocument),
+  });
+  return { failures, warnings };
 }

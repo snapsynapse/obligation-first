@@ -46,3 +46,5 @@ if (failures.length > 0) {
 }
 
 console.log(`${GRAPH_RULE_MUTATIONS.length}/${expectedCodes.length} graph diagnostics covered by paired valid/invalid mutations across shared, example, and adopter paths.`);
+
+await import("./test-legacy-directional-boundaries.mjs");

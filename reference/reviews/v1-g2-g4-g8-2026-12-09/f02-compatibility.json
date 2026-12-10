@@ -1,0 +1,102 @@
+{
+  "review_date": "2026-12-09",
+  "scope": "Known adopter compatibility for documentation-only new-authoring deprecation; not all external consumers",
+  "export_history_search": [
+    {
+      "repo": "obligation-first",
+      "paths": [
+        "examples"
+      ],
+      "current_exit": 1,
+      "current_matches": "",
+      "historical_exit": 0,
+      "historical_matches": "",
+      "errors": ""
+    },
+    {
+      "repo": "every-ai-law",
+      "paths": [
+        "docs/api/v1/of"
+      ],
+      "current_exit": 1,
+      "current_matches": "",
+      "historical_exit": 0,
+      "historical_matches": "",
+      "errors": ""
+    },
+    {
+      "repo": "publedge",
+      "paths": [
+        "docs/api/v1/of"
+      ],
+      "current_exit": 1,
+      "current_matches": "",
+      "historical_exit": 0,
+      "historical_matches": "",
+      "errors": ""
+    },
+    {
+      "repo": "ai-incident-law",
+      "paths": [
+        "api/v1/of"
+      ],
+      "current_exit": 1,
+      "current_matches": "",
+      "historical_exit": 0,
+      "historical_matches": "",
+      "errors": ""
+    }
+  ],
+  "script_history_search": [
+    {
+      "repo": "obligation-first",
+      "revision": "091b6081c92f992581639dfb4729ade157ef3746",
+      "local_revision": "f7619765163de1670ae03a25c87d6998b6a5d72e",
+      "ahead_behind": "1\t0",
+      "shallow": "false",
+      "current_code_matches": "origin/main:scripts/lib/adopter-fingerprint.mjs:40:  \"violationOf\",\n",
+      "historical_code_matches": "b40380366e390828bff2965b17154c3b9ec86d68\n\nscripts/lib/adopter-fingerprint.mjs\n",
+      "history_exit": 0
+    },
+    {
+      "repo": "every-ai-law",
+      "revision": "0899aad5e6a7a0e013299237d3c41830dd91f1f0",
+      "local_revision": "3ae80c8b80ee491275c408e5d631d3ad229d99fa",
+      "ahead_behind": "0\t5",
+      "shallow": "false",
+      "current_code_matches": "",
+      "historical_code_matches": "",
+      "history_exit": 0
+    },
+    {
+      "repo": "publedge",
+      "revision": "939d765b59272f1997ccaf594cf5d05c22495a12",
+      "local_revision": "4392549be52703b801554f546b8adb1c298f8dc2",
+      "ahead_behind": "0\t3",
+      "shallow": "false",
+      "current_code_matches": "",
+      "historical_code_matches": "",
+      "history_exit": 0
+    },
+    {
+      "repo": "ai-incident-law",
+      "revision": "dfda9572827987efe5c3706bb0ef02a32a04ed74",
+      "local_revision": "dfda9572827987efe5c3706bb0ef02a32a04ed74",
+      "ahead_behind": "0\t0",
+      "shallow": "false",
+      "current_code_matches": "",
+      "historical_code_matches": "",
+      "history_exit": 0
+    }
+  ],
+  "live_evidence_file": "f02-live-compatibility.json",
+  "live_evidence_sha256": "0bc8e31183b403ad4c89022d2698654f6e9643743b0e1f04d802a0b503c92951",
+  "live_aggregate_files": 18,
+  "live_declared_records": 1240,
+  "conclusion": "Safe for documented scope with all schema/context/implementation/data acceptance unchanged. Not authority for removal or stricter validation.",
+  "limits": [
+    "History search covers export paths and scripts on locally reachable refs after fetch, not deleted unreachable history or arbitrary external consumers.",
+    "Live check covers every aggregate named by each current index; it is not a complete hosted byte audit or all individual/deprecated URLs.",
+    "EveryAILaw and PubLedge primary checkouts are behind fetched main and were not synchronized; existing untracked EveryAILaw work preserved."
+  ]
+}

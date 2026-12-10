@@ -1,6 +1,6 @@
 # Hosted artifact verifier
 
-`scripts/verify-hosted-artifacts.mjs` is a post-deployment acceptance check for one generated release manifest. It supplements `probe-public-endpoints.mjs`; the existing probe remains a HEAD reachability check and is unchanged.
+`scripts/verify-hosted-artifacts.mjs` is a post-deployment acceptance check for one generated release manifest. It supplements `probe-public-endpoints.mjs`; the F09 probe now performs complete canonical GET/MIME/content/byte checks. Local-checkout and immutable source-tag/revision evidence remain distinct.
 
 The verifier accepts only an explicit release version, exact 40-hex source commit, and matching `v<version>` tag. It resolves that tag through the GitHub Git API, including annotated tags, and requires that it resolves to the supplied commit. Source bytes are fetched only from `raw.githubusercontent.com/<owner>/<repository>/<commit>/<path>`. It never treats a mutable `blob/main` page as source artifact bytes.
 
@@ -19,3 +19,7 @@ node scripts/verify-hosted-artifacts.mjs --version RELEASE_VERSION --source-revi
 ```
 
 This check is not wired into local `npm test` or Pages workflows. Run it only after the final tag and deployment identify the same immutable commit. The expected post-deploy workflow placement is after the existing deployment/reachability check, with the final tag target passed explicitly. It must not be run as proof that an un-deployed candidate is live.
+
+## December 9 endpoint-coverage follow-up
+
+The steward selected and locally implemented the [F09 canonical verifier](canonical-endpoint-verification.md), reusing this verifier's transport/digest/source helpers. The [receipt](reviews/canonical-endpoint-verification-2026-12-09.json) records synthetic boundary evidence. The main-push-only job invokes the broadened probe after its existing version-marker wait. No workflow change, live acceptance, exact deployment provenance or browser acceptance follows from the local tests. The [original scope](endpoint-verification-scope.md) retains the preimplementation baseline.

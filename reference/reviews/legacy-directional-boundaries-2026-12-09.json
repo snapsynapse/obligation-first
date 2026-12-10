@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "scope": "F07 legacy hearing and directional inverse boundary fixtures; tests/documentation only",
+  "date": "2026-12-09",
+  "base_revision": "7db312c34211e8df1eca9d6aa377373c32191b4a",
+  "candidate_mode": "git archive of base plus explicit file overlays; no Git metadata; reused installed dependencies",
+  "node": "v26.14.0",
+  "npm": "11.21.3",
+  "files_sha256": {
+    "scripts/test-legacy-directional-boundaries.mjs": "630ae929a7f6f6e6aaf6700f70272b0e48d1d7a8a1f761a24223dcbddead632c",
+    "scripts/test-graph-rule-mutations.mjs": "b142dd63e8fa7b1e3d7b06772630bdc828347017bccf831da77561a0c94ad6d5",
+    "reference/legacy-directional-boundaries.md": "964bd059a121948178cd8291b7a870d5732838eef8b8fe778324e10a957c77a2"
+  },
+  "unchanged_contract_sha256": {
+    "scripts/lib/adopter-kit.mjs": "43b48592ffc4f692476dda6747737bd930bc8919052a045ab4c2d9975d0b76f6",
+    "schema/proceeding.schema.json": "4f4be2ad9d27438fef7f039b042d54f1f92d2da050663e90ba7e63b5ee38f0b8",
+    "schema/authority.schema.json": "ede988f066a778bac22a148a64243fe1a80b5cc4362b68bad722dcae5bc74450",
+    "schema/instrument.schema.json": "dea85420c2fa47f461022023355acdd1478d5dff2ed2ef6cd3f3d1c4861eecb2",
+    "schema/determination.schema.json": "8cb1766fe2bcc31dceb6b54656a8764405e7a082010b44f9393ada89eddf0c39",
+    "schema/term.schema.json": "56520814d7eaaa7e2117b7abfa744120140b575b79e04f2e84c5e85c8875d682",
+    "schema/obligation.schema.json": "eec4293dd5208d38fb7fcd2a78064c6f5abefe6d5c853954842579f0bf91e924",
+    "schema/common.schema.json": "cd3380f994135dbd0cc5553552a3073929dfdea55c83f56e784e8da85375f5e1",
+    "schema/context.jsonld": "d2655e0de009ea6f32e227efb2ab1793e593619f3ade3e6987a36e40724bc27e"
+  },
+  "checks": [
+    {
+      "command": "node scripts/test-graph-rule-mutations.mjs",
+      "exit_code": 0,
+      "existing_paired_graph_diagnostics": 28,
+      "new_boundary_cases": 69,
+      "scope": "real schemas; shared/adopter/example graph paths; hearing JSON-LD expansion and round trips; input preservation"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "scope": "exact fixture/documentation candidate; full existing gate including independent relation capture coverage, conformance, continuity/HTTP, warnings, contracts and hashes"
+    }
+  ],
+  "log": "legacy-directional-boundaries-2026-12-09.txt",
+  "log_sha256": "41c0f867815996dc2ee6b98345d4a8670088c7211749f4dc3a2fdca18908f54b",
+  "outcome": "Legacy Proceeding issuedBy and current heardBy remain accepted; issuedBy issuer semantics unchanged; published forward lists require matching inverses; sole parent/grounding assertions remain accepted with independent schema/target checks; no links inferred or records rewritten",
+  "limitations": [
+    "Synthetic boundary fixtures are not source/legal acceptance, hosted acceptance or final v1 conformance evidence",
+    "No fresh Node 20 CI run or clean-install onboarding; source archive emits the existing Git identity diagnostic while the suite completes with exit 0",
+    "Earlier uncommitted protocol/review edits are excluded; their known v0.6.7 protocol digest mismatch remains in the working tree",
+    "No validator implementation, schema, context, release-pinned artifact, historical release or adopter record changed"
+  ]
+}

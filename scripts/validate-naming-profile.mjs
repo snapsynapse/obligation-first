@@ -28,7 +28,7 @@ const schemaPath = path.join(repoRoot, "schema/naming-profile.schema.json");
 const commonSchemaPath = path.join(repoRoot, "schema/common.schema.json");
 const profilesDir = path.join(repoRoot, "examples/naming-profiles");
 
-const REQUIRED_MANIFEST_KEYS = [
+export const REQUIRED_MANIFEST_KEYS = [
   "profile-path",
   "profile-version",
   "profile-sha256",
@@ -121,6 +121,31 @@ async function checkManifest(profileFile, profileBytes, failures) {
   if (manifest["profile-bytes"] !== String(profileBytes.length)) {
     failures.push(`${manifestFile}: profile-bytes stale — expected ${profileBytes.length}`);
   }
+}
+
+// Reuse the worked-profile rules for adopter-supplied profiles without copying
+// files into this repository's examples directory.
+export async function validateNamingProfileDocument(profile, file = "profile", { schemaRoot = repoRoot } = {}) {
+  const ajv = new Ajv2020({ strict: false, allErrors: true });
+  addFormats(ajv);
+  const common = JSON.parse(await readFile(path.join(schemaRoot, "schema/common.schema.json"), "utf8"));
+  ajv.addSchema(common, common.$id);
+  const validate = ajv.compile(JSON.parse(await readFile(path.join(schemaRoot, "schema/naming-profile.schema.json"), "utf8")));
+  const failures = [];
+  if (!validate(profile)) {
+    for (const error of validate.errors) failures.push(`${file}: ${error.instancePath || "/"} ${error.message}`);
+  } else {
+    checkEntityPatterns(profile, file, failures);
+    for (const [entity, rule] of Object.entries(profile.entities)) {
+      if (!rule.uriTemplate) continue;
+      const expressions = rule.uriTemplate.match(/\{[^{}]+\}/g) || [];
+      const remainder = rule.uriTemplate.replace(/\{[^{}]+\}/g, "");
+      if (/[{}]/.test(remainder) || expressions.some(expression => !/^\{[+#./;?&]?[A-Za-z0-9_%]+(?::[1-9][0-9]{0,3}|\*)?(?:,[A-Za-z0-9_%]+(?::[1-9][0-9]{0,3}|\*)?)*\}$/.test(expression))) {
+        failures.push(`${file}: ${entity}: malformed uriTemplate expression`);
+      }
+    }
+  }
+  return failures;
 }
 
 export async function validateNamingProfiles() {

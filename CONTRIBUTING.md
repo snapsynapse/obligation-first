@@ -24,17 +24,19 @@ Obligation-First is drafting in public. Contributions are welcome.
 
 ## Local validation
 
-Install dependencies once:
+Install dependencies once. Audit submission is separate.
+Literal
 ```bash
-npm install
+npm install --no-audit
 ```
 Before opening a PR, run:
+Literal
 ```bash
 npm test
 ```
 The suite validates examples, graph constraints, adopter-kit helpers, published `docs/` mirrors, URL conventions, endpoint inventories, and the GuideCheck assistant-guide manifest.
 
-If you use an assistant to work on this repo, fetch and verify `https://obligationfirst.org/.well-known/assistant-guide.txt` first. The Level 4 manifest is published at `https://obligationfirst.org/.well-known/assistant-guide-manifest.txt`; conformance confirms form and provenance, not safety.
+If you use an assistant to work on this repo, fetch and verify `https://obligationfirst.org/.well-known/assistant-guide.txt` first. The provenance sidecar is published at `https://obligationfirst.org/.well-known/assistant-guide-manifest.txt`; the sidecar supplies integrity/provenance evidence, not an achieved Level 4 award. Report the verifier, achieved level and blockers separately. The retained v0.6 profile exception remains documented in INTENT.md; v1.0 requires the separate G6 migration. Conformance is not safety.
 
 ## Example records and restricted source data
 
@@ -63,4 +65,4 @@ By contributing, you agree that:
 
 ## Governance
 
-Stewarded by PAICE.work PBC. Material changes after v0.1 freeze require a 14-day comment window if any external adopter has bound to the schema. See [INTENT.md](INTENT.md) for full governance posture.
+Stewarded by PAICE.work PBC. Material changes after v0.1 freeze require a 14-day comment window if any external adopter has bound to the schema. Every breaking change also requires explicit CHANGELOG disclosure and a migration note for adopters. Deferring external adoption or feedback as a release prerequisite does not waive this notice requirement. See [INTENT.md](INTENT.md) for full governance posture.

@@ -1,7 +1,7 @@
 # Obligation-First — full LLM context
 
 <!-- of-version: llms-full-current -->
-> An open upper schema for normative content (laws, cases, joint interpretations) bound to Semantic Arts gist. v0.6.7 is the current released specification. Record `@id` values are adopter-local, opaque, and permanent. Jurisdiction represents legal competence, with territorial and institutional scope modeled independently.
+> An open upper schema for normative content (laws, cases, joint interpretations) bound to Semantic Arts gist. v0.6.8 is a draft reference specification; publication and delivery evidence are separate. Record `@id` values are adopter-local, opaque, and permanent. Jurisdiction represents legal competence, with territorial and institutional scope modeled independently.
 
 This file is the deeper companion to llms.txt. Where llms.txt gives a one-screen summary, this file is the full context an LLM-powered tool needs to reason about Obligation-First, generate adopter records, or answer detailed questions without scraping.
 
@@ -23,7 +23,7 @@ Source of truth: https://github.com/snapsynapse/obligation-first/blob/main/PROTO
 
 1. Obligation-first modeling — normative content is mapped through the obligations it creates, interprets, or allocates, not through the text of the source document.
 2. Bind to existing standards — gist for upper ontology, LegalRuleML for deontic operators, Akoma Ntoso / ELI / ECLI / USLM for source-text IRIs. Reference, do not duplicate.
-3. Permanent IRIs — `https://w3id.org/of/v1/` is the planned permanent vocabulary prefix and will resolve to `https://obligationfirst.org/v1/` once the w3id.org redirect is filed. Until then, `https://obligationfirst.org/v1/` is the live CI-verified resolution target.
+3. Permanent IRIs — `https://w3id.org/of/v1/` is the planned permanent vocabulary prefix and will resolve to `https://obligationfirst.org/v1/` after upstream filing, acceptance and deployment. Those external actions are follow-up goals, not v1.0 prerequisites. The controlled canonical context, schemas and vocabulary documentation and offline behavior require separate G3 evidence; local validation is not hosted acceptance.
 4. Small core, explicit extensions - the spine, proceeding strand, category layer, Party, Jurisdiction, Tombstone, and shared provenance. Domain-specific metadata stays in an adopter-owned context.
 5. Federated `@id` + crosswalks (v0.3) - record `@id` values are adopter-local, opaque, and permanent. Standard identifiers ride as typed crosswalks, never as the record `@id`. `owl:sameAs` is identity, `describesSameEntityAs` is weaker record correspondence, and `skos:exactMatch` is concept-to-concept alignment.
 6. Evidence honesty (v0.6) - missing authority, deontic, actor, date, and lifecycle evidence remains unknown or absent. Adapters do not fabricate a basis, silently default an unknown duty to Requirement, or copy one date into another field.
@@ -58,7 +58,7 @@ v0.2 closed the open gist binding for of:Reparation per Semantic Arts feedback (
 
 ### Core relations (full list)
 
-- of:issuedBy (Instrument or Determination → Authority[]) - issuer or promulgator only
+- of:issuedBy (Instrument or Determination → Authority[]) - issuer or promulgator only; legacy Proceeding issuedBy remains accepted as hearing spelling, while new authoring uses heardBy
 - of:heardBy (Proceeding → Authority[]) - forum hearing the matter
 - of:administeredBy / regulatedBy / enforcedBy (Instrument → Authority[]) - distinct operational roles
 - of:hasTerm (Instrument → Term[]) — composition
@@ -75,7 +75,7 @@ v0.2 closed the open gist binding for of:Reparation per Semantic Arts feedback (
 - of:defeats (Term → Term[]) — Term-level override per Lawsky default logic / LegalRuleML §7.4. General/fallback defeasibility predicate.
 - of:rebuts (Term → Term[]) — subproperty of of:defeats. Defeating Term reaches the opposite conclusion (LegalRuleML §7.4 rebut). Entails of:defeats. Added in v0.2.
 - of:undercuts (Term → Term[]) — subproperty of of:defeats. Defeating Term denies the rule's applicability in this context (LegalRuleML §7.4 undercut). Entails of:defeats. Added in v0.2.
-- of:violationOf (Reparation → Obligation) — symmetric/inverse of triggers_on_violation_of. Adopters MAY assert from either side; if both present, must be consistent. Added in v0.2.
+- of:violationOf - Legacy key accepted for compatibility, deprecated for new authoring in this reference candidate. Use triggers_on_violation_of on the Reparation pointing to the primary Obligation. No inverse inference or automatic conversion of legacy assertions is introduced.
 - of:supersedes (Instrument → Instrument[]) — post-enactment whole-Instrument replacement
 - of:wouldSupersede (Instrument → Instrument[]) — subjunctive form for proposed Instruments
 - of:executableEncoding (Term | Obligation → typed reference) — pointer to a Catala / Blawx / OpenFisca / other executable encoding. Both Term and Obligation accept the field.
@@ -124,8 +124,8 @@ A Term or Obligation MAY have multiple executableEncoding references (one per en
 
 - Major version increments break adopters. Minor increments are additive. Patch increments are textual.
 - IRI prefix is versioned by major: w3id.org/of/v1/, w3id.org/of/v2/, etc.
-- v1.0 commitment: no breaking changes within v1.x. v2.0 is the only path for breaking changes.
-- v1.x and v2.x will be maintained for 12 months after v2.0 ships.
+- No breaking record, semantic, identifier or conformance changes within v1.x. Breaking changes require v2. Released artifacts remain immutable; corrections and deprecations are documented. No support period, update cadence, uptime, hosting duration or parallel maintenance is promised. A future v2 proposal defines its transition terms when proposed.
+- Contribution governance is unchanged: the external-adopter-conditional 14-day comment window, explicit changelog disclosure and migration notes apply where required. Deferring external validation goals does not waive contribution notice.
 
 ## Worked examples (full)
 
@@ -213,7 +213,7 @@ The integrity manifest is at `https://obligationfirst.org/.well-known/assistant-
 - ExecutableEncoding schema: https://obligationfirst.org/v1/schema/executable-encoding.schema.json
 - Naming profile schema: https://obligationfirst.org/v1/schema/naming-profile.schema.json
 <!-- of-version: llms-full-release-url -->
-- Release package: https://obligationfirst.org/releases/v0.6.7/
+- Release package: https://obligationfirst.org/releases/v0.6.8/
 - Assistant guide: https://obligationfirst.org/.well-known/assistant-guide.txt
 - Assistant guide manifest: https://obligationfirst.org/.well-known/assistant-guide-manifest.txt
 - Sitemap: https://obligationfirst.org/sitemap.xml
@@ -237,7 +237,17 @@ https://github.com/snapsynapse/obligation-first
 ## Offline evaluation and vocabulary documentation
 
 <!-- implementation-status:start -->
-The v0.6.7 reference package includes scope continuity evaluation. F14 qualified-time evaluation is released offline reference tooling: expected/fallback branches and evidence/date boundaries are tested, while the v0.6 record schema and production serialization are unchanged. These fixtures do not determine legal applicability or predecessor operative history. Machine status: https://obligationfirst.org/evaluation-status.json
+The v0.6.8 reference package includes scope continuity evaluation. F14 qualified-time evaluation is released offline reference tooling: expected/fallback branches and evidence/date boundaries are tested, while the v0.6 record schema and production serialization are unchanged. These fixtures do not determine legal applicability or predecessor operative history. Machine status: https://obligationfirst.org/evaluation-status.json
 <!-- implementation-status:end -->
 
 Vocabulary documentation: https://obligationfirst.org/v1/vocabulary/ . The w3id contribution is prepared but has not been submitted; permanent-IRI resolution remains pending.
+
+## Candidate acceptance and stability
+
+The accepted gates are reproducible onboarding (G1), a versioned conformance suite/report (G2), controlled canonical resolution and offline operation (G3), disclosed validation/manual-review coverage (G4), pinned-standard LegalRuleML alignment review (G5), GuideCheck profile 2.0.0 Level 3 with verifier v2.1.0 (G6), exact three-adopter compatibility (G7), and stable v1.x semantics with immutable releases and no service commitment (G8). Final v1 acceptance remains pending; local test results do not establish legal accuracy, human attestation or hosted acceptance. The accepted contract is https://github.com/snapsynapse/obligation-first/blob/main/reference/v1-acceptance-contract.md .
+
+External adoption, independent certification, LegalRuleML community feedback and upstream w3id filing, acceptance and deployment are follow-up goals, not v1.0 release prerequisites. SHACL is deferred until an RDF consumer demonstrates a need. No dates or maintenance obligations are attached to those goals.
+
+No breaking record, semantic, identifier or conformance changes within v1.x. Breaking changes require v2. Released artifacts remain immutable; corrections and deprecations are documented. No support period, update cadence, uptime, hosting duration or parallel maintenance is promised. A future v2 proposal defines its transition terms when proposed.
+
+The conditional 14-day contribution comment window, changelog disclosure and migration notes remain required where applicable. Local conformance composition and the versioned report runner are documented at https://github.com/snapsynapse/obligation-first/blob/main/reference/conformance-invocation.md and https://github.com/snapsynapse/obligation-first/blob/main/reference/contracts/conformance-report-v1.md . Reports preserve warnings, unknowns, manual evidence and explicit evaluation dates. Enacted succession does not establish immediate predecessor cessation; delayed or conditional effect and unknown operative/enforcement states remain distinct.
