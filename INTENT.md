@@ -1,8 +1,6 @@
 ---
 title: "Obligation-First INTENT"
 # of-version: intent-frontmatter
-
-Project status: WIP (repostatus.org), as of 2026-12-10.
 version: "0.6.8"
 last_updated: 2026-12-09
 status: working-hypothesis
@@ -11,6 +9,8 @@ tags: [intent, strategy, obligation-first, ontology, gist, standards]
 ---
 
 # Obligation-First INTENT
+
+Project status: WIP (repostatus.org), as of 2026-12-10.
 
 Strategy for the Obligation-First upper schema and the obligationfirst.org canonical home. Subscribes to portfolio-level working hypotheses maintained by PAICE Foundation (see [paice.foundation](https://paice.foundation/) for the public-facing portfolio; full portfolio INTENT is held privately by the Foundation and is not publicly hosted at this stage).
 

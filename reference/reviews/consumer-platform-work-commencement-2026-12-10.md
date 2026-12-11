@@ -1,0 +1,14 @@
+# Platform-work commencement consumer-fixture review, December 10, 2026
+This technical fixture update follows [EveryAILaw PR 587](https://github.com/snapsynapse/every-ai-law/pull/587). It accepts the expected graph answer for the committed owner projections, separately from human legal verification, exhaustive currentness, source admission or legal applicability.
+## Recorded owner tuple
+- EveryAILaw: `97d7c2e001224912f61b4ecdab135ecf1654c607`.
+- AI Incident Law: `fa6d8bf4a23564e69188c4da37a59e0d86c3e650`.
+- PubLedge: `a42ec537f9ae0116447d7fcb8f590e26d37e4654`.
+These are exact committed inputs; the EveryAILaw commit is the reviewed source checkpoint in an open PR, not a claim that it has merged. The existing `reviewed_on: null` remains unchanged; this note's date records agent technical review, not a human verification date.
+## Meaning preserved
+The Mata category journey keeps all 45 related duties by identifier. Exactly two duties change, and only in two fields each: `it-platform-work-decree-human-oversight` and `sk-platform-work-act-human-oversight` move from `lifecycle_status: enacted` and `operative_status: future` to `in-force` and `operative`. Both owner records reached their December 2, 2026 commencement (Italian Legislative Decree 208/2026, Article 28(1); Slovak Act 262/2026, Article IV), and the owner projection changed accordingly. Their effective dates, sources, locators, deontic class, duty-holder parties, roles, scope and admission status are unchanged. Every unresolved-question count and verbatim-text SHA-256 is unchanged.
+The traversal retains zero direct duty relations and `applicability: not-asserted`. It does not claim that the Mata court applied Italian or Slovak law or that category membership establishes an actor's legal obligations. The draft PubLedge term and legacy transparency journeys retain their prior complete expectations.
+The owner-side Slovak status change was approved by Sam Rogers as the human reviewer of the EveryAILaw source record on December 10, 2026. That approval concerns the native record; it is not carried into this fixture, whose `technical_review` stays agent-only with `human_approved: false`.
+The technical integrity metadata advances the immediate predecessor to commit `5c24e9ef55a0fb0c8e110f0e9e01d8a8c691d396` and its exact fixture-byte SHA-256, retaining the November 30 review pointer. `expected_cases_sha256` is SHA-256 of the UTF-8 bytes of compact `JSON.stringify(fixture.cases)`.
+## Scope and delivery
+Only this fixture, its consumer-contract explanation and this technical review note change. The consumer algorithm, schemas, release package, meaning-strengthening controls and category definitions remain unchanged. The local replay against the recorded tuple passed all three journeys with zero answer differences. EveryAILaw's workflows pin this repository by commit, so they move to the merged commit in a follow-up change there.
