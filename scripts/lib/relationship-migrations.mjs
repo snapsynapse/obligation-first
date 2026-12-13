@@ -4,6 +4,7 @@ import { readFile, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { validatePubledgeProposalIssuerWithdrawal, PUBLEDGE_PROPOSAL_ISSUER_WITHDRAWAL, PUBLEDGE_PROPOSAL_SOURCE } from './publedge-proposal-issuer-withdrawal.mjs';
+import { checkSwansonState, checkSwansonWithdrawal } from './ail-swanson-retirement.mjs';
 import { runAdopterAdmission } from './adopter-admission.mjs';
 import { loadRecordDir } from './adopter-kit.mjs';
 import { validateEveryAiLawMaltaAssessmentWithdrawal, EVERY_AI_LAW_MALTA_ASSESSMENT_WITHDRAWAL } from './eal-category-retirement.mjs';
@@ -172,7 +173,7 @@ export async function checkRelationshipMigrations({ expectedPath, actual, prior,
   const directory = path.dirname(expectedPath);
   const git = args => spawnSync('git', ['-C', directory, ...args], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
   const repository = git(['rev-parse', '--show-toplevel']);
-  let before = prior, root = directory;
+  let before = prior, root = directory, committedBase;
   if (repository.status === 0) {
     root = await realpath(repository.stdout.trim());
     if (process.env.CI && process.env.CI !== 'false') {
@@ -194,15 +195,28 @@ export async function checkRelationshipMigrations({ expectedPath, actual, prior,
     const relative = path.relative(root, canonicalExpected).split(path.sep).join('/');
     const committed = git(['show', `${resolved.stdout.trim()}:${relative}`]);
     assert.equal(committed.status, 0, 'Committed migration baseline unavailable');
+    committedBase = resolved.stdout.trim();
     before = JSON.parse(committed.stdout);
   }
   if (!before) return { changes: 0, boundary: 'initial fingerprint; no prior relationship claim' };
   const changes = relationshipChanges(before, actual);
-  if (!changes.length) return { changes: 0 };
-  const migrationPath = path.join(directory, 'of-relationship-migrations.json');
-  const receipts = JSON.parse(await readFile(migrationPath, 'utf8'));
-  const records = (await loadRecordDir(recordsDir, { root: recordsDir })).map(entry => entry.record);
-  await validateMigrationReceipts({ root, changes, receipts, records });
+  const ail = before.adopter === 'https://aiincidentlaw.org/';
+  if (!changes.length && !ail) return { changes: 0 };
+  const entries = await loadRecordDir(recordsDir, { root: recordsDir });
+  const records = entries.map(entry => entry.record);
+  if (checkSwansonState(before, records)) {
+    assert.equal(path.relative(root, await realpath(expectedPath)), path.join('tests', 'fixtures', 'of-contract-fingerprint.json'),
+      'Swanson withdrawal requires the canonical AIL fingerprint');
+    await checkSwansonWithdrawal({
+      before, actual, changes, entries, base: committedBase, git, digest,
+      readOwner: async file => readFile(await ownedFile(root, file))
+    });
+  } else {
+    if (!changes.length) return { changes: 0 };
+    const migrationPath = path.join(directory, 'of-relationship-migrations.json');
+    const receipts = JSON.parse(await readFile(migrationPath, 'utf8'));
+    await validateMigrationReceipts({ root, changes, receipts, records });
+  }
   const admission = runAdopterAdmission({ root });
   assert.ok(admission.passed, `Migration source admission failed: ${admission.errors.join('; ')}`);
   return { changes: changes.length };

@@ -133,3 +133,4 @@ try {
 } finally { await rm(root, { recursive: true, force: true }); }
 console.log(`Relationship migration checks passed (${cases} cases; committed baseline, exact transition, receipt and owner admission).`);
 await import('./test-publedge-proposal-issuer-withdrawal.mjs');
+await import('./test-ail-swanson-retirement.mjs');
