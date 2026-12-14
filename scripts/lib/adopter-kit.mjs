@@ -1,6 +1,6 @@
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
-import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { lstat, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { causalDateDiagnostics, CAUSAL_DIAGNOSTIC_CODES } from './causal-dates.mjs';
 
@@ -93,6 +93,39 @@ export function obligationFirstType(record) {
 
 function stableJson(value) {
   return JSON.stringify(value, null, 2);
+}
+
+function assertSafeExportSegment(value, source) {
+  if (typeof value !== "string" || !/^[A-Za-z][A-Za-z0-9_-]*$/.test(value)) {
+    throw new Error(`unsafe ${source}: ${JSON.stringify(value)} (expected one path segment)`);
+  }
+  return value;
+}
+
+function assertSafeKind(kind) {
+  assertSafeExportSegment(kind, "aggregate kind");
+  if (kind === "index") throw new Error("unsafe aggregate kind: index is reserved");
+  return kind;
+}
+
+function assertExportInputs(recordsByKind, companionDirs, recordsSubdir, requireRecordStems = false) {
+  assertSafeExportSegment(recordsSubdir, "records subdirectory");
+  for (const [kind, records] of Object.entries(recordsByKind)) {
+    assertSafeKind(kind);
+    if (requireRecordStems) for (const record of records) recordFileStem(record);
+  }
+  for (const [kind, dir] of Object.entries(companionDirs)) {
+    assertSafeKind(kind);
+    if (dir !== null && dir !== undefined && dir !== "") assertSafeExportSegment(dir, `companion directory for ${kind}`);
+  }
+}
+
+async function assertNotSymlink(file) {
+  try {
+    if ((await lstat(file)).isSymbolicLink()) throw new Error(`symlink in export path: ${file}`);
+  } catch (err) {
+    if (err.code !== "ENOENT") throw err;
+  }
 }
 
 export function isType(record, expected) {
@@ -634,6 +667,7 @@ export function validateRecordGraph(entries, options) {
 }
 
 async function cleanDir(dir, shouldClean) {
+  await assertNotSymlink(dir);
   if (shouldClean) await rm(dir, { recursive: true, force: true });
   await mkdir(dir, { recursive: true });
 }
@@ -645,6 +679,7 @@ export async function writeRecordBundle({
   generated = new Date().toISOString(),
   clean = false,
 }) {
+  assertExportInputs(recordsByKind, {}, "records");
   await cleanDir(outDir, clean);
 
   const files = {};
@@ -652,6 +687,7 @@ export async function writeRecordBundle({
   for (const [kind, records] of Object.entries(recordsByKind)) {
     files[kind] = `${kind}.json`;
     counts[kind] = records.length;
+    await assertNotSymlink(path.join(outDir, `${kind}.json`));
     await writeFile(
       path.join(outDir, `${kind}.json`),
       `${JSON.stringify({ "@context": context, generated, [kind]: records }, null, 2)}\n`,
@@ -659,17 +695,21 @@ export async function writeRecordBundle({
   }
 
   const index = { "@context": context, generated, files, counts };
+  await assertNotSymlink(path.join(outDir, "index.json"));
   await writeFile(path.join(outDir, "index.json"), `${JSON.stringify(index, null, 2)}\n`);
   return index;
 }
 
 export async function writeRecordFiles({ recordsByKind, outDir, clean = false }) {
+  assertExportInputs(recordsByKind, {}, "records", true);
   await cleanDir(outDir, clean);
 
   let count = 0;
   for (const records of Object.values(recordsByKind)) {
     for (const record of records) {
-      await writeFile(path.join(outDir, `${recordFileStem(record)}.json`), `${JSON.stringify(record, null, 2)}\n`);
+      const file = path.join(outDir, `${recordFileStem(record)}.json`);
+      await assertNotSymlink(file);
+      await writeFile(file, `${JSON.stringify(record, null, 2)}\n`);
       count += 1;
     }
   }
@@ -683,8 +723,10 @@ export async function writeCompanionRecords({
   companionDirs = DEFAULT_COMPANION_DIRS,
   clean = false,
 }) {
+  assertExportInputs(recordsByKind, companionDirs, "records", true);
+  const dirs = new Set(Object.values(companionDirs).filter(Boolean));
+  for (const dir of dirs) await assertNotSymlink(path.join(docsDir, dir));
   if (clean) {
-    const dirs = new Set(Object.values(companionDirs).filter(Boolean));
     for (const dir of dirs) await rm(path.join(docsDir, dir), { recursive: true, force: true });
   }
 
@@ -693,9 +735,12 @@ export async function writeCompanionRecords({
     const dir = companionDirs[kind];
     if (!dir) continue;
     const targetDir = path.join(docsDir, dir);
+    await assertNotSymlink(targetDir);
     await mkdir(targetDir, { recursive: true });
     for (const record of records) {
-      await writeFile(path.join(targetDir, `${recordFileStem(record)}.json`), `${JSON.stringify(record, null, 2)}\n`);
+      const file = path.join(targetDir, `${recordFileStem(record)}.json`);
+      await assertNotSymlink(file);
+      await writeFile(file, `${JSON.stringify(record, null, 2)}\n`);
       count += 1;
     }
   }
@@ -713,6 +758,12 @@ export async function writeAdopterExport({
   recordsSubdir = "records",
   companionDirs = DEFAULT_COMPANION_DIRS,
 }) {
+  assertExportInputs(recordsByKind, companionDirs, recordsSubdir, true);
+  await assertNotSymlink(apiDir);
+  await assertNotSymlink(path.join(apiDir, recordsSubdir));
+  if (docsDir) {
+    for (const dir of Object.values(companionDirs).filter(Boolean)) await assertNotSymlink(path.join(docsDir, dir));
+  }
   const index = await writeRecordBundle({ recordsByKind, outDir: apiDir, context, generated, clean });
   const recordCount = await writeRecordFiles({
     recordsByKind,
@@ -734,12 +785,35 @@ export async function validateAdopterExport({
 }) {
   const failures = [];
   const indexPath = path.join(apiDir, "index.json");
+  try {
+    assertSafeExportSegment(recordsSubdir, "records subdirectory");
+    for (const [kind, dir] of Object.entries(companionDirs)) {
+      assertSafeKind(kind);
+      if (dir !== null && dir !== undefined && dir !== "") assertSafeExportSegment(dir, `companion directory for ${kind}`);
+    }
+    await assertNotSymlink(indexPath);
+    await assertNotSymlink(path.join(apiDir, recordsSubdir));
+    if (docsDir) {
+      for (const dir of Object.values(companionDirs).filter(Boolean)) await assertNotSymlink(path.join(docsDir, dir));
+    }
+  } catch (err) {
+    return [err.message];
+  }
   let index;
 
   try {
     index = await loadJson(indexPath);
   } catch {
     return [`missing export index ${indexPath}`];
+  }
+
+  try {
+    for (const [kind, fileName] of Object.entries(index.files || {})) {
+      assertSafeKind(kind);
+      if (fileName !== `${kind}.json`) throw new Error(`unsafe aggregate file for ${kind}: ${JSON.stringify(fileName)}`);
+    }
+  } catch (err) {
+    return [err.message];
   }
 
   const recordsDir = path.join(apiDir, recordsSubdir);
@@ -751,9 +825,10 @@ export async function validateAdopterExport({
     const aggregatePath = path.join(apiDir, fileName);
     let aggregate;
     try {
+      await assertNotSymlink(aggregatePath);
       aggregate = await loadJson(aggregatePath);
-    } catch {
-      failures.push(`missing aggregate file ${aggregatePath}`);
+    } catch (err) {
+      failures.push(err.message.startsWith("symlink in export path:") ? err.message : `missing aggregate file ${aggregatePath}`);
       continue;
     }
 
@@ -775,10 +850,11 @@ export async function validateAdopterExport({
       expectedFlatFiles.add(flatName);
       const flatPath = path.join(recordsDir, flatName);
       try {
+        await assertNotSymlink(flatPath);
         const flatRecord = await loadJson(flatPath);
         if (stableJson(flatRecord) !== stableJson(record)) failures.push(`flat record differs from aggregate ${flatPath}`);
-      } catch {
-        failures.push(`missing flat record ${flatPath}`);
+      } catch (err) {
+        failures.push(err.message.startsWith("symlink in export path:") ? err.message : `missing flat record ${flatPath}`);
       }
 
       if (docsDir) {
@@ -787,12 +863,13 @@ export async function validateAdopterExport({
         expectedCompanionFiles.get(companionDir)?.add(flatName);
         const companionPath = path.join(docsDir, companionDir, flatName);
         try {
+          await assertNotSymlink(companionPath);
           const companionRecord = await loadJson(companionPath);
           if (stableJson(companionRecord) !== stableJson(record)) {
             failures.push(`companion record differs from aggregate ${companionPath}`);
           }
-        } catch {
-          failures.push(`missing companion record ${companionPath}`);
+        } catch (err) {
+          failures.push(err.message.startsWith("symlink in export path:") ? err.message : `missing companion record ${companionPath}`);
         }
       }
     }

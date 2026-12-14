@@ -114,6 +114,8 @@ This writes:
 
 `writeAdopterExport` cleans the generated output directories by default. That matters when an adopter changes export strategy, because stale generated records can otherwise remain valid JSON while no longer being part of the intended graph.
 
+The caller selects the `apiDir` and optional `docsDir` output roots. Aggregate kind names, `recordsSubdir`, and `companionDirs` values must each be one plain path segment (letters, digits, `_`, or `-`, starting with a letter); `index` is reserved as an aggregate kind. The writers reject unsafe names and symlink targets before following them. The export validator rejects a forged index file name or symlinked generated path rather than reading outside the selected roots. Keep the output roots themselves under the adopter's control; these checks do not make a hostile filesystem with concurrent path replacement safe.
+
 For lower-level integrations, the kit also exports:
 
 - `writeRecordBundle`, for aggregate files only;
