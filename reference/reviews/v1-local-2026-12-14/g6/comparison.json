@@ -1,0 +1,77 @@
+{
+  "python": "3.15.3",
+  "verifier": "d7774eed91c5ca38a40eca39fc8cd406054cc7ed",
+  "modules": {
+    "scripts/guidecheck_cli.py": "14c8432a094edcb966fba93eb4267f07d797fc43d6d45a478294e03dfd79d204",
+    "scripts/guidecheck_cli_contract.py": "cc300ca66bfc1934e1ed2be5a46070565d417fcfffb16e4ca28519185f5d0c40",
+    "scripts/guidecheck_constants.py": "923bbea8a3c0f2a5b33e6b89e4edef96f430a631d2c4ee2341faa31e639753a2",
+    "scripts/guidecheck_corrected.py": "b0fa520c1de053ed1f9f2dd9c5626fc58bcc462f56ebac593815ecfc268cef7c",
+    "scripts/guidecheck_fetch.py": "e153ac8c0d7a4e2b91794477c5be740a070aff330d3c70527021383205124499",
+    "scripts/guidecheck_fetch_worker.py": "b9f66a33d369da639a6a27b2194f5ef1df5c073e3e79e48d233dc41dee4bbfe8",
+    "scripts/guidecheck_hosted_anchors.py": "452a4d68d143aaff6296eb591955bffbcbd85916e4c1bc6b8dff4310cb93939e",
+    "scripts/guidecheck_legacy.py": "b2f2e5afefaf949cdc50846ff1ad97d5f506da50fc787afa17e26e019963efda",
+    "scripts/guidecheck_legacy_constants.py": "3ca2d25c7ee7e4320b3ad8b9a98722da861bb4e4f2cd5cc230731ab74e2c2b07",
+    "scripts/guidecheck_profiles.py": "3445093ae3ab519dadeb36d07cc1d988ec53dfbe91a7e14dfbab38984b620e7b",
+    "scripts/guidecheck_restricted.py": "cf94440cda40903aaa34011aec794e227d68cc120abd4ed5806025b1824ce92b",
+    "scripts/guidecheck_restricted_registry.py": "5311dd043916fef1c2579059491b85a4134dc78a9ae20f424e2db7bb6a58cd47",
+    "scripts/guidecheck_scan.py": "1bb5b6d1200ec379ccf7d3b9f4c8728308c7b15bea08bb59e236789ae0cb0d0b",
+    "scripts/guidecheck_strict.py": "f2a7740f9a732bacc1498d6e2e3be596294b3b12fd1ebb2d8010b11848618677",
+    "scripts/guidecheck_verify.py": "a8b8e45e7d2f80cc1f45e1e271a5f6ebb9b0e79029568521cd760b57f35de1b4"
+  },
+  "baseline": {
+    "revision": "10810e70540d6beceb78aba16b2c93ef64d7a45f",
+    "legacy": {
+      "argv": [
+        "python3",
+        "-B",
+        "guidecheck_verify.py",
+        "assistant-guide.txt",
+        "--manifest",
+        "assistant-guide-manifest.txt",
+        "--level",
+        "3"
+      ],
+      "guide_sha256": "3953f5a26e64a0510183618aa6bffad3cba9c3c254277cf4d9db7d24ce1db841",
+      "manifest_sha256": "98903af6846c6c3a9bdaaac639f8bb48812bab5597854e6a4c2eda3abac90def",
+      "exit": 1,
+      "stdout": "{\"verifier\": {\"name\": \"guidecheck-reference-local\", \"version\": \"0.7.1\", \"verifier_profile\": \"human-verifiable-assistant-guide-verifier\", \"verifier_profile_version\": \"0.7.1\", \"guide_profile\": \"human-verifiable-assistant-guide\", \"guide_profile_version\": \"0.7.1\"}, \"input\": {\"evaluation_mode\": \"local-file\", \"path\": \"assistant-guide.txt\", \"manifest_path\": \"assistant-guide-manifest.txt\"}, \"guide\": {\"bytes\": 8007, \"sha256\": \"3953f5a26e64a0510183618aa6bffad3cba9c3c254277cf4d9db7d24ce1db841\", \"achieved_level\": 2, \"level5_ready\": false}, \"local_evaluation\": {\"evaluated_at\": \"2026-12-14T17:55:37.623035Z\"}, \"summary\": {\"blocking_findings\": 2, \"warnings\": 0, \"infos\": 1}, \"findings\": [{\"id\": \"prohibited.encoded-execution\", \"severity\": \"error\", \"message\": \"decode and execute instruction\"}, {\"id\": \"metadata.last-reviewed.age\", \"severity\": \"info\", \"message\": \"last-reviewed is 100 days old\"}, {\"id\": \"anchor.independent.missing\", \"severity\": \"error\", \"message\": \"no independent anchor is available for Level 4\", \"section\": \"verifier-conformance.23\", \"remediation\": \"publish the guide hash on DNS TXT, package registry metadata, repository file, signed security.txt, or a transparency log\"}], \"manifest\": {\"path\": \"assistant-guide-manifest.txt\", \"sha256\": \"98903af6846c6c3a9bdaaac639f8bb48812bab5597854e6a4c2eda3abac90def\", \"fetched\": false, \"hash_match\": true, \"bytes_match\": true, \"valid\": true, \"guide_sha256\": \"3953f5a26e64a0510183618aa6bffad3cba9c3c254277cf4d9db7d24ce1db841\"}, \"compact_report\": \"Verifier: guidecheck-reference-local 0.7.1\\nGuide: assistant-guide.txt\\nLevel: 2\\nSHA-256: 3953f5a26e64a0510183618aa6bffad3cba9c3c254277cf4d9db7d24ce1db841\\nBlocking findings: 2\\nWarnings: 0\\nHash pinned: no\\nProceed? no\"}\n",
+      "stderr": "guidecheck_verify: note: evaluated under the 0.2.0 policy because the guide declares 0.2.0. The guide's author makes that choice, and the checks added by profile 2.0.0 did not run. Pass --require-profile-version 2.0.0 to refuse guides that do not declare it.\n"
+    },
+    "required_profile": {
+      "argv": [
+        "python3",
+        "-B",
+        "guidecheck_verify.py",
+        "assistant-guide.txt",
+        "--manifest",
+        "assistant-guide-manifest.txt",
+        "--require-profile-version",
+        "2.0.0",
+        "--level",
+        "3"
+      ],
+      "guide_sha256": "3953f5a26e64a0510183618aa6bffad3cba9c3c254277cf4d9db7d24ce1db841",
+      "manifest_sha256": "98903af6846c6c3a9bdaaac639f8bb48812bab5597854e6a4c2eda3abac90def",
+      "exit": 2,
+      "stdout": "",
+      "stderr": "guidecheck_verify: profile-version-requirement-mismatch: guide declaration does not satisfy the required profile version\n"
+    },
+    "selector_only": {
+      "argv": [
+        "python3",
+        "-B",
+        "guidecheck_verify.py",
+        "assistant-guide.txt",
+        "--require-profile-version",
+        "2.0.0",
+        "--level",
+        "3"
+      ],
+      "guide_sha256": "a0cd010dab97b45e3bc12e3b1cabca001e8d9935d66484902a9097c8054ecb15",
+      "manifest_sha256": null,
+      "exit": 1,
+      "stdout": "{\"verifier\": {\"name\": \"guidecheck-reference-local\", \"version\": \"2.1.0\", \"verifier_profile\": \"human-verifiable-assistant-guide-verifier\", \"verifier_profile_version\": \"2.0.0\", \"guide_profile\": \"human-verifiable-assistant-guide\", \"guide_profile_version\": \"2.0.0\"}, \"input\": {\"evaluation_mode\": \"local-file\", \"path\": \"assistant-guide.txt\"}, \"guide\": {\"bytes\": 8007, \"sha256\": \"a0cd010dab97b45e3bc12e3b1cabca001e8d9935d66484902a9097c8054ecb15\", \"achieved_level\": 2, \"level5_ready\": false}, \"local_evaluation\": {\"evaluated_at\": \"2026-12-14T17:55:37.770510Z\"}, \"summary\": {\"blocking_findings\": 10, \"warnings\": 0, \"infos\": 1}, \"findings\": [{\"id\": \"metadata.last-reviewed.age\", \"severity\": \"info\", \"message\": \"last-reviewed is 100 days old\"}, {\"id\": \"action.exec-unbounded\", \"severity\": \"error\", \"message\": \"named or dispatched repository execution requires a valid exec-sha256 or replacement with inline actions; exec-opaque cannot exempt it\", \"evidence\": \"validate-examples\"}, {\"id\": \"action.exec-unbounded\", \"severity\": \"error\", \"message\": \"named or dispatched repository execution requires a valid exec-sha256 or replacement with inline actions; exec-opaque cannot exempt it\", \"evidence\": \"validate-graphs\"}, {\"id\": \"action.exec-unbounded\", \"severity\": \"error\", \"message\": \"named or dispatched repository execution requires a valid exec-sha256 or replacement with inline actions; exec-opaque cannot exempt it\", \"evidence\": \"validate-adopter-kit\"}, {\"id\": \"action.exec-unbounded\", \"severity\": \"error\", \"message\": \"named or dispatched repository execution requires a valid exec-sha256 or replacement with inline actions; exec-opaque cannot exempt it\", \"evidence\": \"validate-published\"}, {\"id\": \"action.exec-unbounded\", \"severity\": \"error\", \"message\": \"named or dispatched repository execution requires a valid exec-sha256 or replacement with inline actions; exec-opaque cannot exempt it\", \"evidence\": \"validate-contracts\"}, {\"id\": \"action.exec-unbounded\", \"severity\": \"error\", \"message\": \"named or dispatched repository execution requires a valid exec-sha256 or replacement with inline actions; exec-opaque cannot exempt it\", \"evidence\": \"validate-full-repository\"}, {\"id\": \"action.exec-unbounded\", \"severity\": \"error\", \"message\": \"named or dispatched repository execution requires a valid exec-sha256 or replacement with inline actions; exec-opaque cannot exempt it\", \"evidence\": \"test-scope\"}, {\"id\": \"action.exec-unbounded\", \"severity\": \"error\", \"message\": \"named or dispatched repository execution requires a valid exec-sha256 or replacement with inline actions; exec-opaque cannot exempt it\", \"evidence\": \"validate-release-state\"}, {\"id\": \"action.exec-unbounded\", \"severity\": \"error\", \"message\": \"named or dispatched repository execution requires a valid exec-sha256 or replacement with inline actions; exec-opaque cannot exempt it\", \"evidence\": \"verify-federation\"}, {\"id\": \"anchor.independent.missing\", \"severity\": \"error\", \"message\": \"no fetched qualifying independent anchor is available for Level 4\"}], \"compact_report\": \"Verifier: guidecheck-reference-local 2.1.0\\nGuide: assistant-guide.txt\\nProfile: 2.0.0 (declared 2.0.0)\\nContent policy: corrected-content-1\\nAnchor policy: 1.0.0-strict\\nQualifying anchors: 0\\nLevel: 2\\nSHA-256: a0cd010dab97b45e3bc12e3b1cabca001e8d9935d66484902a9097c8054ecb15\\nBlocking findings: 10\\nWarnings: 0\\nHash pinned: no\\nProceed? no\", \"profile_selection\": {\"declared_version\": \"2.0.0\", \"evaluated_policy\": \"2.0.0\", \"content_policy\": \"corrected-content-1\", \"anchor_policy\": \"1.0.0-strict\"}, \"qualifying_anchor_count\": 0}\n",
+      "stderr": ""
+    }
+  }
+}

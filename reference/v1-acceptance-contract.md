@@ -1,6 +1,6 @@
 # V1.0 acceptance contract
 
-Decision date: December 8, 2026, America/Denver. Authority: Sam Rogers accepted each of the eight gates in the scope-setting conversation. Scope: Obligation-First standards strategy and release acceptance. This document records accepted criteria, not completed implementation or a release authorization. Current released version remains v0.6.7.
+Decision date: December 8, 2026, America/Denver. Authority: Sam Rogers accepted each of the eight gates in the scope-setting conversation. Scope: Obligation-First standards strategy and release acceptance. This document records accepted criteria, not completed implementation or a release authorization. The released version at the original decision was v0.6.7. The December 14 amendment below extends G5 after v0.6.8.
 
 ## Authority and boundaries
 
@@ -26,9 +26,13 @@ Require working canonical context, schema and vocabulary documentation endpoints
 
 Defer SHACL until an RDF consumer demonstrates a need. Require the existing suite to cover every normative requirement it claims to check automatically. Identify every coverage gap; resolve it or assign an explicit, reproducible manual review. Do not claim SHACL support. G2 defines the evidence and reporting contract; this gate ensures the chosen technology does not leave hidden coverage gaps.
 
-### G5: Documented LegalRuleML alignment review
+### G5: LegalRuleML alignment and bounded bidirectional exchange
 
 Replace community feedback as a prerequisite with a review against a pinned LegalRuleML standard. Trace the deontic quartet and defeasibility relations to exact source sections. Distinguish direct mappings, approximations and unsupported semantics. Provide worked examples and regression evidence for the behavior claimed. Resolve contradictions affecting the v1.0 contract. Community feedback remains a post-release goal; documented alignment is not LegalRuleML endorsement, certification or execution-engine conformance.
+
+On December 14, 2026 the steward extended G5. V1 requires an [offline bidirectional demonstration](legalruleml-exchange/README.md) between OF JSON-LD and LegalRuleML Core 1.0 Compact XML. Cover Requirement, Restriction and explicit Permission using independently authored inputs in both formats. Validate both sides, including the pinned OASIS schema and applicable §7 constraints. Compare the restored source, Term and rule identifiers, actor, condition, action and polarity with independent expectations. Reject unsupported structures with a location and reason. Retain the fixtures, versions, procedures, results and limits. A missing validation step or silent loss blocks acceptance.
+
+The demonstration is a release requirement for this project. It adds no required adopter fields or new conformance level. Limit the claim to the tested subset and directions. Full interoperability and equivalent reasoning remain unproven.
 
 ### G6: GuideCheck released-profile acceptance
 

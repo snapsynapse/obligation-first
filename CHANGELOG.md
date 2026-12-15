@@ -1,6 +1,14 @@
 # Changelog
 
-## v0.6.8 - 2026-12-09 (local draft)
+## v0.6.9 - 2026-12-14 (local draft)
+
+- Correct gist and LegalRuleML attribution in the protocol, schema description, examples and discovery material. Preserve v0.6 record shapes, semantics, context mappings and adopter ranges.
+- Add an offline demonstration of exchange in both directions for a bounded synthetic LegalRuleML profile. Full interoperability remains unproven.
+- Move the assistant guide to guide version 0.2.0 and profile 2.0.0. Limit execution to six individually approved validators and check the hashes of the entry points, their first-party imports and package metadata.
+- Include the platform-work commencement case in consumer tests, cover the withdrawal of six Swanson relationships and restrict adopter exports to the selected roots. Use trusted roots without concurrent path changes.
+- Preserve earlier packages. Publication, hosted acceptance and final v1 evidence are separate.
+
+## v0.6.8 - 2026-12-09 (prepared, published December 10)
 
 - Reconcile the accepted F01-F12 protocol/reference documentation and current README, site, structured FAQ and discovery claims with the eight-gate v1.0 contract. Remove the parallel-maintenance promise and obsolete external adoption, certification, feedback, SHACL and upstream-filing release prerequisites; retain those follow-ups without service guarantees.
 - Preserve the external-adopter-conditional 14-day comment window, explicit breaking-change changelog disclosure and migration-note requirements. No governance waiver or final v1 gate completion is claimed.

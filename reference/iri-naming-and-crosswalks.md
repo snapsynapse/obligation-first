@@ -49,7 +49,7 @@ Cross-cutting (every entity):
 | Term | Akoma Ntoso element IRI (`akn_uri`) | SHOULD | provision has an AKN representation |
 | Term | `section` (human) | MUST | always |
 | Term | executable encoding (Catala etc.) | MAY | executable logic exists |
-| Obligation | LegalRuleML deontic alignment | SHOULD | the `of:` deontic class already maps |
+| Obligation | LegalRuleML deontic alignment | SHOULD | apply the [operator and reparation limits](crosswalks/legalruleml.md) |
 | Obligation | EuroVoc concept (`sameAs`) | SHOULD | subject has a EuroVoc concept |
 | Proceeding | ECLI | MUST | ECLI jurisdiction |
 | Proceeding | neutral citation | MUST | common-law neutral-citation jurisdiction, no ECLI |

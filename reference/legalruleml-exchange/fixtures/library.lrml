@@ -1,0 +1,51 @@
+<l:LegalRuleML xmlns:l="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:r="http://ruleml.org/spec">
+  <l:LegalSources>
+    <l:LegalSource sameAs="https://example.org/policy/library" key="source"/>
+  </l:LegalSources>
+  <l:Associations>
+    <l:Association><l:appliesSource keyref="#source"/><l:toTarget keyref="#access"/></l:Association>
+    <l:Association><l:appliesSource keyref="#source"/><l:toTarget keyref="#returns"/></l:Association>
+    <l:Association><l:appliesSource keyref="#source"/><l:toTarget keyref="#holds"/></l:Association>
+  </l:Associations>
+  <l:Statements>
+    <l:PrescriptiveStatement key="access">
+      <r:Rule key="https://example.org/rule/three">
+        <r:if>
+          <r:Atom><r:Rel iri="https://example.org/condition/the-library-is-open"/><r:Ind iri="https://example.org/party/sam"/></r:Atom>
+        </r:if>
+        <r:then>
+          <l:Permission>
+            <r:slot><l:Bearer/><r:Ind iri="https://example.org/party/sam"/></r:slot>
+            <r:Atom><r:Rel iri="https://example.org/action/use-the-archive"/><r:Ind iri="https://example.org/party/sam"/></r:Atom>
+          </l:Permission>
+        </r:then>
+      </r:Rule>
+    </l:PrescriptiveStatement>
+    <l:PrescriptiveStatement key="returns">
+      <r:Rule key="https://example.org/rule/one">
+        <r:if>
+          <r:Atom><r:Rel iri="https://example.org/condition/a-loan-is-due"/><r:Ind iri="https://example.org/party/alex"/></r:Atom>
+        </r:if>
+        <r:then>
+          <l:Obligation>
+            <r:slot><l:Bearer/><r:Ind iri="https://example.org/party/alex"/></r:slot>
+            <r:Atom><r:Rel iri="https://example.org/action/return-the-book"/><r:Ind iri="https://example.org/party/alex"/></r:Atom>
+          </l:Obligation>
+        </r:then>
+      </r:Rule>
+    </l:PrescriptiveStatement>
+    <l:PrescriptiveStatement key="holds">
+      <r:Rule key="https://example.org/rule/two">
+        <r:if>
+          <r:Atom><r:Rel iri="https://example.org/condition/a-hold-is-active"/><r:Ind iri="https://example.org/party/alex"/></r:Atom>
+        </r:if>
+        <r:then>
+          <l:Prohibition>
+            <r:slot><l:Bearer/><r:Ind iri="https://example.org/party/alex"/></r:slot>
+            <r:Atom><r:Rel iri="https://example.org/action/renew-the-loan"/><r:Ind iri="https://example.org/party/alex"/></r:Atom>
+          </l:Prohibition>
+        </r:then>
+      </r:Rule>
+    </l:PrescriptiveStatement>
+  </l:Statements>
+</l:LegalRuleML>

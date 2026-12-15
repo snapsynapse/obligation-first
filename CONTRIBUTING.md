@@ -12,7 +12,7 @@ Obligation-First is drafting in public. Contributions are welcome.
 ## What we don't want
 
 - Speculative additions to the spine. The four-role spine is small on purpose.
-- New deontic operators beyond the LegalRuleML quartet. If you need a fifth, the bar is high.
+- New deontic operators beyond the Obligation-First quartet. If you need a fifth, the bar is high.
 - Scope expansion beyond the three target domains (statutes, proceedings, joint interpretations).
 
 ## How to contribute

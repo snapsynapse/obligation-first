@@ -1,0 +1,543 @@
+{
+  "format": "1.0.0",
+  "invocation": "00286539-8e46-46d8-9ed7-ff72f36efa2f",
+  "spec": "0.6.8",
+  "revision": "582e76e5f8de58afe4e6cdfa693d27f703a1785b",
+  "status": "blocked",
+  "complete": false,
+  "exitCode": 2,
+  "integrity": {
+    "valid": true,
+    "errors": []
+  },
+  "coverage": {
+    "requirements": 26,
+    "fixtures": 65,
+    "actual_requirements": 17,
+    "executed_fixtures": 65,
+    "branches": 16
+  },
+  "network": {
+    "mode": "node-api-denial",
+    "self_tests": 6,
+    "denials": 6,
+    "limitation": "Node API blocking for this registered worker; not an OS firewall."
+  },
+  "sources": [
+    {
+      "owner": "spec",
+      "role": "spec",
+      "identity": {
+        "kind": "git",
+        "revision": "582e76e5f8de58afe4e6cdfa693d27f703a1785b",
+        "tree": "9492587e4c1ac6414a6a197d581ef670df1495c0",
+        "dirty": false,
+        "content_inventory_sha256": "afb347afca5ea4a5e6e23282121875b8439d80b359bd88793fef6f9b59761611",
+        "archive_sha256": null
+      }
+    },
+    {
+      "owner": "library",
+      "role": "adopter",
+      "identity": {
+        "kind": "archive",
+        "revision": null,
+        "tree": null,
+        "dirty": null,
+        "content_inventory_sha256": "4633bdaaed5608bc1fe7940ae89e06019716b0f6ef23237a2cb92b3cc1f84059",
+        "archive_sha256": "4633bdaaed5608bc1fe7940ae89e06019716b0f6ef23237a2cb92b3cc1f84059"
+      }
+    },
+    {
+      "owner": "verifier",
+      "role": "verifier",
+      "identity": {
+        "kind": "git",
+        "revision": "582e76e5f8de58afe4e6cdfa693d27f703a1785b",
+        "tree": "9492587e4c1ac6414a6a197d581ef670df1495c0",
+        "dirty": false,
+        "content_inventory_sha256": "35586b946d97e4051b528182c173bd9cc1e418c3b4ff8f4649137903d55ede90",
+        "archive_sha256": null
+      }
+    }
+  ],
+  "checks": [
+    [
+      "run/offline",
+      "pass",
+      []
+    ],
+    [
+      "run/dependencies",
+      "pass",
+      []
+    ],
+    [
+      "local/inventory",
+      "pass",
+      []
+    ],
+    [
+      "local/profile",
+      "pass",
+      []
+    ],
+    [
+      "local/record-naming",
+      "pass",
+      []
+    ],
+    [
+      "local/shape",
+      "pass",
+      []
+    ],
+    [
+      "local/graph",
+      "pass",
+      []
+    ],
+    [
+      "local/jsonld",
+      "pass",
+      []
+    ],
+    [
+      "local/export-parity",
+      "pass",
+      []
+    ],
+    [
+      "local/identifier-continuity",
+      "pass",
+      []
+    ],
+    [
+      "local/level3",
+      "not-applicable",
+      []
+    ],
+    [
+      "fixture/export-valid",
+      "pass",
+      []
+    ],
+    [
+      "fixture/export-shape",
+      "pass",
+      [
+        "CF-SHAPE"
+      ]
+    ],
+    [
+      "fixture/export-graph",
+      "pass",
+      [
+        "OF-GRAPH-WRONG-REFERENCE-TYPE"
+      ]
+    ],
+    [
+      "fixture/export-naming",
+      "pass",
+      [
+        "CF-RECORD-NAMING",
+        "OF-CONTINUITY-REMOVED-ID"
+      ]
+    ],
+    [
+      "fixture/export-jsonld",
+      "pass",
+      [
+        "OF-JSONLD-REMOTE-CONTEXT"
+      ]
+    ],
+    [
+      "fixture/export-parity",
+      "pass",
+      [
+        "CF-EXPORT-PARITY"
+      ]
+    ],
+    [
+      "fixture/export-warning",
+      "pass",
+      [
+        "OF-WARN-UNMAPPED-VOCABULARY"
+      ]
+    ],
+    [
+      "fixture/export-level3",
+      "pass",
+      []
+    ],
+    [
+      "fixture/export-level3-missing",
+      "pass",
+      [
+        "CF-INVENTORY"
+      ]
+    ],
+    [
+      "fixture/graph/OF-TIME-FUTURE-EVIDENCE/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-TIME-FUTURE-EVIDENCE/negative",
+      "pass",
+      [
+        "OF-TIME-FUTURE-EVIDENCE"
+      ]
+    ],
+    [
+      "fixture/graph/OF-TIME-DECISION-BEFORE-FILING/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-TIME-DECISION-BEFORE-FILING/negative",
+      "pass",
+      [
+        "OF-TIME-DECISION-BEFORE-FILING"
+      ]
+    ],
+    [
+      "fixture/graph/OF-TIME-VACATES-BEFORE-DECISION/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-TIME-VACATES-BEFORE-DECISION/negative",
+      "pass",
+      [
+        "OF-TIME-VACATES-BEFORE-DECISION"
+      ]
+    ],
+    [
+      "fixture/graph/OF-TIME-SUNSET-OPERATIVE/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-TIME-SUNSET-OPERATIVE/negative",
+      "pass",
+      [
+        "OF-TIME-SUNSET-OPERATIVE"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-MISSING-ID/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-MISSING-ID/negative",
+      "pass",
+      [
+        "OF-GRAPH-MISSING-ID"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-DUPLICATE-ID/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-DUPLICATE-ID/negative",
+      "pass",
+      [
+        "OF-GRAPH-DUPLICATE-ID"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-MISSING-LOCAL-REFERENCE/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-MISSING-LOCAL-REFERENCE/negative",
+      "pass",
+      [
+        "OF-GRAPH-MISSING-LOCAL-REFERENCE"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-WRONG-REFERENCE-TYPE/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-WRONG-REFERENCE-TYPE/negative",
+      "pass",
+      [
+        "OF-GRAPH-WRONG-REFERENCE-TYPE"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-INVALID-FIELD-DOMAIN/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-INVALID-FIELD-DOMAIN/negative",
+      "pass",
+      [
+        "OF-GRAPH-INVALID-FIELD-DOMAIN"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-HAS-TERM-INVERSE/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-HAS-TERM-INVERSE/negative",
+      "pass",
+      [
+        "OF-GRAPH-HAS-TERM-INVERSE"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-CREATES-INVERSE/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-CREATES-INVERSE/negative",
+      "pass",
+      [
+        "OF-GRAPH-CREATES-INVERSE"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-RECOGNIZES-INVERSE/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-RECOGNIZES-INVERSE/negative",
+      "pass",
+      [
+        "OF-GRAPH-RECOGNIZES-INVERSE"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-IMPOSES-INVERSE/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-IMPOSES-INVERSE/negative",
+      "pass",
+      [
+        "OF-GRAPH-IMPOSES-INVERSE"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-SELF-TRIGGER/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-SELF-TRIGGER/negative",
+      "pass",
+      [
+        "OF-GRAPH-SELF-TRIGGER"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-CATEGORY-EXACT-MATCH/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-CATEGORY-EXACT-MATCH/negative",
+      "pass",
+      [
+        "OF-GRAPH-CATEGORY-EXACT-MATCH"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-DUPLICATE-RELATION-ALIAS/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-DUPLICATE-RELATION-ALIAS/negative",
+      "pass",
+      [
+        "OF-GRAPH-DUPLICATE-RELATION-ALIAS"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-ISSUED-DETERMINATION-DECIDES/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-ISSUED-DETERMINATION-DECIDES/negative",
+      "pass",
+      [
+        "OF-GRAPH-ISSUED-DETERMINATION-DECIDES"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-ISSUED-DETERMINATION-TARGET/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-ISSUED-DETERMINATION-TARGET/negative",
+      "pass",
+      [
+        "OF-GRAPH-ISSUED-DETERMINATION-TARGET"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-ADJUDICATIVE-DETERMINATION-DECIDES/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-ADJUDICATIVE-DETERMINATION-DECIDES/negative",
+      "pass",
+      [
+        "OF-GRAPH-ADJUDICATIVE-DETERMINATION-DECIDES"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-WOULD-SUPERSEDE-LIFECYCLE/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-WOULD-SUPERSEDE-LIFECYCLE/negative",
+      "pass",
+      [
+        "OF-GRAPH-WOULD-SUPERSEDE-LIFECYCLE"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-FUTURE-ENFORCEMENT/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-FUTURE-ENFORCEMENT/negative",
+      "pass",
+      [
+        "OF-GRAPH-FUTURE-ENFORCEMENT"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-VOLUNTARY-ENFORCEMENT-BASIS/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-VOLUNTARY-ENFORCEMENT-BASIS/negative",
+      "pass",
+      [
+        "OF-GRAPH-VOLUNTARY-ENFORCEMENT-BASIS"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-INACTIVE-ENFORCEMENT/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-INACTIVE-ENFORCEMENT/negative",
+      "pass",
+      [
+        "OF-GRAPH-INACTIVE-ENFORCEMENT"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-FUTURE-OPERATIVE/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-FUTURE-OPERATIVE/negative",
+      "pass",
+      [
+        "OF-GRAPH-FUTURE-OPERATIVE"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-PROCEEDING-DETERMINATION-SCOPE/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-PROCEEDING-DETERMINATION-SCOPE/negative",
+      "pass",
+      [
+        "OF-GRAPH-PROCEEDING-DETERMINATION-SCOPE"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-CONSTRAINED-ENFORCEMENT-EVIDENCE/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-CONSTRAINED-ENFORCEMENT-EVIDENCE/negative",
+      "pass",
+      [
+        "OF-GRAPH-CONSTRAINED-ENFORCEMENT-EVIDENCE"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-VACATED-DETERMINATION-RELATION/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-VACATED-DETERMINATION-RELATION/negative",
+      "pass",
+      [
+        "OF-GRAPH-VACATED-DETERMINATION-RELATION"
+      ]
+    ],
+    [
+      "fixture/graph/OF-GRAPH-DEFEASIBILITY-CYCLE/positive",
+      "pass",
+      []
+    ],
+    [
+      "fixture/graph/OF-GRAPH-DEFEASIBILITY-CYCLE/negative",
+      "pass",
+      [
+        "OF-GRAPH-DEFEASIBILITY-CYCLE"
+      ]
+    ],
+    [
+      "manual/MR-SOURCE",
+      "pending",
+      []
+    ],
+    [
+      "manual/MR-NORMATIVE-GAPS",
+      "pending",
+      []
+    ],
+    [
+      "run/components",
+      "not-applicable",
+      []
+    ],
+    [
+      "run/snapshot-integrity",
+      "pass",
+      []
+    ],
+    [
+      "run/source-identity",
+      "pass",
+      []
+    ]
+  ],
+  "errors": []
+}

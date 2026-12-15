@@ -5,7 +5,7 @@
 ![Obligation-First — an open upper schema for normative content. Bound to gist. Aligned with LegalRuleML.](imgs/og.png)
 
 <!-- of-version: readme-badge -->
-[![Spec](https://img.shields.io/badge/spec-v0.6.8-orange)](PROTOCOL.md)
+[![Spec](https://img.shields.io/badge/spec-v0.6.9-orange)](PROTOCOL.md)
 [![Content license: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey)](LICENSE-CC-BY-4.0)
 [![Code license: Apache 2.0](https://img.shields.io/badge/code-Apache%202.0-lightgrey)](LICENSE-APACHE)
 [![Bound to gist](https://img.shields.io/badge/ontology-gist-green)](https://semanticarts.com/gist/)
@@ -15,7 +15,7 @@ A shared upper schema for normative content, including laws, cases, and agreemen
 Obligation-First is a methodology and a JSON-LD context. The methodology says that normative content is best modeled by what it requires, not what it says. The schema gives that methodology a machine-readable shape.
 
 <!-- of-version: readme-live -->
-**Canonical home: [obligationfirst.org](https://obligationfirst.org/). This repository describes the v0.6.8 draft reference package. Publication and delivery evidence are recorded separately. Its v0.6 semantic contract is implemented across EveryAILaw, PubLedge, and AI Incident Law. Remaining v1.0 gates are tracked in [ROADMAP.md](ROADMAP.md).**
+**Canonical home: [obligationfirst.org](https://obligationfirst.org/). This repository describes the v0.6.9 draft reference package. Publication and delivery evidence are recorded separately. Its v0.6 semantic contract is implemented across EveryAILaw, PubLedge, and AI Incident Law. Remaining v1.0 gates are tracked in [ROADMAP.md](ROADMAP.md).**
 
 ## Scope continuity evaluation
 
@@ -30,7 +30,7 @@ Run `npm run test:scope` for the deterministic shared evals. Adopter checks requ
 ## Implementation status beyond the release package
 
 <!-- implementation-status:start -->
-The v0.6.8 reference package includes scope continuity evaluation. F14 qualified-time evaluation is released offline reference tooling: expected/fallback branches and evidence/date boundaries are tested, while the v0.6 record schema and production serialization are unchanged. These fixtures do not determine legal applicability or predecessor operative history.
+The v0.6.9 reference package includes scope continuity evaluation. F14 qualified-time evaluation is released offline reference tooling: expected/fallback branches and evidence/date boundaries are tested, while the v0.6 record schema and production serialization are unchanged. These fixtures do not determine legal applicability or predecessor operative history.
 <!-- implementation-status:end -->
 
 The [machine-readable evaluation status](https://obligationfirst.org/evaluation-status.json) supplements the release-versioned agent files. Its repository source is [implementation-status.json](reference/implementation-status.json); the served copy becomes available after deployment. It is not evidence of deployment or an immutable release manifest. See the [F14 contract](reference/contracts/qualified-time-fixture-v1.md), [reference index](reference/README.md), and [documentation audit](reference/documentation-audit-2026-09-05.md).
@@ -130,14 +130,14 @@ npm test
 ```
 The full suite validates search, worked and explicitly inventoried documentation examples, graph constraints, adopter-kit helpers, published artifacts, version/date/status parity, release metadata, frozen score replay, hosted-verifier failure cases, and GuideCheck assistant-guide provenance. Hosted acceptance itself runs separately after publication.
 
-## Assistant-assisted setup
+## Assistant-assisted validation
 
-If you use a coding assistant to install, validate, or modify this repo, start from the GuideCheck guide:
+For assistant-assisted validation, compare the canonical guide with the checkout before acting.
 Literal
 ```bash
 curl https://obligationfirst.org/.well-known/assistant-guide.txt
 ```
-Verify it with https://guidecheck.org/verify or another conformant verifier before asking the assistant to act. The guide is published with an integrity sidecar manifest at `https://obligationfirst.org/.well-known/assistant-guide-manifest.txt`; the same guide bytes are also present at repository root as `assistant-guide.txt`. The sidecar supplies provenance evidence, not an achieved conformance level. The retained profile and frozen-verifier exception are documented in [INTENT.md](INTENT.md#exceptions-to-repo-standards).
+Verify the exact bytes with https://guidecheck.org/verify or a conformant verifier. Require profile 2.0.0 and Level 3, report all findings and obtain user confirmation. Stop if the canonical guide differs from `assistant-guide.txt`. The guide covers two public file inspections and six local validators. Each validator requires separate approval and independent verification of all 17 file hashes. Installation, edits and networked actions are outside the guide. The [sidecar](https://obligationfirst.org/.well-known/assistant-guide-manifest.txt) records provenance. It does not establish safety or Level 4.
 
 Conformance is not safety. Read the guide, confirm the reported hash, and keep normal sandboxing, least privilege, and human approval in place.
 
@@ -166,7 +166,7 @@ The released record and discovery artifacts are served at the URLs below. The pl
 | [`/llms.txt`](https://obligationfirst.org/llms.txt), [`/llms-full.txt`](https://obligationfirst.org/llms-full.txt) | LLM-readable summary + full context |
 | [`/agents.json`](https://obligationfirst.org/agents.json) | Agent capabilities and endpoint inventory |
 <!-- of-version: readme-release-url -->
-| [`/releases/v0.6.8/`](https://obligationfirst.org/releases/v0.6.8/) | Current release package manifest and checksums |
+| [`/releases/v0.6.9/`](https://obligationfirst.org/releases/v0.6.9/) | Current release package manifest and checksums |
 | [`/.well-known/assistant-guide.txt`](https://obligationfirst.org/.well-known/assistant-guide.txt) | GuideCheck Human-Verifiable Assistant Guide for assistant-assisted repo work |
 | [`/.well-known/assistant-guide-manifest.txt`](https://obligationfirst.org/.well-known/assistant-guide-manifest.txt) | GuideCheck hash and byte-count sidecar for the assistant guide |
 | [`/feed.xml`](https://obligationfirst.org/feed.xml) | Atom feed of releases |
@@ -211,9 +211,9 @@ The IRI prefix `https://obligationfirst.org/v1/` is the live resolution target. 
 ## Status
 
 <!-- of-version: readme-current -->
-v0.6.8 is a draft reference specification. The v0.6 semantic contract is implemented across Obligation-First, EveryAILaw, PubLedge, and AI Incident Law. It separates issuance, administration, enforcement, and adjudication; separates force, lifecycle, operative effect, and enforcement; distinguishes source text from editorial summary; adds Party, Jurisdiction, and Tombstone; and makes shared provenance and graph coherence testable. Legacy v0.5 record shapes remain schema-valid, while migrated profiles declare the v0.6 range and use the deterministic migration contract.
+v0.6.9 is a draft reference specification. The v0.6 semantic contract is implemented across Obligation-First, EveryAILaw, PubLedge, and AI Incident Law. It separates issuance, administration, enforcement, and adjudication; separates force, lifecycle, operative effect, and enforcement; distinguishes source text from editorial summary; adds Party, Jurisdiction, and Tombstone; and makes shared provenance and graph coherence testable. Legacy v0.5 record shapes remain schema-valid, while migrated profiles declare the v0.6 range and use the deterministic migration contract.
 
-The [accepted v1.0 contract](reference/v1-acceptance-contract.md) replaces the older external prerequisites. The accepted gates are reproducible onboarding (G1), a versioned conformance suite/report (G2), controlled canonical resolution and offline operation (G3), disclosed validation/manual-review coverage (G4), pinned-standard LegalRuleML alignment review (G5), GuideCheck profile 2.0.0 Level 3 with verifier v2.1.0 (G6), exact three-adopter compatibility (G7), and stable v1.x semantics with immutable releases and no service commitment (G8). These gates remain open for final candidate evidence; the local F04-F12 implementation and this documentation reconciliation do not award v1.0 acceptance.
+The [accepted v1.0 contract](reference/v1-acceptance-contract.md) replaces the older external prerequisites. The accepted gates are reproducible onboarding (G1), a versioned conformance suite/report (G2), controlled canonical resolution and offline operation (G3), disclosed validation/manual-review coverage (G4), LegalRuleML alignment and [bounded bidirectional exchange](reference/legalruleml-exchange/README.md) (G5), GuideCheck profile 2.0.0 Level 3 with verifier v2.1.0 (G6), exact three-adopter compatibility (G7), and stable v1.x semantics with immutable releases and no service commitment (G8). These gates remain open for final candidate evidence; the local F04-F12 implementation and this documentation reconciliation do not award v1.0 acceptance.
 
 External adoption, independent certification, LegalRuleML community feedback and upstream w3id filing, acceptance and deployment are follow-up goals, not v1.0 release prerequisites. SHACL is deferred until an RDF consumer demonstrates a need. No dates or maintenance obligations are attached to those goals.
 

@@ -1,7 +1,7 @@
 # Obligation-First — full LLM context
 
 <!-- of-version: llms-full-current -->
-> An open upper schema for normative content (laws, cases, joint interpretations) bound to Semantic Arts gist. v0.6.8 is a draft reference specification; publication and delivery evidence are separate. Record `@id` values are adopter-local, opaque, and permanent. Jurisdiction represents legal competence, with territorial and institutional scope modeled independently.
+> An open upper schema for normative content (laws, cases, joint interpretations) bound to Semantic Arts gist. v0.6.9 is a draft reference specification; publication and delivery evidence are separate. Record `@id` values are adopter-local, opaque, and permanent. Jurisdiction represents legal competence, with territorial and institutional scope modeled independently.
 
 This file is the deeper companion to llms.txt. Where llms.txt gives a one-screen summary, this file is the full context an LLM-powered tool needs to reason about Obligation-First, generate adopter records, or answer detailed questions without scraping.
 
@@ -47,14 +47,14 @@ Source of truth: https://github.com/snapsynapse/obligation-first/blob/main/PROTO
 
 ### The deontic quartet
 
-| of: term | LegalRuleML | gist | Meaning |
+| of: term | LegalRuleML 1.0 operator comparison (§3.4) | gist | Meaning |
 |---|---|---|---|
 | of:Requirement | lrml:Obligation | gist:Requirement | A primary duty to act |
 | of:Restriction | lrml:Prohibition | gist:Restriction | A primary duty to refrain |
 | of:Permission | lrml:Permission | gist:Permission | An authorized capacity to act |
-| of:Reparation | lrml:Reparation | gist:Requirement + gist:Intention (+ gist:Event when actuated) — see note | A secondary duty triggered by violation of a primary obligation |
+| of:Reparation | Approximate reparation pattern (§4.2.3.2) | gist:Requirement + gist:Intention (+ gist:Event when actuated) — see note | A secondary duty triggered by violation of a primary obligation |
 
-v0.2 closed the open gist binding for of:Reparation per Semantic Arts feedback (Dave McComb, 2026-05-26). The of:Reparation class is preserved as a distinct deontic subclass — LegalRuleML 1:1 alignment and SPARQL queryability depend on it. The gist binding is the layered pattern: gist:Requirement for the secondary duty itself, gist:Intention for the declared legislative intent attached to the creating Term, and (when the remedy is actually ordered or carried out) gist:Event conceptually, recorded via the proceeding strand.
+v0.2 closed the open gist binding for of:Reparation per Semantic Arts feedback (Dave McComb, 2026-05-26). OF records a distinct secondary duty. LegalRuleML Reparation links a penalty statement and a prescription. Only Requirement, Restriction and explicit Permission correspond directly at operator level. Preserve unclassified obligations as unknown. The gist binding is the layered pattern: gist:Requirement for the secondary duty itself, gist:Intention for the declared legislative intent attached to the creating Term, and (when the remedy is actually ordered or carried out) gist:Event conceptually, recorded via the proceeding strand.
 
 ### Core relations (full list)
 
@@ -72,9 +72,9 @@ v0.2 closed the open gist binding for of:Reparation per Semantic Arts feedback (
 - gist:isCategorizedBy (Obligation → ObligationCategory[]) - classification; exactMatch is not membership
 - of:constrains (Determination → Instrument, Term, Obligation, or Determination) - causal limit on present effect
 - of:resultingInstrument (Determination → Instrument[]) - joins an issuance act to a forward-looking normative artifact
-- of:defeats (Term → Term[]) — Term-level override per Lawsky default logic / LegalRuleML §7.4. General/fallback defeasibility predicate.
-- of:rebuts (Term → Term[]) — subproperty of of:defeats. Defeating Term reaches the opposite conclusion (LegalRuleML §7.4 rebut). Entails of:defeats. Added in v0.2.
-- of:undercuts (Term → Term[]) — subproperty of of:defeats. Defeating Term denies the rule's applicability in this context (LegalRuleML §7.4 undercut). Entails of:defeats. Added in v0.2.
+- of:defeats (Term → Term[]) — Term priority approximates LegalRuleML rule priority (§§3.4 and 4.2.1) when the corresponding rules are known. General/fallback defeasibility predicate.
+- of:rebuts (Term → Term[]) — subproperty of of:defeats. Defeating Term reaches the opposite conclusion (OF refinement). Entails of:defeats. Added in v0.2.
+- of:undercuts (Term → Term[]) — subproperty of of:defeats. Defeating Term denies the rule's applicability in this context (OF refinement). Entails of:defeats. Added in v0.2.
 - of:violationOf - Legacy key accepted for compatibility, deprecated for new authoring in this reference candidate. Use triggers_on_violation_of on the Reparation pointing to the primary Obligation. No inverse inference or automatic conversion of legacy assertions is introduced.
 - of:supersedes (Instrument → Instrument[]) — post-enactment whole-Instrument replacement
 - of:wouldSupersede (Instrument → Instrument[]) — subjunctive form for proposed Instruments
@@ -188,12 +188,12 @@ For assistant-assisted repository work, use the GuideCheck artifact at `https://
 
 Required ceremony:
 1. Fetch the guide without credentials.
-2. Verify it with https://guidecheck.org/verify or another conformant verifier.
+2. Verify it with https://guidecheck.org/verify or another conformant verifier. Require profile 2.0.0, Level 3 and an exact match to the checkout.
 3. Report verifier name and version, achieved level, guide SHA-256, blocking findings, and warnings.
 4. Ask the user to confirm they have read the guide and approve proceeding under the reported level.
-5. Do not execute actions before confirmation.
+5. Do not execute actions before confirmation. The guide covers two public file inspections and six local validators. Each validator requires separate approval and independent verification of all 17 file hashes. Installation, edits and networked actions are outside the guide.
 
-The integrity manifest is at `https://obligationfirst.org/.well-known/assistant-guide-manifest.txt`. It pins the guide SHA-256 and byte count and uses the public repository copy at `assistant-guide.txt` as the repository-file anchor. This is a provenance check, not a safety claim. The sidecar alone does not establish the achieved conformance level; consult the repository INTENT.md for the retained profile and frozen-verifier exception.
+The integrity manifest is at `https://obligationfirst.org/.well-known/assistant-guide-manifest.txt`. It pins the guide SHA-256 and byte count and uses the public repository copy at `assistant-guide.txt` as the repository-file anchor. This is a provenance check, not a safety claim. The sidecar alone does not establish the achieved conformance level.
 
 ## Endpoints
 
@@ -213,7 +213,7 @@ The integrity manifest is at `https://obligationfirst.org/.well-known/assistant-
 - ExecutableEncoding schema: https://obligationfirst.org/v1/schema/executable-encoding.schema.json
 - Naming profile schema: https://obligationfirst.org/v1/schema/naming-profile.schema.json
 <!-- of-version: llms-full-release-url -->
-- Release package: https://obligationfirst.org/releases/v0.6.8/
+- Release package: https://obligationfirst.org/releases/v0.6.9/
 - Assistant guide: https://obligationfirst.org/.well-known/assistant-guide.txt
 - Assistant guide manifest: https://obligationfirst.org/.well-known/assistant-guide-manifest.txt
 - Sitemap: https://obligationfirst.org/sitemap.xml
@@ -237,14 +237,14 @@ https://github.com/snapsynapse/obligation-first
 ## Offline evaluation and vocabulary documentation
 
 <!-- implementation-status:start -->
-The v0.6.8 reference package includes scope continuity evaluation. F14 qualified-time evaluation is released offline reference tooling: expected/fallback branches and evidence/date boundaries are tested, while the v0.6 record schema and production serialization are unchanged. These fixtures do not determine legal applicability or predecessor operative history. Machine status: https://obligationfirst.org/evaluation-status.json
+The v0.6.9 reference package includes scope continuity evaluation. F14 qualified-time evaluation is released offline reference tooling: expected/fallback branches and evidence/date boundaries are tested, while the v0.6 record schema and production serialization are unchanged. These fixtures do not determine legal applicability or predecessor operative history. Machine status: https://obligationfirst.org/evaluation-status.json
 <!-- implementation-status:end -->
 
 Vocabulary documentation: https://obligationfirst.org/v1/vocabulary/ . The w3id contribution is prepared but has not been submitted; permanent-IRI resolution remains pending.
 
 ## Candidate acceptance and stability
 
-The accepted gates are reproducible onboarding (G1), a versioned conformance suite/report (G2), controlled canonical resolution and offline operation (G3), disclosed validation/manual-review coverage (G4), pinned-standard LegalRuleML alignment review (G5), GuideCheck profile 2.0.0 Level 3 with verifier v2.1.0 (G6), exact three-adopter compatibility (G7), and stable v1.x semantics with immutable releases and no service commitment (G8). Final v1 acceptance remains pending; local test results do not establish legal accuracy, human attestation or hosted acceptance. The accepted contract is https://github.com/snapsynapse/obligation-first/blob/main/reference/v1-acceptance-contract.md .
+The accepted gates are reproducible onboarding (G1), a versioned conformance suite/report (G2), controlled canonical resolution and offline operation (G3), disclosed validation/manual-review coverage (G4), LegalRuleML alignment review and bounded bidirectional exchange for Requirement, Restriction and explicit Permission (G5), GuideCheck profile 2.0.0 Level 3 with verifier v2.1.0 (G6), exact three-adopter compatibility (G7), and stable v1.x semantics with immutable releases and no service commitment (G8). Final v1 acceptance remains pending; local test results do not establish legal accuracy, human attestation or hosted acceptance. The accepted contract is https://github.com/snapsynapse/obligation-first/blob/main/reference/v1-acceptance-contract.md .
 
 External adoption, independent certification, LegalRuleML community feedback and upstream w3id filing, acceptance and deployment are follow-up goals, not v1.0 release prerequisites. SHACL is deferred until an RDF consumer demonstrates a need. No dates or maintenance obligations are attached to those goals.
 

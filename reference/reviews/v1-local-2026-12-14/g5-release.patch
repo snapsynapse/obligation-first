@@ -1,0 +1,171 @@
+--- a/PROTOCOL.md
++++ b/PROTOCOL.md
+@@ -16,5 +16,5 @@
+ ## What this protocol specifies
+
+-A shared upper schema for normative content, expressed as a JSON-LD `@context` and a small set of JSON Schemas. The schema binds to the [Semantic Arts gist](https://semanticarts.com/gist/) upper ontology and references the [LegalRuleML 1.0](https://docs.oasis-open.org/legalruleml/legalruleml-core/v1.0/legalruleml-core-v1.0.html) deontic operators for compatibility.
++A shared upper schema for normative content, expressed as a JSON-LD `@context` and a small set of JSON Schemas. The schema binds to the [Semantic Arts gist](https://semanticarts.com/gist/) upper ontology and references the [LegalRuleML Core Specification Version 1.0](https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/legalruleml-core-spec-v1.0-os.html) (OASIS Standard, 30 August 2021) for selected operator correspondences.
+
+ ## Core principles
+@@ -54,5 +54,5 @@
+ ### The deontic quartet
+
+-`of:Obligation` has four subclasses, aligned with LegalRuleML 1.0 §5.3 deontic operators:
++`of:Obligation` has four subclasses. Requirement, Restriction and explicit Permission have direct counterparts at the operator level (§3.4 and §4.2.3.1). They do not establish the bearer, conditions or strength of a rule. The [LegalRuleML crosswalk](reference/crosswalks/legalruleml.md) explains the limits of exchange.
+
+ | of: term | LegalRuleML | gist | Meaning |
+@@ -61,9 +61,9 @@
+ | `of:Restriction` | `lrml:Prohibition` | `gist:Restriction` | A primary duty to refrain |
+ | `of:Permission` | `lrml:Permission` | `gist:Permission` | An authorized capacity to act |
+-| `of:Reparation` | `lrml:Reparation` | `gist:Requirement` + `gist:Intention` (+ `gist:Event` when actuated) — see Reparation gist-binding note below | A secondary duty triggered by violation of a primary obligation |
++| `of:Reparation` | Approximate reparation pattern (§§3.4, 3.6 and 4.2.3.2) | `gist:Requirement` + `gist:Intention` (+ `gist:Event` when actuated) — see Reparation gist-binding note below | A secondary duty triggered by violation of a primary obligation |
+
+ `of:Obligation` itself is also valid for a concrete, source-grounded normative position whose deontic operator has not yet been verified. This is an explicit evidence state. A v0.6 adopter MUST NOT silently convert an unknown operator into `of:Requirement`.
+
+-**Reparation gist binding (v0.2).** `of:Reparation` is kept as a distinct deontic subclass — LegalRuleML 1:1 alignment, SPARQL queryability (`?r a of:Reparation`), and type-keyed validators all depend on it. What v0.2 changed is the *gist* binding for that class, per Semantic Arts feedback (Dave McComb, 2026-05-26). gist does not need a fourth deontic class; instead it expresses reparation as a layered pattern: the secondary duty is a `gist:Requirement`; the declared legislative intent to repair (compensation, restitution, deterrence) attaches as `gist:Intention` to the creating Term; the actuated reparation, when it occurs, is recorded via the proceeding strand and conceptually maps to `gist:Event`. v0.1 left this binding open; v0.2 closes it. See [reference/crosswalks/gist.md](reference/crosswalks/gist.md) for the full rationale.
++**Reparation gist binding (v0.2).** OF keeps a distinct secondary duty for queries and type-specific validation. LegalRuleML `lrml:Reparation` links a penalty statement to a prescriptive statement. A lossless mapping would need both statements and their relationship. What v0.2 changed is the *gist* binding for that class, per Semantic Arts feedback (Dave McComb, 2026-05-26). gist does not need a fourth deontic class; instead it expresses reparation as a layered pattern: the secondary duty is a `gist:Requirement`; the declared legislative intent to repair (compensation, restitution, deterrence) attaches as `gist:Intention` to the creating Term; the actuated reparation, when it occurs, is recorded via the proceeding strand and conceptually maps to `gist:Event`. v0.1 left this binding open; v0.2 closes it. See [reference/crosswalks/gist.md](reference/crosswalks/gist.md) for the full rationale.
+
+ ### The category layer
+@@ -109,7 +109,7 @@
+ | `of:anchors` | Determination \| Term \| Obligation | Obligation \| Term \| ObligationCategory | Interpretive reference. (1) Determination → Obligation: the ruling interprets the obligation. (2) Term → Term: a JIA term interprets a statutory term. (3) Obligation → Obligation: a re-allocated obligation references its statutory ground. (4) Determination → ObligationCategory: the ruling concerns the duty concept generally rather than any one statutory obligation. Always asserted, never inferred. |
+ | `of:scheme` | ObligationCategory | (IRI) | The concept scheme this Category belongs to (skos:inScheme). Lets an adopter publish more than one taxonomy and lets a consumer tell whose taxonomy a Category came from. |
+-| `of:defeats` | Term | Term | Term-level override (Lawsky default logic, LegalRuleML §7.4). General/fallback defeasibility predicate. Distinct from `anchors`: defeats is override; anchors is interpretation without override. |
+-| `of:rebuts` | Term | Term | Subproperty of `of:defeats`. Defeating Term denies the *conclusion* of the defeated Term (a counter-rule that asserts the opposite outcome). Per LegalRuleML §7.4 rebut/undercut distinction. Any `of:rebuts` assertion also entails `of:defeats`. |
+-| `of:undercuts` | Term | Term | Subproperty of `of:defeats`. Defeating Term denies the *applicability* of the defeated Term in this context (an exception that says the rule doesn't fire here, without contradicting it elsewhere). Per LegalRuleML §7.4. Any `of:undercuts` assertion also entails `of:defeats`. |
++| `of:defeats` | Term | Term | General Term-level override. An `anchors` link alone expresses interpretation without override. |
++| `of:rebuts` | Term | Term | Subproperty of `of:defeats`. Defeating Term denies the *conclusion* of the defeated Term (a counter-rule that asserts the opposite outcome). Any `of:rebuts` assertion also entails `of:defeats`. |
++| `of:undercuts` | Term | Term | Subproperty of `of:defeats`. Defeating Term denies the *applicability* of the defeated Term in this context (an exception that says the rule doesn't fire here, without contradicting it elsewhere). Any `of:undercuts` assertion also entails `of:defeats`. |
+ | `of:violationOf` | Reparation (legacy declaration) | Obligation (legacy declaration) | Deprecated for new authoring in the next release candidate. Use `triggers_on_violation_of` on the Reparation, pointing to the primary Obligation. Existing schema acceptance, context mapping, vocabulary IRI and record values remain preserved. This deprecation introduces no inverse inference or automatic conversion of legacy assertions. See [deprecation record](reference/deprecations.md). |
+ | `of:supersedes` | Instrument | Instrument | Enacted whole-Instrument replacement relationship. Its operative timing and effect on particular duties require separate scoped evidence; enactment alone does not establish that predecessor duties have ceased. |
+@@ -234,5 +234,5 @@
+ - **gist namespace** (`https://w3id.org/semanticarts/ns/ontology/gist/`) resolves to a namespace overview page (200).
+ - **gist per-class IRIs** (e.g., `https://w3id.org/semanticarts/ns/ontology/gist/GovernmentOrganization`) currently return 404 — Semantic Arts publishes the namespace but not per-class HTML. The vendored Turtle file at `vendor/gist/gistCore.ttl` is the authoritative local reference.
+-- **LegalRuleML** publishes per-term IRIs that resolve to the OASIS standard documents.
++- **LegalRuleML** vocabulary references identify constructs. The crosswalk cites the dated OASIS document directly.
+ - **ELI / ECLI** resolution depends on the member state's implementation.
+
+@@ -387,5 +387,5 @@
+ | Term | `section` | Require | always |
+ | Term | executable encoding | Optional | executable logic exists |
+-| Obligation | LegalRuleML deontic alignment | Recommend | the `of:` deontic class already maps |
++| Obligation | LegalRuleML deontic alignment | Recommend | see the operator and reparation limits in the crosswalk |
+ | Obligation | EuroVoc concept (`sameAs`) | Recommend | subject has a EuroVoc concept |
+ | Proceeding | ECLI | Require | ECLI jurisdiction |
+@@ -412,5 +412,5 @@
+ ### Sub-types
+
+-LegalRuleML §7.4 distinguishes *rebuttal* (the defeating rule provides an opposite conclusion) from *undercut* (the defeating rule attacks the applicability of the defeated rule in this context). v0.1 used a single binary `of:defeats` for both cases. v0.2 introduces `of:rebuts` and `of:undercuts` as subproperties of `of:defeats`:
++LegalRuleML `lrml:Override` orders rules (§3.4 and §4.2.1). It approximates Term priority only where the relevant rules and direction are identified. The precedence rules above, including transitivity, belong to OF. OF introduced two refinements in v0.2. Neither can be inferred from priority alone.
+
+ - **`of:rebuts`** — the defeating Term asserts an *opposite outcome*. Example: a later statute that reverses the legal conclusion of an earlier rule on the same facts.
+@@ -492,5 +492,5 @@
+ - No support period, update cadence, uptime, hosting duration or parallel maintenance is promised. A future v2 proposal defines its transition terms when proposed.
+
+-The [accepted v1.0 gates](reference/v1-acceptance-contract.md) govern release evidence. External adoption, independent certification, LegalRuleML community feedback and upstream w3id filing/acceptance/deployment are follow-up goals, not prerequisites. SHACL is demand-triggered. These decisions do not waive the contribution-governance requirements above.
++The [accepted v1.0 gates](reference/v1-acceptance-contract.md) govern release evidence. G5 requires both documented alignment and the [bounded bidirectional exchange](reference/legalruleml-exchange/README.md). This demonstration does not expand the adopter conformance levels. External adoption, independent certification, LegalRuleML community feedback and upstream w3id filing/acceptance/deployment are follow-up goals, not prerequisites. SHACL is demand-triggered. These decisions do not waive the contribution-governance requirements above.
+
+ ### Deprecation
+@@ -529,8 +529,8 @@
+ - Closed vocabularies for `duty_holder_type`, `trigger` (kept repo-local in v0.1)
+ - LegalRuleML encoding pointer (`of:legalRuleMLEncoding` parallel to `of:executableEncoding`)
+-- Priority hierarchies per LegalRuleML §7.4 (rebut/undercut sub-types landed in v0.2 as `of:rebuts` / `of:undercuts`; explicit priority chains remain deferred)
++- Explicit priority chains remain deferred. OF added `of:rebuts` and `of:undercuts` in v0.2.
+
+ **Resolved in v0.2 by external review (see [external review questions](reference/review/external-review-questions.md)):**
+-- gist binding for `of:Reparation`: layered pattern `gist:Requirement` + `gist:Intention` (declared intent on the creating Term) + `gist:Event` (actuated reparation, recorded via the proceeding strand). The `of:Reparation` class itself is preserved — LegalRuleML 1:1 alignment and SPARQL queryability depend on it. Per Dave McComb / Semantic Arts, 2026-05-26.
++- gist binding for `of:Reparation`: layered pattern `gist:Requirement` + `gist:Intention` (declared intent on the creating Term) + `gist:Event` (actuated reparation, recorded via the proceeding strand). OF preserves `of:Reparation` as a queryable secondary duty. Per Dave McComb / Semantic Arts, 2026-05-26.
+ - Allegation gist binding: `gist:Statement` does not exist in gist; bind assertion text to `gist:Content` and reach for `gist:Intention` only when the claim is intent-bearing.
+
+--- a/docs/llms.txt
++++ b/docs/llms.txt
+@@ -20,8 +20,8 @@
+ - **Spine** — Authority / Instrument / Term / Obligation. Bound to gist:Organization, gist:Agreement or gist:Specification, gist:Specification for Terms, and the deontic quartet. A negotiated Term may additionally assert gist:ContractTerm.
+ - **Proceeding strand** — Proceeding (gist:Event) / Allegation (gist:Content for the assertion text, plus gist:Intention only when the claim is intent-bearing) / Determination (gist:Determination). Models legal matters with epistemic honesty: an Allegation is asserted, not authoritative; a Determination resolves it.
+-- **Deontic quartet** — Requirement (lrml:Obligation), Restriction (lrml:Prohibition), Permission (lrml:Permission), Reparation (lrml:Reparation). Reparation is the secondary obligation triggered when a primary is violated. v0.2 refined the gist binding for `of:Reparation` to a layered `gist:Requirement` (the duty) + `gist:Intention` (declared intent on the creating Term) + `gist:Event` (actuated reparation, via the proceeding strand) pattern per Semantic Arts feedback; the of: class is preserved.
++- **Deontic quartet** — Requirement, Restriction and explicit Permission correspond to LegalRuleML Obligation, Prohibition and Permission at operator level (§3.4). OF Reparation is a secondary duty triggered by violation. LegalRuleML links a penalty statement to a prescription. The mapping is approximate. v0.2 refined the gist binding for `of:Reparation` to a layered `gist:Requirement` (the duty) + `gist:Intention` (declared intent on the creating Term) + `gist:Event` (actuated reparation, via the proceeding strand) pattern per Semantic Arts feedback; the of: class is preserved.
+ - **Force and lifecycle** — `normative_force`, `lifecycle_status`, `operative_status`, and `enforcement_status` are independent axes. Unknown, future, inactive, stayed, repealed, and not applicable remain distinct. Computed state carries `computed_as_of`; factual dates remain source assertions.
+ - **Supersession** — `of:supersedes` (post-enactment Instrument-to-Instrument replacement) and `of:wouldSupersede` (subjunctive form for proposed Instruments). Distinct from `of:defeats`, which is Term-level. Supersedes does not auto-imply Term-level defeats.
+-- **Defeasibility** — `of:defeats` predicate expresses cross-Term override (statutory exceptions) per Lawsky default logic and LegalRuleML §7.4. v0.2 adds subproperties `of:rebuts` (defeating Term reaches the opposite conclusion) and `of:undercuts` (defeating Term denies the rule's applicability in this context). Either entails `of:defeats`; the general predicate remains the v0.1-compatible binary case.
++- **Defeasibility** — `of:defeats` expresses Term priority, an approximation of LegalRuleML rule priority (§§3.4 and 4.2.1). OF defines two refinements, `of:rebuts` (defeating Term reaches the opposite conclusion) and `of:undercuts` (defeating Term denies the rule's applicability in this context). Either entails `of:defeats`; the general predicate remains the v0.1-compatible binary case.
+ - **Legacy violationOf** - Accepted for compatibility, deprecated for new authoring in this reference candidate. Use `triggers_on_violation_of` on the Reparation pointing to the primary Obligation. This introduces no inferred inverse or automatic conversion of legacy assertions; see reference/deprecations.md in the repository.
+ - **Polymorphic executableEncoding** — Optional pointer from a Term to a Catala scope, Blawx ruleset, OpenFisca formula, or other rules-as-code engine.
+@@ -105,5 +105,5 @@
+ ## Candidate acceptance and stability
+
+-The accepted gates are reproducible onboarding (G1), a versioned conformance suite/report (G2), controlled canonical resolution and offline operation (G3), disclosed validation/manual-review coverage (G4), pinned-standard LegalRuleML alignment review (G5), GuideCheck profile 2.0.0 Level 3 with verifier v2.1.0 (G6), exact three-adopter compatibility (G7), and stable v1.x semantics with immutable releases and no service commitment (G8). Final v1 acceptance remains pending; local test results do not establish legal accuracy, human attestation or hosted acceptance. The accepted contract is https://github.com/snapsynapse/obligation-first/blob/main/reference/v1-acceptance-contract.md .
++The accepted gates are reproducible onboarding (G1), a versioned conformance suite/report (G2), controlled canonical resolution and offline operation (G3), disclosed validation/manual-review coverage (G4), LegalRuleML alignment review and bounded bidirectional exchange for Requirement, Restriction and explicit Permission (G5), GuideCheck profile 2.0.0 Level 3 with verifier v2.1.0 (G6), exact three-adopter compatibility (G7), and stable v1.x semantics with immutable releases and no service commitment (G8). Final v1 acceptance remains pending; local test results do not establish legal accuracy, human attestation or hosted acceptance. The accepted contract is https://github.com/snapsynapse/obligation-first/blob/main/reference/v1-acceptance-contract.md .
+
+ External adoption, independent certification, LegalRuleML community feedback and upstream w3id filing, acceptance and deployment are follow-up goals, not v1.0 release prerequisites. SHACL is deferred until an RDF consumer demonstrates a need. No dates or maintenance obligations are attached to those goals.
+--- a/docs/llms-full.txt
++++ b/docs/llms-full.txt
+@@ -48,12 +48,12 @@
+ ### The deontic quartet
+
+-| of: term | LegalRuleML | gist | Meaning |
++| of: term | LegalRuleML 1.0 operator comparison (§3.4) | gist | Meaning |
+ |---|---|---|---|
+ | of:Requirement | lrml:Obligation | gist:Requirement | A primary duty to act |
+ | of:Restriction | lrml:Prohibition | gist:Restriction | A primary duty to refrain |
+ | of:Permission | lrml:Permission | gist:Permission | An authorized capacity to act |
+-| of:Reparation | lrml:Reparation | gist:Requirement + gist:Intention (+ gist:Event when actuated) — see note | A secondary duty triggered by violation of a primary obligation |
+-
+-v0.2 closed the open gist binding for of:Reparation per Semantic Arts feedback (Dave McComb, 2026-05-26). The of:Reparation class is preserved as a distinct deontic subclass — LegalRuleML 1:1 alignment and SPARQL queryability depend on it. The gist binding is the layered pattern: gist:Requirement for the secondary duty itself, gist:Intention for the declared legislative intent attached to the creating Term, and (when the remedy is actually ordered or carried out) gist:Event conceptually, recorded via the proceeding strand.
++| of:Reparation | Approximate reparation pattern (§4.2.3.2) | gist:Requirement + gist:Intention (+ gist:Event when actuated) — see note | A secondary duty triggered by violation of a primary obligation |
++
++v0.2 closed the open gist binding for of:Reparation per Semantic Arts feedback (Dave McComb, 2026-05-26). OF records a distinct secondary duty. LegalRuleML Reparation links a penalty statement and a prescription. Only Requirement, Restriction and explicit Permission correspond directly at operator level. Preserve unclassified obligations as unknown. The gist binding is the layered pattern: gist:Requirement for the secondary duty itself, gist:Intention for the declared legislative intent attached to the creating Term, and (when the remedy is actually ordered or carried out) gist:Event conceptually, recorded via the proceeding strand.
+
+ ### Core relations (full list)
+@@ -73,7 +73,7 @@
+ - of:constrains (Determination → Instrument, Term, Obligation, or Determination) - causal limit on present effect
+ - of:resultingInstrument (Determination → Instrument[]) - joins an issuance act to a forward-looking normative artifact
+-- of:defeats (Term → Term[]) — Term-level override per Lawsky default logic / LegalRuleML §7.4. General/fallback defeasibility predicate.
+-- of:rebuts (Term → Term[]) — subproperty of of:defeats. Defeating Term reaches the opposite conclusion (LegalRuleML §7.4 rebut). Entails of:defeats. Added in v0.2.
+-- of:undercuts (Term → Term[]) — subproperty of of:defeats. Defeating Term denies the rule's applicability in this context (LegalRuleML §7.4 undercut). Entails of:defeats. Added in v0.2.
++- of:defeats (Term → Term[]) — Term priority approximates LegalRuleML rule priority (§§3.4 and 4.2.1) when the corresponding rules are known. General/fallback defeasibility predicate.
++- of:rebuts (Term → Term[]) — subproperty of of:defeats. Defeating Term reaches the opposite conclusion (OF refinement). Entails of:defeats. Added in v0.2.
++- of:undercuts (Term → Term[]) — subproperty of of:defeats. Defeating Term denies the rule's applicability in this context (OF refinement). Entails of:defeats. Added in v0.2.
+ - of:violationOf - Legacy key accepted for compatibility, deprecated for new authoring in this reference candidate. Use triggers_on_violation_of on the Reparation pointing to the primary Obligation. No inverse inference or automatic conversion of legacy assertions is introduced.
+ - of:supersedes (Instrument → Instrument[]) — post-enactment whole-Instrument replacement
+@@ -245,5 +245,5 @@
+ ## Candidate acceptance and stability
+
+-The accepted gates are reproducible onboarding (G1), a versioned conformance suite/report (G2), controlled canonical resolution and offline operation (G3), disclosed validation/manual-review coverage (G4), pinned-standard LegalRuleML alignment review (G5), GuideCheck profile 2.0.0 Level 3 with verifier v2.1.0 (G6), exact three-adopter compatibility (G7), and stable v1.x semantics with immutable releases and no service commitment (G8). Final v1 acceptance remains pending; local test results do not establish legal accuracy, human attestation or hosted acceptance. The accepted contract is https://github.com/snapsynapse/obligation-first/blob/main/reference/v1-acceptance-contract.md .
++The accepted gates are reproducible onboarding (G1), a versioned conformance suite/report (G2), controlled canonical resolution and offline operation (G3), disclosed validation/manual-review coverage (G4), LegalRuleML alignment review and bounded bidirectional exchange for Requirement, Restriction and explicit Permission (G5), GuideCheck profile 2.0.0 Level 3 with verifier v2.1.0 (G6), exact three-adopter compatibility (G7), and stable v1.x semantics with immutable releases and no service commitment (G8). Final v1 acceptance remains pending; local test results do not establish legal accuracy, human attestation or hosted acceptance. The accepted contract is https://github.com/snapsynapse/obligation-first/blob/main/reference/v1-acceptance-contract.md .
+
+ External adoption, independent certification, LegalRuleML community feedback and upstream w3id filing, acceptance and deployment are follow-up goals, not v1.0 release prerequisites. SHACL is deferred until an RDF consumer demonstrates a need. No dates or maintenance obligations are attached to those goals.
+--- a/docs/agents.json
++++ b/docs/agents.json
+@@ -88,5 +88,5 @@
+     "naming_profiles": "Each adopter publishes a naming profile, a JSON-LD of:NamingProfile document served at /.well-known/obligation-first-naming-profile.jsonld (application/ld+json) and validated by https://obligationfirst.org/v1/schema/naming-profile.schema.json. It declares, per entity type, VoID uriSpace and uriRegexPattern plus an RFC 6570 uriTemplate and a list of supplied crosswalks. A flat text/plain provenance sidecar at /.well-known/obligation-first-naming-profile-manifest.txt carries profile-sha256 and profile-bytes. The profile is adopter-owned and descriptive of what the adopter actually mints; Obligation-First consumes and validates against it, and never prescribes the slug grammar. Required to be 'bound' (Level 2). Concept added in v0.3; format defined in v0.4.",
+     "jurisdiction": "of:Jurisdiction represents legal competence, not geography. territorial_scope uses geographic identifiers such as ISO 3166 where applicable; institutional_scope names organizations, treaty systems, standards bodies, or legal orders. Legacy gist:Jurisdiction plus ref remains valid during the v0.5 migration window.",
+-    "reparation_gist_binding": "gist:Requirement (secondary duty) + gist:Intention (declared intent on creating Term) + gist:Event (actuated reparation, via proceeding strand) \u2014 v0.2 binding-only refinement per Semantic Arts feedback; of:Reparation class preserved",
++    "reparation_gist_binding": "gist:Requirement (secondary duty) + gist:Intention (declared intent on creating Term) + gist:Event (actuated reparation, via proceeding strand) \u2014 v0.2 binding-only refinement per Semantic Arts feedback; of:Reparation class preserved. The LegalRuleML correspondence is approximate. Its Reparation links a penalty statement to a prescription.",
+     "allegation_gist_binding": "gist:Content (assertion text) + gist:Intention (only when the claim is itself intent-bearing \u2014 libel, fraud, defamation). gist defines no gist:Statement class. Refined in v0.2 per Semantic Arts feedback.",
+     "relations": {
+@@ -107,7 +107,7 @@
+       "resulting_instrument": "Determination \u2192 Instrument[]",
+       "anchors": "Determination | Term | Obligation \u2192 Obligation | Term",
+-      "defeats": "Term \u2192 Term[] \u2014 Term-level override, LegalRuleML \u00a77.4 (general / fallback)",
+-      "rebuts": "Term \u2192 Term[] \u2014 subproperty of defeats; opposite-conclusion case (LegalRuleML \u00a77.4). Added in v0.2.",
+-      "undercuts": "Term \u2192 Term[] \u2014 subproperty of defeats; denies-applicability case (LegalRuleML \u00a77.4). Added in v0.2.",
++      "defeats": "Term \u2192 Term[] \u2014 Term priority approximates LegalRuleML rule priority when corresponding rules are known (general / fallback)",
++      "rebuts": "Term \u2192 Term[] \u2014 subproperty of defeats; opposite-conclusion case (OF refinement). Added in v0.2.",
++      "undercuts": "Term \u2192 Term[] \u2014 subproperty of defeats; denies-applicability case (OF refinement). Added in v0.2.",
+       "triggers_on_violation_of": "Reparation \u2192 Obligation \u2014 Reparation-side assertion",
+       "violationOf": "Legacy declaration accepted for compatibility; deprecated for new authoring in this reference candidate. Use triggers_on_violation_of on the Reparation pointing to the primary Obligation. No inverse inference or automatic conversion of legacy assertions.",
+@@ -154,5 +154,5 @@
+       "G3": "controlled canonical resolution and offline operation",
+       "G4": "validation/manual-review coverage",
+-      "G5": "pinned-standard LegalRuleML alignment review",
++      "G5": "LegalRuleML alignment review and bounded bidirectional exchange for Requirement, Restriction and explicit Permission",
+       "G6": "GuideCheck profile 2.0.0 Level 3 with verifier v2.1.0",
+       "G7": "exact three-adopter compatibility",
+--- a/schema/obligation.schema.json
++++ b/schema/obligation.schema.json
+@@ -3,5 +3,5 @@
+   "$id": "https://obligationfirst.org/v1/schema/obligation.schema.json",
+   "title": "Obligation",
+-  "description": "A source-grounded normative position. The LegalRuleML-aligned quartet remains available, while of:Obligation explicitly represents a concrete duty whose deontic operator has not yet been verified. v0.6 forbids silently converting unknown classification into of:Requirement.",
++  "description": "A source-grounded normative position. The OF quartet remains available, while of:Obligation explicitly represents a concrete duty whose deontic operator has not yet been verified. v0.6 forbids silently converting unknown classification into of:Requirement.",
+   "type": "object",
+   "required": ["@type", "@id", "title"],

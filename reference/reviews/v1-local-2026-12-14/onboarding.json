@@ -1,0 +1,140 @@
+{
+  "revision": "582e76e5f8de58afe4e6cdfa693d27f703a1785b",
+  "node": "v26.15.0",
+  "npm": "11.21.3",
+  "os": "darwin",
+  "arch": "arm64",
+  "lockfile": "6272b1d1313a41d2902fdee3ea1f72691ea5e2625e3b4bd92b0378c82f67774f",
+  "records": [
+    {
+      "@context": "https://obligationfirst.org/v1/context.jsonld",
+      "@id": "https://example.org/policy/library",
+      "@type": "of:Instrument",
+      "title": "Synthetic library policy"
+    },
+    {
+      "@context": "https://obligationfirst.org/v1/context.jsonld",
+      "@id": "https://example.org/clause/returns",
+      "@type": "of:Term",
+      "parent_instrument": "https://example.org/policy/library",
+      "summary": "Return borrowed books within two weeks."
+    }
+  ],
+  "results": [
+    {
+      "name": "first binding",
+      "argv": [
+        "node",
+        "scripts/validate-adopter-records.mjs",
+        "RECORDS_DIR"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "diagnostic": "2 record\\(s\\) checked",
+      "output": "Obligation-First validator v0.6.8 (582e76e5f8de, clean)\n✓ RECORDS_DIR (2 records)\n\n2 record(s) checked"
+    },
+    {
+      "name": "wrong title type",
+      "argv": [
+        "node",
+        "scripts/validate-adopter-records.mjs",
+        "RECORDS_DIR"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "diagnostic": "\\/title must be string",
+      "output": "Obligation-First validator v0.6.8 (582e76e5f8de, clean)\n✗ RECORDS_DIR (2 records)\n  RECORDS_DIR/instrument.json: schema validation failed for of:Instrument\n    /title must be string\n\n2 record(s) checked"
+    },
+    {
+      "name": "title restored",
+      "argv": [
+        "node",
+        "scripts/validate-adopter-records.mjs",
+        "RECORDS_DIR"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "diagnostic": "2 record\\(s\\) checked",
+      "output": "Obligation-First validator v0.6.8 (582e76e5f8de, clean)\n✓ RECORDS_DIR (2 records)\n\n2 record(s) checked"
+    },
+    {
+      "name": "missing parent",
+      "argv": [
+        "node",
+        "scripts/validate-adopter-records.mjs",
+        "RECORDS_DIR"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "diagnostic": "OF-GRAPH-MISSING-LOCAL-REFERENCE.*parent_instrument.*policy\\/missing",
+      "output": "Obligation-First validator v0.6.8 (582e76e5f8de, clean)\n✗ RECORDS_DIR (2 records)\n  [OF-GRAPH-MISSING-LOCAL-REFERENCE] RECORDS_DIR/term.json: parent_instrument points to missing local record https://example.org/policy/missing\n\n2 record(s) checked"
+    },
+    {
+      "name": "link restored",
+      "argv": [
+        "node",
+        "scripts/validate-adopter-records.mjs",
+        "RECORDS_DIR"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "diagnostic": "2 record\\(s\\) checked",
+      "output": "Obligation-First validator v0.6.8 (582e76e5f8de, clean)\n✓ RECORDS_DIR (2 records)\n\n2 record(s) checked"
+    },
+    {
+      "name": "w3id control",
+      "argv": [
+        "node",
+        "--import",
+        "./scripts/lib/conformance-network-guard.mjs",
+        "-e",
+        "fetch('https://w3id.org/of/v1/Term')"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "diagnostic": "Error: OF-NETWORK-DENIED",
+      "output": "file://CHECKOUT/scripts/lib/conformance-network-guard.mjs:8\nconst deny = () => { evidence.denials++; throw new Error('OF-NETWORK-DENIED'); };\n                                         ^\n\nError: OF-NETWORK-DENIED\n    at deny (file://CHECKOUT/scripts/lib/conformance-network-guard.mjs:8:48)\n    at [eval]:1:1\n    at runScriptInThisContext (node:internal/vm:219:10)\n    at node:internal/process/execution:485:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:483:60)\n    at evalFunction (node:internal/process/execution:317:30)\n    at asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:11)\n\nNode.js v26.15.0"
+    },
+    {
+      "name": "offline shape and graph",
+      "argv": [
+        "node",
+        "--import",
+        "./scripts/lib/conformance-network-guard.mjs",
+        "scripts/validate-adopter-records.mjs",
+        "RECORDS_DIR"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "diagnostic": "2 record\\(s\\) checked",
+      "output": "Obligation-First validator v0.6.8 (582e76e5f8de, clean)\n✓ RECORDS_DIR (2 records)\n\n2 record(s) checked"
+    },
+    {
+      "name": "offline round trip",
+      "argv": [
+        "node",
+        "--import",
+        "./scripts/lib/conformance-network-guard.mjs",
+        "scripts/validate-jsonld-roundtrip.mjs",
+        "RECORDS_DIR"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "diagnostic": "2 record",
+      "output": "✓ RECORDS_DIR (2 records)\n\n2 JSON-LD record(s) expanded and round-tripped"
+    },
+    {
+      "name": "exact IRIs and rejected remote contexts",
+      "argv": [
+        "node",
+        "--import",
+        "./scripts/lib/conformance-network-guard.mjs",
+        "scripts/test-jsonld-roundtrip.mjs"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "diagnostic": "exact-IRI.*passed",
+      "output": "JSON-LD exact-IRI, extension, remapping, remote-context, Tombstone, and round-trip checks passed."
+    }
+  ]
+}

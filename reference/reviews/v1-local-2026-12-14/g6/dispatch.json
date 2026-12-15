@@ -1,0 +1,110 @@
+{
+  "revision": "58f475116d871a6e1ca7141cef014bbfc53af701",
+  "actions": {
+    "validate-examples": {
+      "guide_command": "npm run validate",
+      "npm_script": "node scripts/validate-examples.mjs",
+      "static_modules": [
+        "scripts/lib/adopter-kit.mjs",
+        "scripts/lib/causal-dates.mjs",
+        "scripts/validate-examples.mjs"
+      ],
+      "dependency_imports": [
+        "ajv-formats",
+        "ajv/dist/2020.js"
+      ]
+    },
+    "validate-graphs": {
+      "guide_command": "npm run validate:graphs",
+      "npm_script": "node scripts/validate-example-graphs.mjs",
+      "static_modules": [
+        "scripts/lib/adopter-kit.mjs",
+        "scripts/lib/causal-dates.mjs",
+        "scripts/validate-example-graphs.mjs"
+      ],
+      "dependency_imports": [
+        "ajv-formats",
+        "ajv/dist/2020.js"
+      ]
+    },
+    "validate-adopter-kit": {
+      "guide_command": "npm run validate:adopter-kit",
+      "npm_script": "node scripts/validate-adopter-records.mjs",
+      "static_modules": [
+        "scripts/lib/adopter-kit.mjs",
+        "scripts/lib/causal-dates.mjs",
+        "scripts/lib/jsonld-contract.mjs",
+        "scripts/lib/record-warnings.mjs",
+        "scripts/validate-adopter-records.mjs"
+      ],
+      "dependency_imports": [
+        "ajv-formats",
+        "ajv/dist/2020.js",
+        "jsonld",
+        "jsonld/lib/ContextResolver.js",
+        "jsonld/lib/context.js"
+      ]
+    },
+    "validate-published": {
+      "guide_command": "npm run validate:published",
+      "npm_script": "node scripts/validate-published-artifacts.mjs",
+      "static_modules": [
+        "scripts/validate-published-artifacts.mjs"
+      ],
+      "dependency_imports": []
+    },
+    "validate-contracts": {
+      "guide_command": "npm run validate:contracts",
+      "npm_script": "node scripts/validate-repo-contracts.mjs",
+      "static_modules": [
+        "scripts/check-implementation-status.mjs",
+        "scripts/lib/contract-inventory.mjs",
+        "scripts/lib/manifest.mjs",
+        "scripts/lib/release-metadata.mjs",
+        "scripts/sync-version.mjs",
+        "scripts/validate-release-state.mjs",
+        "scripts/validate-repo-contracts.mjs"
+      ],
+      "dependency_imports": []
+    },
+    "validate-full-repository": {
+      "guide_command": "npm test",
+      "npm_script": "npm run validate:search && npm run validate:publication-hygiene && npm run validate:lockfile && npm run validate && npm run validate:graphs && npm run validate:adopter-kit && npm run validate:adopter-kit-writers && npm run test:graph-rules && npm run validate:jsonld && npm run test:jsonld && npm run test:continuity && npm run test:hardening && npm run test:migration && npm run report:anchors && npm run validate:naming-profile && npm run validate:published && npm run validate:contracts && npm run validate:hashes"
+    },
+    "test-scope": {
+      "guide_command": "npm run test:scope",
+      "npm_script": "node scripts/test-scope-contract.mjs"
+    },
+    "validate-release-state": {
+      "guide_command": "npm run validate:release-state",
+      "npm_script": "node scripts/validate-release-state.mjs",
+      "static_modules": [
+        "scripts/validate-release-state.mjs"
+      ],
+      "dependency_imports": []
+    },
+    "verify-federation": {
+      "guide_command": "npm run verify:federation",
+      "npm_script": "node scripts/verify-federation.mjs"
+    }
+  },
+  "sha256": {
+    "package.json": "94cbfd74b381f9eb71442e6c43dc1c5d5ad6db3e18f4d19488ac5bce0b227133",
+    "package-lock.json": "6272b1d1313a41d2902fdee3ea1f72691ea5e2625e3b4bd92b0378c82f67774f",
+    "scripts/validate-examples.mjs": "24d5faf4e3377fef9322137f1e3c732de3d0918e82c59b59c09178cf292206b0",
+    "scripts/lib/adopter-kit.mjs": "c30c71dc5df7cb18e63059623d545363add72e232aed7fa67c6fe1faaa97f718",
+    "scripts/lib/causal-dates.mjs": "f6cabe5b1050182c3408067fb2246463904c32803045105a610d4ab947270aea",
+    "scripts/validate-example-graphs.mjs": "5a4830dcc4de389027d0b32b9f739df7d7253da7e1f8796d617960ec20a7f36a",
+    "scripts/validate-adopter-records.mjs": "89887f940422a32f2464cde42e5b0f323fe5765e39f02315eb4d1af53cef58c6",
+    "scripts/lib/jsonld-contract.mjs": "0316262a1d201a75af321d57cd44ef4e06620bba2ec6cd1e4958557a75396994",
+    "scripts/lib/record-warnings.mjs": "fa84ab9a19b1ed5668ee24568dea99c25993c0c43a3c7a21f6635873e1507492",
+    "scripts/validate-published-artifacts.mjs": "bdc3e13ba55fdbb52ac41109080346f0b882f4f9e09031455f440da06dac0ebc",
+    "scripts/validate-repo-contracts.mjs": "f6200c8207e6b395a6cc2abe91a56af294014d562a8c7bae4d95cca7a4efce37",
+    "scripts/sync-version.mjs": "9136e1456e99a72a1cc768ee39ccb48935583d98c987c3ba7c4f38922682f9dc",
+    "scripts/lib/release-metadata.mjs": "7ae1fca38c917f09910beb836b03eea77e634d465af3cd23c7b54147b4fea2bd",
+    "scripts/validate-release-state.mjs": "e111640154030156f9ea325962f1b2ddf114775ab648e018ecb42250d0b9455b",
+    "scripts/check-implementation-status.mjs": "9ed6571a1e7f57692b10806c277acbb7f1001be4e39f689596ef22b2b62a9aed",
+    "scripts/lib/manifest.mjs": "3920ff89085d0726e1bfc4d02fbee134c889a8dbd5df34a09c70b5cba0702cfc",
+    "scripts/lib/contract-inventory.mjs": "583894bc98258e56e96c418ea6a5cc9e17fe17cb5a7ae333863f323a89ce7798"
+  }
+}

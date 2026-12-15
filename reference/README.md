@@ -4,7 +4,10 @@ Current usage is indexed in the repository README; remaining work is in ROADMAP.
 
 | Reference | Scope and authority |
 |---|---|
+| [v0.6.9 preparation](release-preparation-v0.6.9.json) | Local working tree, verification results and outstanding release decisions |
+| [December 14 review](reviews/v1-local-2026-12-14/README.md) | Dated baseline, guide replay, alignment and remaining v1 checks |
 | [V1 acceptance contract](v1-acceptance-contract.md) | Authoritative eight gates; accepted criteria, not final acceptance |
+| [LegalRuleML exchange](legalruleml-exchange/README.md) | G5 offline demonstration, mapping limits and replay procedure |
 | [V1 review dispositions](v1-review-decisions-2026-12-09.md) | Accepted F01-F12 scope and later local implementation selections |
 | [Candidate reconciliation](v1-candidate-reconciliation.md) | F11 source/discovery inventory, local draft and preserved governance |
 | [Local conformance invocation](conformance-invocation.md) | F05 composition and actual record/profile checks |

@@ -1,0 +1,113 @@
+{
+  "baseline": "10810e70540d6beceb78aba16b2c93ef64d7a45f",
+  "packages": 18,
+  "files": 71,
+  "changed": [],
+  "controls": [
+    "missing",
+    "changed",
+    "additional"
+  ],
+  "tagDifferences": [
+    {
+      "version": "v0.2.1-draft",
+      "comparison": "no local tag"
+    },
+    {
+      "version": "v0.2.2-draft",
+      "revision": "462232b68c16aaf037f5fe67727f8d2f20f54a3a",
+      "differences": [
+        "M\tdocs/releases/v0.2.2-draft/manifest.json",
+        "M\tdocs/releases/v0.2.2-draft/sha256.txt"
+      ]
+    },
+    {
+      "version": "v0.3.0-draft",
+      "comparison": "no local tag"
+    },
+    {
+      "version": "v0.3.1",
+      "revision": "b2d76708849ae03948a9738a31b3079fe29ffd9f",
+      "differences": [
+        "A\tdocs/releases/v0.3.1/index.html",
+        "M\tdocs/releases/v0.3.1/manifest.json",
+        "M\tdocs/releases/v0.3.1/sha256.txt"
+      ]
+    },
+    {
+      "version": "v0.4.0",
+      "revision": "83f33a5d9e79a904986ebff1dff73340a4a87ccf",
+      "differences": [
+        "A\tdocs/releases/v0.4.0/index.html"
+      ]
+    },
+    {
+      "version": "v0.4.1",
+      "revision": "e25cdad6992ed6c112d13b202156afc82cecd250",
+      "differences": [
+        "A\tdocs/releases/v0.4.1/index.html",
+        "M\tdocs/releases/v0.4.1/manifest.json",
+        "M\tdocs/releases/v0.4.1/sha256.txt"
+      ]
+    },
+    {
+      "version": "v0.4.2",
+      "revision": "ea12521363f0290cf5622a47c2d64e7981ccb347",
+      "differences": []
+    },
+    {
+      "version": "v0.4.3",
+      "revision": "d62aa7d2a8294b40708f221b4a0095dbc5a9a2e7",
+      "differences": []
+    },
+    {
+      "version": "v0.5.0",
+      "comparison": "no local tag"
+    },
+    {
+      "version": "v0.6.0",
+      "revision": "f6ac4f492309dc49b521034f93ac266b7dd08c72",
+      "differences": []
+    },
+    {
+      "version": "v0.6.1",
+      "revision": "605d9f21bbbf56094491a6b5e31f93384ef98821",
+      "differences": []
+    },
+    {
+      "version": "v0.6.2",
+      "revision": "dd65fc582e4ac781c70b66c0a842d9bc6982bf40",
+      "differences": []
+    },
+    {
+      "version": "v0.6.3",
+      "revision": "282f3f6eefb1fed808485dbeb521520267732863",
+      "differences": []
+    },
+    {
+      "version": "v0.6.4",
+      "revision": "74a1a4b35c0cd2bd0af0bc6bbedf8ef1ca3c8b94",
+      "differences": []
+    },
+    {
+      "version": "v0.6.5",
+      "revision": "a848817d9331bb3aa17cb0d6c5cd059d3ca53c1c",
+      "differences": []
+    },
+    {
+      "version": "v0.6.6",
+      "revision": "e5b87e981cc9b8635ed3206172a5b92ef55d3a09",
+      "differences": []
+    },
+    {
+      "version": "v0.6.7",
+      "revision": "2fb2e1accffdb1e633ec9979bcc29a6f96a8e95f",
+      "differences": []
+    },
+    {
+      "version": "v0.6.8",
+      "revision": "10810e70540d6beceb78aba16b2c93ef64d7a45f",
+      "differences": []
+    }
+  ]
+}

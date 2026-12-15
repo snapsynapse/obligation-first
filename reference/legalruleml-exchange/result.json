@@ -1,0 +1,107 @@
+{
+  "of_inputs": {
+    "package-lock.json": "15778b5493185e3763064fab4dda967bd0f4811a6941775823d03e96f82b08bd",
+    "reference/v1-acceptance-contract.md": "e7b8b6f1344f2a2011c35381b002b7685920efdbae344bb8cbcd4e444f4eb6de",
+    "scripts/lib/adopter-kit.mjs": "c30c71dc5df7cb18e63059623d545363add72e232aed7fa67c6fe1faaa97f718",
+    "scripts/lib/jsonld-contract.mjs": "0316262a1d201a75af321d57cd44ef4e06620bba2ec6cd1e4958557a75396994",
+    "scripts/lib/record-warnings.mjs": "fa84ab9a19b1ed5668ee24568dea99c25993c0c43a3c7a21f6635873e1507492",
+    "scripts/lib/causal-dates.mjs": "f6cabe5b1050182c3408067fb2246463904c32803045105a610d4ab947270aea",
+    "scripts/lib/conformance-network-guard.mjs": "99f5867281fef6535da7064539ed0fb8d62c7d7c99339acb4f47fe85fe623276",
+    "schema/allegation.schema.json": "f1166364f71bcd59177504e769a8037117600b2a78b4f33e0494f6e00cd44b12",
+    "schema/authority.schema.json": "ede988f066a778bac22a148a64243fe1a80b5cc4362b68bad722dcae5bc74450",
+    "schema/common.schema.json": "cd3380f994135dbd0cc5553552a3073929dfdea55c83f56e784e8da85375f5e1",
+    "schema/context.jsonld": "25630ee66aa89df7a06c59c5ac973bfc3021ec90ac16d31eb16dd73e49e7af8f",
+    "schema/determination.schema.json": "8cb1766fe2bcc31dceb6b54656a8764405e7a082010b44f9393ada89eddf0c39",
+    "schema/executable-encoding.schema.json": "4311262cb07d3feb2fee8a42ac1bb83e490a4c1285a79d8da13e38b42c032810",
+    "schema/instrument.schema.json": "dea85420c2fa47f461022023355acdd1478d5dff2ed2ef6cd3f3d1c4861eecb2",
+    "schema/jurisdiction.schema.json": "fc6f7a6badd0e3a96d62c8ee62711979b597eac36fa50bddc408a9e7f4098054",
+    "schema/naming-profile.schema.json": "ce25421aea6a758a8b1cc60bf871588cdc28f3f1dcd80574cbafcd5a47351a70",
+    "schema/obligation-category.schema.json": "2e2b06d0df7ca959492ada5711b9dc2e62addf3470b65bf7f2bc305bbd301354",
+    "schema/obligation.schema.json": "bade03661ff52e5a36f83c247b1d56f9b6b7e850ed751e12ee72152ccb91634c",
+    "schema/party.schema.json": "851daf4cbd7b24089bc3ba4ac7cc6f60866742d0b0b896e1db4413e82bd48192",
+    "schema/proceeding.schema.json": "4f4be2ad9d27438fef7f039b042d54f1f92d2da050663e90ba7e63b5ee38f0b8",
+    "schema/term.schema.json": "56520814d7eaaa7e2117b7abfa744120140b575b79e04f2e84c5e85c8875d682",
+    "schema/tombstone.schema.json": "e4bcfb9cd8f17409b33eeb5f4fb692155c4413fad8862e4035c73fbe5d8eb3f5"
+  },
+  "expected": {
+    "one": [
+      "Requirement",
+      "returns",
+      "alex",
+      "a-loan-is-due",
+      "return-the-book"
+    ],
+    "two": [
+      "Restriction",
+      "holds",
+      "alex",
+      "a-hold-is-active",
+      "renew-the-loan"
+    ],
+    "three": [
+      "Permission",
+      "access",
+      "sam",
+      "the-library-is-open",
+      "use-the-archive"
+    ]
+  },
+  "profile": "OF library exchange 1",
+  "spec": "0.6.9",
+  "python": "3.15.3",
+  "node": "v26.15.0",
+  "xml": "xmllint: using libxml version 20913",
+  "schemas": {
+    "compact/lrml-compact.xsd": "2c9b30232309cb9e5bb62de58bec4287f0fdf0f7df78ea02ea43a679ebdee1ed",
+    "compact/ruleml.xsd": "6c98ab7d328c92e0d77b2b4cfc3ef8c66dab05d9217b3e4daf7064f4405cfa84",
+    "datatypes/SimpleWithAttributes.xsd": "206c416e51a529cda7839e3450d792172fcb80d1da49aca648dba6113b679239",
+    "xml.xsd": "cc701736c42cc64126fad063bb95f94484b5de3b5f808a86ea098b0957aff829",
+    "types.xsd": "052c88327a4c73d66fc39efdb1ae4cabd4f4e2e1210207e0448e23cd8d23aa4a"
+  },
+  "inputs": {
+    "exchange.py": "97b9931c8d31cd8cc03ad3e9f7212dde6a5f1a460c4baed563be04ee11a1fd26",
+    "schema.py": "e6c96728618253f1960104637fe02a362898c8b4897a9c62294ce0ba877f6dad",
+    "validate-of.mjs": "9a9fb478fdd344fd7d5f3f8b9123cf77ade9c011abecd674b6c2892fe95953e6",
+    "replay.py": "5e2e59f8585eecec2f6300a0ad3f62758f82e50feeec24087a220a3aed5f95fc",
+    "fixtures/library.jsonld": "2c539012b1a9acc9b1d0c92c3ac1fa060a04dda997dcb2c41da09f2ea9a69d86",
+    "fixtures/library.lrml": "aad0e10405f0841d287308caa01364c8d9ef21dad97926ea553c51f788b75ea7"
+  },
+  "outputs": {
+    "xml_sha256": "a9fbaae46e890b6815ff190a47ab0b9be971f8480e32acc02a04e84e005fd779",
+    "of_sha256": "75fd7d99840011e899a493947678c02aa5f935758d5f65ee504a65109c5b23d6"
+  },
+  "results": {
+    "to_expected_xml": "pass",
+    "to_expected_of": "pass",
+    "of_round_trip": "pass",
+    "xml_round_trip": "pass",
+    "records": 9,
+    "rules": 3
+  },
+  "controls": {
+    "unknown": "record[4]/@type: unsupported operator of:Obligation",
+    "conditional reparation": "record[4]/@type: unsupported operator of:Reparation",
+    "multi-rule Term": "rule[1]: multi-rule Term",
+    "rebuttal": "https://example.org/term/access/rebuts: unsupported or inconsistent value",
+    "undercut": "https://example.org/term/access/undercuts: unsupported or inconsistent value",
+    "lost qualification": "https://example.org/term/returns/operative_status: unsupported or inconsistent value",
+    "unrepresented text": "https://example.org/rule/one/title: unsupported or inconsistent value",
+    "missing actor": "record[4]/duty_holders: expected one reference",
+    "unstructured condition": "rule[2]/condition: expected https://example.org/condition/slug",
+    "duplicate field": "title: duplicate JSON member",
+    "malformed vocabulary": "Compact XSD: -:17: element NoSuchOperator:",
+    "mixed actor": "LegalRuleML/Statements[2]/PrescriptiveStatement[0]/Rule[0]/if[0]/Atom[0]/Ind[1]/@iri: unsupported or inconsistent attribute",
+    "wrong source link": "LegalRuleML/Associations[1]/Association[0]/appliesSource[0]/@keyref: unsupported or inconsistent attribute",
+    "duplicate rule key": "ruleml:Rule/@key: duplicate XML key https://example.org/rule/one",
+    "extra operator metadata": "LegalRuleML/Statements[2]/PrescriptiveStatement[0]/Rule[0]/then[1]/Permission[0]/@key: unsupported or inconsistent attribute",
+    "missing condition": "Statements[0]: expected one if",
+    "unresolved prefix": "rule[0]/action: expected https://example.org/action/slug",
+    "directive": "XML: only plain ASCII markup without declarations or directives is supported",
+    "polarity": "changed meaning detected and retained",
+    "actor": "changed meaning detected and retained",
+    "action": "changed meaning detected and retained",
+    "condition": "changed meaning detected and retained",
+    "changed schema": "schema digest mismatch: compact/lrml-compact.xsd"
+  },
+  "scope": "Synthetic three-operator profile only. Final release replay required."
+}

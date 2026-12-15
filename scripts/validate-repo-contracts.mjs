@@ -6,7 +6,7 @@
  * - endpoint inventory consistency across agent-facing docs
  */
 
-import { readFile, readdir } from "node:fs/promises";
+import { lstat, readFile, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
@@ -351,6 +351,70 @@ async function validateW3idResolutionClaims(failures) {
   }
 }
 
+// The allowlist comes from the reviewed dispatch inventory, never from a guide path.
+// GuideCheck verifies the declarations. This gate also compares the checkout bytes.
+const inspections = [
+  ["inspect-project-files", "rg --files schema scripts examples"],
+  ["inspect-public-contracts", "sed -n 1,260p scripts/validate-repo-contracts.mjs"],
+];
+const validators = [
+  ["validate-examples", "scripts/validate-examples.mjs"],
+  ["validate-graphs", "scripts/validate-example-graphs.mjs"],
+  ["validate-adopter-kit", "scripts/validate-adopter-records.mjs"],
+  ["validate-published", "scripts/validate-published-artifacts.mjs"],
+  ["validate-contracts", "scripts/validate-repo-contracts.mjs"],
+  ["validate-release-state", "scripts/validate-release-state.mjs"],
+];
+const supportingFiles = [
+  "package-lock.json", "package.json", "scripts/check-implementation-status.mjs",
+  "scripts/lib/adopter-kit.mjs", "scripts/lib/causal-dates.mjs", "scripts/lib/contract-inventory.mjs",
+  "scripts/lib/jsonld-contract.mjs", "scripts/lib/manifest.mjs", "scripts/lib/record-warnings.mjs",
+  "scripts/lib/release-metadata.mjs", "scripts/sync-version.mjs",
+];
+
+function guideFields(block) {
+  const fields = parseKeyValueManifest(block);
+  if (Object.keys(fields).length !== block.trim().split("\n").length) throw new Error("duplicate or blank field");
+  return fields;
+}
+
+async function validateGuideActions(failures, root, text) {
+  const hashes = new Map();
+  for (const name of [...validators.map(([, file]) => file), ...supportingFiles]) {
+    let file = root;
+    for (const part of name.split("/")) {
+      file = path.join(file, part);
+      const stat = await lstat(file);
+      if (stat.isSymbolicLink()) throw new Error(`linked path: ${name}`);
+      if (file === path.join(root, name) && !stat.isFile()) throw new Error(`expected regular file: ${name}`);
+    }
+    hashes.set(name, createHash("sha256").update(await readFile(file)).digest("hex"));
+  }
+  const extra = supportingFiles.map(name => `${hashes.get(name)}  ${name}`).join("\n");
+  if (text.split("Additional SHA-256 pins\n").length !== 2 || !text.includes(`Additional SHA-256 pins\n${extra}\n\n`)) {
+    failures.push("assistant-guide.txt: supporting file pins differ from checkout");
+  }
+  const actions = [...text.matchAll(/^\[action\]\n([\s\S]*?)^\[\/action\]$/gm)];
+  const expected = [...inspections, ...validators];
+  if (actions.length !== expected.length || (text.match(/^\[\/?action\]$/gm) ?? []).length !== 2 * expected.length) {
+    throw new Error("expected two inspection actions and six validators");
+  }
+  for (const [index, [id, target]] of expected.entries()) {
+    const fields = guideFields(actions[index][1]);
+    const executes = index >= inspections.length;
+    const required = {
+      id, runner: "argv", cwd: ".", approval: executes ? "required" : "not-required",
+      class: executes ? (id === "validate-adopter-kit" ? "code-executing, data-accessing" : "code-executing") : "normal",
+      command: executes ? `node ${target}` : target,
+    };
+    if (executes) required["exec-sha256"] = hashes.get(target);
+    if (Object.entries(required).some(([key, value]) => fields[key] !== value)
+        || Object.keys(fields).some(key => !Object.hasOwn(required, key) && key !== "notes")) {
+      failures.push(`assistant-guide.txt: unexpected action or executable pin for ${id}`);
+    }
+  }
+}
+
 export async function validateAssistantGuide(failures, root = repoRoot) {
   const rootPath = path.join(root, "assistant-guide.txt");
   const docsPath = path.join(root, "docs/.well-known/assistant-guide.txt");
@@ -393,12 +457,6 @@ export async function validateAssistantGuide(failures, root = repoRoot) {
   });
 
   const requiredSnippets = [
-    "[assistant-guide-metadata]",
-    "profile: human-verifiable-assistant-guide",
-    "canonical-url: https://obligationfirst.org/.well-known/assistant-guide.txt",
-    "source-path: assistant-guide.txt",
-    "recommended-verifier: https://guidecheck.org/verify",
-    "manifest-url: https://obligationfirst.org/.well-known/assistant-guide-manifest.txt",
     "Before acting",
     "[action]",
     "Stop and ask",
@@ -414,9 +472,39 @@ export async function validateAssistantGuide(failures, root = repoRoot) {
     }
   }
 
+  // The guide version is independent of package.json.
+  const identity = {
+    "profile": "human-verifiable-assistant-guide",
+    "profile-version": "2.0.0",
+    "guide-version": "0.2.0",
+    "canonical-url": "https://obligationfirst.org/.well-known/assistant-guide.txt",
+    "repository-url": "https://github.com/snapsynapse/obligation-first",
+  };
+  try {
+    const headers = [...text.matchAll(/^\[assistant-guide-metadata\]\n([\s\S]*?)^\[\/assistant-guide-metadata\]$/gm)];
+    if (headers.length !== 1 || text.includes("manifest-url:")) throw new Error("unexpected metadata or anchor claim");
+    const metadata = guideFields(headers[0][1]);
+    const expected = {
+      ...identity,
+      identifier: "assistant-guide",
+      "source-path": "assistant-guide.txt",
+      "recommended-verifier": "https://guidecheck.org/verify",
+      "verifier-conformance": "human-verifiable-assistant-guide-verifier =2.0.0",
+    };
+    for (const [key, value] of Object.entries(expected)) {
+      if (metadata[key] !== value) failures.push(`assistant-guide.txt: invalid ${key}`);
+    }
+    const [major, minor] = RELEASE_VERSION.split(".").map(Number);
+    const scope = `obligation-first >=${major}.${minor}.0 <${major}.${minor + 1}.0`;
+    if (metadata["applies-to"] !== scope) failures.push(`assistant-guide.txt: expected current-minor scope ${scope}`);
+    await validateGuideActions(failures, root, text);
+  } catch (err) {
+    failures.push(`assistant-guide.txt: ${err.message}`);
+  }
+
   let manifest;
   try {
-    manifest = parseKeyValueManifest(manifestBytes.toString("utf8"));
+    manifest = guideFields(manifestBytes.toString("utf8"));
   } catch (err) {
     failures.push(`assistant-guide-manifest.txt: ${err.message}`);
     return;
@@ -428,27 +516,21 @@ export async function validateAssistantGuide(failures, root = repoRoot) {
     .update(rootBytes)
     .digest("hex");
 
-  // NOTE: "guide-version" is intentionally hardcoded (the assistant guide is
-  // versioned independently of package.json). Bumping the assistant-guide
-  // version requires editing this constant alongside the guide + manifest.
   const expectedManifest = {
+    ...identity,
     "guide-path": "/.well-known/assistant-guide.txt",
-    "guide-version": "0.1.4",
     "guide-sha256": guideSha256,
     "guide-bytes": String(rootBytes.length),
     "immutable-release-url": `https://api.github.com/repos/snapsynapse/obligation-first/git/blobs/${gitBlobSha1}`,
   };
 
+  if (Object.keys(manifest).length !== Object.keys(expectedManifest).length) {
+    failures.push("assistant-guide-manifest.txt: unexpected field count");
+  }
   for (const [key, value] of Object.entries(expectedManifest)) {
     if (manifest[key] !== value) {
       failures.push(`assistant-guide-manifest.txt: expected ${key}: ${value}`);
     }
-  }
-
-  const [major, minor] = RELEASE_VERSION.split(".").map(Number);
-  const expectedAppliesTo = `applies-to: obligation-first >=${major}.${minor}.0 <${major}.${minor + 1}.0`;
-  if (!text.includes(expectedAppliesTo)) {
-    failures.push(`assistant-guide.txt: expected current-minor scope ${expectedAppliesTo}`);
   }
 }
 

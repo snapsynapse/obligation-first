@@ -39,11 +39,9 @@ The US House XML schema for the US Code (uscode.house.gov). Equivalent role to A
 
 ### LegalRuleML 1.0 (OASIS)
 
-The OASIS standard for representing legal norms with explicit deontic operators: Obligation, Permission, Prohibition, Reparation. Handles defeasibility via `DefeasibleRule` and exception hierarchies (§7.4, §7.5).
+The [OASIS standard of 30 August 2021](https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/legalruleml-core-spec-v1.0-os.html) defines Obligation, Prohibition and Permission in §3.4. They correspond to OF Requirement, Restriction and explicit Permission at the operator level. LegalRuleML Reparation links a penalty statement to a prescription. OF Reparation records a secondary duty and identifies the duty whose violation triggers it.
 
-Obligation-First's deontic quartet (`of:Requirement`, `of:Restriction`, `of:Permission`, `of:Reparation`) is aligned with LegalRuleML's four operators. Crosswalk in `reference/crosswalks/legalruleml.md`. v0.2 refines the gist binding for `of:Reparation` per Semantic Arts feedback (the layered pattern `gist:Requirement` + `gist:Intention` + `gist:Event`); the of: class itself is preserved. This refined binding is still the current binding through v0.3, which changed identifier federation and crosswalks, not the deontic gist bindings.
-
-- Spec: https://docs.oasis-open.org/legalruleml/
+The [crosswalk](reference/crosswalks/legalruleml.md) distinguishes priority between rules from priority between Terms. OF defines the rebuttal and undercut refinements. The [gist binding](reference/crosswalks/gist.md) remains unchanged.
 
 ### Sarah Lawsky — default logic for statutes
 

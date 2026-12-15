@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://obligationfirst.org/v1/schema/obligation.schema.json",
   "title": "Obligation",
-  "description": "A source-grounded normative position. The LegalRuleML-aligned quartet remains available, while of:Obligation explicitly represents a concrete duty whose deontic operator has not yet been verified. v0.6 forbids silently converting unknown classification into of:Requirement.",
+  "description": "A source-grounded normative position. The OF quartet remains available, while of:Obligation explicitly represents a concrete duty whose deontic operator has not yet been verified. v0.6 forbids silently converting unknown classification into of:Requirement.",
   "type": "object",
   "required": ["@type", "@id", "title"],
   "oneOf": [
