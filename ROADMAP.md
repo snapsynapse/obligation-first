@@ -1,7 +1,9 @@
 # Roadmap
 
 <!-- of-version: roadmap-current -->
-## v0.6.8 (current)
+## v0.6.9 (current)
+
+This draft integrates the attribution corrections, the [bounded LegalRuleML demonstration](reference/legalruleml-exchange/README.md) and the six-validator assistant guide. The v0.6 record contract and adopter ranges stay unchanged. Full interoperability remains a v1 review objective.
 
 Current evaluator work: [scope inventory contract v1](reference/contracts/scope-contract-v1.md) implements F11 and the issue 7 non-territorial issuer regression in the v0.6.4 reference package. Adopter inventories and exact scope baselines preserve recognition independently from coverage. Coordinated delivery and exact CI pins are verified in the [v0.6.4 delivery record](reference/release-delivery-v0.6.4.json).
 
@@ -90,7 +92,7 @@ Landed in v0.2.1-draft (2026-05-26):
 
 - [x] `of:Reparation` gist binding closed to the layered pattern `gist:Requirement` + `gist:Intention` (+ `gist:Event`) per Semantic Arts feedback; class itself preserved.
 - [x] `of:Allegation` rebound from non-existent `gist:Statement` to `gist:Content` (+ `gist:Intention` when intent-bearing).
-- [x] Defeasibility sub-types added: `of:rebuts` and `of:undercuts` as subproperties of `of:defeats` per LegalRuleML §7.4.
+- [x] Defeasibility sub-types added: `of:rebuts` and `of:undercuts` as OF-specific subproperties of `of:defeats`.
 - [x] `of:violationOf` symmetric/inverse predicate of `triggers_on_violation_of` added so the violation relation can be queried from either side.
 - [x] Confirmed `of:executableEncoding` accepts both Term and Obligation as domain (already true in v0.1 schemas; documented).
 
@@ -110,7 +112,7 @@ The steward-approved [v1.0 acceptance contract](reference/v1-acceptance-contract
 - [ ] G2: Produce a versioned conformance suite and reproducible report with requirement coverage, valid and invalid fixtures, exact identities and disclosed manual checks.
 - [ ] G3: Verify canonical context, schema and vocabulary endpoints under https://obligationfirst.org/ and offline operation without fetching unresolved w3id identifiers; preserve existing identifiers.
 - [ ] G4: Resolve or document every validation coverage gap and manual review requirement. SHACL is deferred until demonstrated RDF consumer need.
-- [ ] G5: Complete a documented LegalRuleML alignment review against a pinned standard, including mappings, limits, examples and regression evidence.
+- [ ] G5: Integrate and recheck the [approved LegalRuleML corrections](reference/reviews/v1-local-2026-12-14/alignment.md) against the final candidate. Require the [bidirectional exchange demonstration](#legalruleml-interoperability-for-v1) on the final source.
 - [ ] G6: Achieve GuideCheck profile 2.0.0 Level 3 with pinned verifier v2.1.0, matching integrity metadata and reproducible evidence. No Level 4 or draft 3.0.0 dependency.
 - [ ] G7: Prove coordinated compatibility for EveryAILaw, PubLedge and AI Incident Law, including supported ranges, identifiers, meanings, migration and published artifact identity.
 - [ ] G8: Reconcile normative and public wording with stable v1.x semantics, immutable releases and documented corrections, without a support-period, update-cadence, uptime or parallel-maintenance promise.
@@ -119,13 +121,25 @@ External adoption, independent certification, LegalRuleML community feedback and
 
 The December 9 [review decisions and remaining work](reference/v1-review-decisions-2026-12-09.md) record the accepted F01-F12 dispositions and deferred implementation/candidate scope. The accepted v1 gates remain pending their own evidence; documentation decisions do not complete them.
 
-Current baseline: three PAICE adopters publish v0.6 projections and the local schema, graph, JSON-LD and semantic regression tools exist. That baseline is not a fresh v1.0 acceptance proof. Released PROTOCOL.md and discovery text still contain older gates or commitments; reconcile them during release-compatible preparation without changing immutable v0.6 packages.
+The three PAICE adopters publish v0.6 projections. G7 still requires all three actual v1 candidates. The v0.6.8 package predates the December 14 attribution corrections.
+
+### LegalRuleML interoperability for v1
+
+On December 14, 2026 the steward extended G5 to require both the [alignment review](reference/crosswalks/legalruleml.md) and a [bounded exchange demonstration](reference/legalruleml-exchange/README.md). Final acceptance requires a replay from the selected v1 source.
+
+A reader must be able to exchange one small policy between OF JSON-LD and LegalRuleML 1.0 Compact XML offline and see exactly what survived. Start with a requirement, a restriction and an explicit permission. Declare the supported subset, source and rule identifiers, actors, actions, conditions and direction of each mapping before writing a converter. Use synthetic inputs with explicit facts. Never derive missing rule structure from a summary.
+
+- Test both directions with independently authored inputs. Check OF shapes, graph and JSON-LD, then check XML against the pinned OASIS schema and applicable §7 constraints. Compare normalized meaning with expected answers, including polarity and identity. A copy of the original payload cannot stand in for conversion.
+- Supply counterexamples for an unknown operator, a conditional reparation, a multi-rule Term, a rebuttal and an undercut. Reject unsupported conversions with a reason and location. Fail if an actor, condition or qualification disappears, or if a new legal conclusion appears.
+- Retain public fixtures, offline prerequisites, commands, versions, expected and actual results, and an explicit list of losses. Limit claims to the directions and features demonstrated. Rule execution and equivalent outcomes remain outside this test.
+
+**Before any broader claim**, account for source, authority, jurisdiction, time, exceptions, remedy chains and any unmapped proceeding data in both directions. Test independent implementations and real consumer tasks. Define the exact versions, dialects, supported features and meaning of success before considering a claim of full interoperability. Keep the separate [external supply gap](reference/external-supply-compatibility-criteria.md) and the evidence trigger for a new encoding predicate below.
 
 ## Deferred decisions
 
 | # | Question | Re-open trigger |
 |---|---|---|
-| 1 | ~~Is gist's `Requirement`/`Restriction`/`Permission` enough, or does Reparation need its own gist binding?~~ **Resolved v0.2 (2026-05-26):** gist binding for `of:Reparation` closed to the layered pattern `gist:Requirement` (the duty) + `gist:Intention` (declared legislative intent on the creating Term) + `gist:Event` (the actuated reparation, recorded via the proceeding strand). `of:Reparation` retained as a distinct deontic subclass for LegalRuleML 1:1 alignment and SPARQL queryability. Per Dave McComb / Semantic Arts. | — |
+| 1 | ~~Is gist's `Requirement`/`Restriction`/`Permission` enough, or does Reparation need its own gist binding?~~ **Resolved v0.2 (2026-05-26):** gist binding for `of:Reparation` closed to the layered pattern `gist:Requirement` (the duty) + `gist:Intention` (declared legislative intent on the creating Term) + `gist:Event` (the actuated reparation, recorded via the proceeding strand). `of:Reparation` retained as a distinct deontic subclass for explicit secondary duties and SPARQL queryability. Per Dave McComb / Semantic Arts. | — |
 | 2 | Should `of:Proceeding` be subtyped by jurisdiction-specific kinds (US civil action, EU regulatory enforcement, UK tribunal)? | When third proceeding example doesn't fit the generic shape |
 | 3 | Should `of:correspondsTo` carry confidence/scope metadata, or be binary? | First cross-jurisdictional comparison use case |
 | 4 | Does multi-language source text need its own predicate or piggyback on existing dc:language? | First non-English Instrument bound |
@@ -136,7 +150,7 @@ Current baseline: three PAICE adopters publish v0.6 projections and the local sc
 | 12 | A universal closed party-role vocabulary remains deferred. v0.6 adds typed Party records and role strings or IRIs without pretending every jurisdiction uses one role taxonomy. | Two adopters need the same controlled role identifier |
 | 13 | ~~Symmetric `of:violationOf` relation parallel to `of:creates` for Reparations~~ **Resolved v0.2 (2026-05-26):** `of:violationOf` added as the symmetric/inverse predicate of `triggers_on_violation_of`. Adopters MAY assert it from either side; if both directions are present they must be consistent. | — |
 | 14 | LegalRuleML encoding pointer (`of:legalRuleMLEncoding`) parallel to `of:executableEncoding` | First Term that has authoritative LegalRuleML encoding |
-| 15 | ~~Defeasibility sub-types — `of:rebuts` and `of:undercuts` as subproperties of `of:defeats`~~ **Resolved v0.2 (2026-05-26):** added per LegalRuleML §7.4. `of:defeats` retained as general/fallback predicate; `of:rebuts` denies the conclusion; `of:undercuts` denies applicability. Subproperty entailment: rebut/undercut implies defeats. | — |
+| 15 | ~~Defeasibility sub-types — `of:rebuts` and `of:undercuts` as subproperties of `of:defeats`~~ **Resolved v0.2 (2026-05-26):** added as OF refinements. `of:defeats` retained as general/fallback predicate; `of:rebuts` denies the conclusion; `of:undercuts` denies applicability. Subproperty entailment: rebut/undercut implies defeats. | — |
 | 16 | OSCAL (NIST Assessment Results 1.1.2 / Profile / POA&M) as a secondary export projection from Obligation-First records. **Not adopted as substrate** (2026-05-27): JSON-LD + JSON Schema + gist binding + LegalRuleML alignment is the canonical substrate. OSCAL is layer-mismatched — it models assessments of operational systems against controls, while Obligation-First models normative content itself. The natural OSCAL home in the PAICE legal graph is **AI Posture** (the assessor), not Obligation-First (the substrate). A `reference/crosswalks/oscal.md` doc and an export script that projects OF records into OSCAL Profile / AR shapes are deferred. | First external GRC consumer (FedRAMP, ISO 27001 auditor, GRC platform) requests OSCAL ingest of OF records; OR a US federal regulator (NIST, OMB, agency adopting NIST AI RMF) publishes an OSCAL catalog for AI obligations that OF would need to ingest; OR AI Posture ships an OSCAL Assessment Results wrapping and needs OF-side alignment notes. |
 | 17 | Identity-fidelity enforcement. v0.6 adds Tombstones, weaker record-correspondence links, versioned naming profiles, and local graph checks. Live HTTP resolution remains a release audit concern. | External adopter or resolver evidence exposes a remaining ambiguity |
 | 18 | ~~Example IRI policy for not-yet-minted entities.~~ **Resolved v0.3.1 (2026-06-02):** worked examples use the neutral, suffixless `https://obligationfirst.org/v1/examples/` namespace; real adopter identities ride in crosswalks only when they exist. | — |
@@ -148,10 +162,10 @@ Surfaced by Semantic Arts review (Dave McComb, 2026-05-26) and a roadmap sweep o
 
 | # | Resolution | Where |
 |---|---|---|
-| 1 | `of:Reparation` gist binding closed to the layered pattern `gist:Requirement` + `gist:Intention` (+ `gist:Event` when actuated). Class itself preserved for LegalRuleML 1:1 alignment and SPARQL queryability. | PROTOCOL.md (deontic-quartet section), reference/crosswalks/gist.md (Reparation gist binding section), schema/obligation.schema.json (Reparation description) |
+| 1 | `of:Reparation` gist binding closed to the layered pattern `gist:Requirement` + `gist:Intention` (+ `gist:Event` when actuated). Class itself preserved for explicit secondary duties and SPARQL queryability. | PROTOCOL.md (deontic-quartet section), reference/crosswalks/gist.md (Reparation gist binding section), schema/obligation.schema.json (Reparation description) |
 | 6 | `of:executableEncoding` confirmed on both Term and Obligation. Already true in v0.1 schemas; PROTOCOL core-relations table now states this explicitly. | PROTOCOL.md, schema/term.schema.json, schema/obligation.schema.json |
 | 13 | `of:violationOf` added as symmetric/inverse of `triggers_on_violation_of`. Adopters MAY assert from either side; if both present, must be consistent. | PROTOCOL.md, schema/context.jsonld |
-| 15 | `of:rebuts` and `of:undercuts` added as subproperties of `of:defeats` per LegalRuleML §7.4. `of:defeats` kept as general/fallback predicate. | PROTOCOL.md (Defeasibility / Sub-types), schema/context.jsonld, reference/crosswalks/legalruleml.md |
+| 15 | `of:rebuts` and `of:undercuts` added as OF-specific subproperties of `of:defeats`. `of:defeats` kept as general/fallback predicate. | PROTOCOL.md (Defeasibility / Sub-types), schema/context.jsonld, reference/crosswalks/legalruleml.md |
 | — | `of:Allegation` gist binding switched from non-existent `gist:Statement` to `gist:Content` (+ `gist:Intention` when intent-bearing). | PROTOCOL.md, schema/allegation.schema.json, reference/crosswalks/gist.md |
 
 ## Resolved in v0.1 (originally raised as deferred)

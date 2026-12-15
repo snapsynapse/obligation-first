@@ -3,7 +3,7 @@
 ## Supported versions
 
 <!-- of-version: security-supported -->
-The Obligation-First spec is at `v0.6.8`. This local draft does not promise a support period, response time, update cadence, uptime or ongoing maintenance. Reporting channels below remain available without a service guarantee.
+The Obligation-First spec is at `v0.6.9`. This local draft does not promise a support period, response time, update cadence, uptime or ongoing maintenance. Reporting channels below remain available without a service guarantee.
 
 ## Reporting a vulnerability
 

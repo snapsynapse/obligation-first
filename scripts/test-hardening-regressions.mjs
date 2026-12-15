@@ -3,7 +3,7 @@
  * Focused security hardening regressions for verifier-visible behavior.
  */
 
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -461,6 +461,23 @@ async function testAssistantGuideByteIdentity() {
     await writeFile(path.join(root, "assistant-guide-manifest.txt"), manifest);
     await writeFile(path.join(wellKnown, "assistant-guide-manifest.txt"), manifest);
 
+    const source = guide.toString("utf8");
+    const paths = [...source.matchAll(/^(?:command: node |[a-f0-9]{64}  )((?:scripts\/[a-z/-]+\.mjs|package(?:-lock)?\.json))$/gm)];
+    assert(paths.length === 17, "guide must bind 17 checkout files");
+    for (const [, name] of paths) {
+      await mkdir(path.dirname(path.join(root, name)), { recursive: true });
+      await copyFile(name, path.join(root, name));
+    }
+    async function checkCopies(bytes, sidecar = manifest) {
+      for (const dir of [root, wellKnown]) {
+        await writeFile(path.join(dir, "assistant-guide.txt"), bytes);
+        await writeFile(path.join(dir, "assistant-guide-manifest.txt"), sidecar);
+      }
+      const failures = [];
+      await validateAssistantGuide(failures, root);
+      return failures;
+    }
+
     const guideFailures = [];
     await validateAssistantGuide(guideFailures, root);
     assert(
@@ -468,18 +485,26 @@ async function testAssistantGuideByteIdentity() {
       "assistant guide validator accepted non-identical guide copies",
     );
 
-    const staleScope = guide.toString("utf8").replace(
-      /applies-to: obligation-first[^\n]+/,
-      "applies-to: obligation-first 0.3.x",
-    );
-    await writeFile(path.join(root, "assistant-guide.txt"), staleScope);
-    await writeFile(path.join(wellKnown, "assistant-guide.txt"), staleScope);
-    const scopeFailures = [];
-    await validateAssistantGuide(scopeFailures, root);
-    assert(
-      hasFailure(scopeFailures, "expected current-minor scope"),
-      "assistant guide validator accepted a stale applies-to range",
-    );
+    assert((await checkCopies(guide)).length === 0, "clean guide projection failed");
+    for (const [old, replacement, expected] of [
+      [/applies-to: obligation-first[^\n]+/, "applies-to: obligation-first 0.3.x", "expected current-minor scope"],
+      ["approval: required", "approval: not-required", "unexpected action or executable pin for validate-examples"],
+      ["command: rg", "command: node", "unexpected action or executable pin for inspect-project-files"],
+      ["profile-version: 2.0.0", "profile-version: 2.0.0\nprofile-version: 2.0.0", "duplicate or blank field"],
+      ["[/assistant-guide-metadata]", "manifest-url: invalid\n[/assistant-guide-metadata]", "anchor claim"],
+    ]) {
+      assert(hasFailure(await checkCopies(source.replace(old, replacement)), expected), expected);
+    }
+    assert(hasFailure(await checkCopies(guide, `${manifest}profile-version: 2.0.0\n`), "duplicate or blank field"),
+      "duplicate sidecar fields accepted");
+    for (const [name, expected] of [
+      ["scripts/lib/manifest.mjs", "supporting file pins"],
+      ["scripts/validate-examples.mjs", "unexpected action or executable pin for validate-examples"],
+    ]) {
+      await writeFile(path.join(root, name), "altered");
+      assert(hasFailure(await checkCopies(guide), expected), `accepted stale pin for ${name}`);
+      await copyFile(name, path.join(root, name));
+    }
   } finally {
     await rm(root, { recursive: true, force: true });
   }

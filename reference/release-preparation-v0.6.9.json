@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "repository": "https://github.com/snapsynapse/obligation-first",
+  "profile": "open-spec",
+  "authority": "R1",
+  "start_head": "58f475116d871a6e1ca7141cef014bbfc53af701",
+  "candidate_head": null,
+  "candidate_version": "0.6.9",
+  "updated_at": "2026-12-14T22:44:47+00:00",
+  "steps": [
+    {
+      "id": "baseline",
+      "status": "completed",
+      "evidence": "Local main was one maintenance commit ahead of origin/main 582e76e5f8de58afe4e6cdfa693d27f703a1785b. Prior published v0.6.8 resolves to 10810e70540d6beceb78aba16b2c93ef64d7a45f. Preparation only, with no v1 decision."
+    },
+    {
+      "id": "source",
+      "status": "completed",
+      "evidence": "624 files, SHA-256 d6c7fc6bb0e72d9275349ddd49c30b6420f274825e9f7c027170a9a5d550bdb0. Take the unique tracked and untracked nonignored paths from git ls-files --cached --others --exclude-standard -z, excluding this receipt. Sort by UTF-8 path bytes. Hash the concatenation of the lowercase SHA-256 hex of each file, two spaces, its repository-relative path and LF. Each input matched the clean source copy."
+    },
+    {
+      "id": "package",
+      "status": "completed",
+      "evidence": "Draft dated 2026-12-14. docs/releases/v0.6.9/manifest.json SHA-256 2dfa0ca890cd9e23652328e324977b0dfc9617ea328c443e7fea09c7913a0a7c. All 49 artifact checksums matched. Generated feeds and sitemap are prepared for future delivery only."
+    },
+    {
+      "id": "compatibility",
+      "status": "completed",
+      "evidence": "Compared with v0.6.8. Artifact inventory preserved with versioned notes, compatibility extended by the v0.6.9 entry, locked dependencies unchanged. Only the Obligation description and context version comment changed under schema/. No record or adopter range migration. Historical replay matched all 71 files in 18 packages."
+    },
+    {
+      "id": "guide",
+      "status": "completed",
+      "evidence": "GuideCheck v2.1.0 on guide 0.2.0 achieved profile 2.0.0 Level 3. The review age notice and six unverified executable pins were informational. Independent checks verified all 17 files, both mirrors, the sidecar, static imports and 24 rejection cases. See reference/reviews/v1-local-2026-12-14/g6/integrated-v0.6.9.json. No Level 4 or hosted identity claim."
+    },
+    {
+      "id": "alignment-exchange",
+      "status": "completed",
+      "evidence": "11 synthetic records and six rejection tests passed. Separate network-denied replay using pinned schemas passed both exchange directions and round trips for nine records, three rules and 23 controls. See reference/legalruleml-exchange/result.json. This optional source demonstration does not prove general interoperability."
+    },
+    {
+      "id": "repository-gates",
+      "status": "completed",
+      "evidence": "Node 26.15.0 and npm 11.21.3. npm test passed including search, source publication hygiene, lock dry run, examples, graphs, JSON-LD, hardening, migration, mirrors, contracts and hashes. Separate release-state, scope, version sync with date 2026-12-14 and git diff --check passed."
+    },
+    {
+      "id": "clean-source",
+      "status": "completed",
+      "evidence": "Copied nonignored sources without Git metadata or node_modules. Offline npm ci with a populated package cache, scripts disabled and no audit or funding calls installed 15 dependencies. Source hygiene, contracts, mirrors, hashes, release-state, G5 alignment and static imports passed. The two-record onboarding fixture passed under the network guard, rejected a malformed title and missing parent, and passed after repair and JSON-LD round trip. Rebuilding to an alternate directory from the packaged notes reproduced all four files exactly."
+    },
+    {
+      "id": "local-projections",
+      "status": "completed",
+      "evidence": "The standalone example report had two external targets. With the EveryAILaw snapshot, all 13 example anchors resolved. Three existing adopter projections contained 1,240 records with all 66 anchors resolved and all three declared consumer journeys passing. No owner rebuild, federation acceptance or live verification."
+    },
+    {
+      "id": "independent-review",
+      "status": "not_started",
+      "evidence": "Separate decision pending for local model review of the frozen changes."
+    },
+    {
+      "id": "commit",
+      "status": "not_started",
+      "evidence": "No staging or commit selected. Use exact paths and the staged publication hygiene check if authorized."
+    },
+    {
+      "id": "delivery",
+      "status": "not_started",
+      "evidence": "No push, candidate CI, tag, publication, deployment, hosted acceptance or final v1 acceptance established by this record."
+    }
+  ]
+}

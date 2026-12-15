@@ -2,20 +2,20 @@
 "@type": "https://w3id.org/semanticarts/ns/ontology/gist/Specification"
 title: "Obligation-First Protocol"
 # of-version: protocol-frontmatter
-version: "0.6.8"
+version: "0.6.9"
 license: "CC-BY-4.0"
 created: 2026-05-04
-modified: 2026-12-09
+modified: 2026-12-14
 ---
 
 # Obligation-First Protocol
 
 <!-- of-version: protocol-status -->
-> **Status: v0.6.8.** This release implements the shared semantic contract exercised by EveryAILaw, PubLedge, and AI Incident Law. It separates issuance from administration, enforcement, and adjudication; separates normative force from lifecycle, operative effect, and enforcement; adds Party, Jurisdiction, and Tombstone records; reserves `text` for exact source text; adds shared provenance; and replaces concept membership through `exactMatch` with `gist:isCategorizedBy`. Existing v0.5 records remain schema-valid. Adopters using the v0.6 vocabulary declare `obligation-first >=0.6.0 <0.7.0` and migrate their projections with the supplied fixture and validator.
+> **Status: v0.6.9.** This release implements the shared semantic contract exercised by EveryAILaw, PubLedge, and AI Incident Law. It separates issuance from administration, enforcement, and adjudication; separates normative force from lifecycle, operative effect, and enforcement; adds Party, Jurisdiction, and Tombstone records; reserves `text` for exact source text; adds shared provenance; and replaces concept membership through `exactMatch` with `gist:isCategorizedBy`. Existing v0.5 records remain schema-valid. Adopters using the v0.6 vocabulary declare `obligation-first >=0.6.0 <0.7.0` and migrate their projections with the supplied fixture and validator.
 
 ## What this protocol specifies
 
-A shared upper schema for normative content, expressed as a JSON-LD `@context` and a small set of JSON Schemas. The schema binds to the [Semantic Arts gist](https://semanticarts.com/gist/) upper ontology and references the [LegalRuleML 1.0](https://docs.oasis-open.org/legalruleml/legalruleml-core/v1.0/legalruleml-core-v1.0.html) deontic operators for compatibility.
+A shared upper schema for normative content, expressed as a JSON-LD `@context` and a small set of JSON Schemas. The schema binds to the [Semantic Arts gist](https://semanticarts.com/gist/) upper ontology and references the [LegalRuleML Core Specification Version 1.0](https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/legalruleml-core-spec-v1.0-os.html) (OASIS Standard, 30 August 2021) for selected operator correspondences.
 
 ## Core principles
 
@@ -53,18 +53,18 @@ A shared upper schema for normative content, expressed as a JSON-LD `@context` a
 
 ### The deontic quartet
 
-`of:Obligation` has four subclasses, aligned with LegalRuleML 1.0 §5.3 deontic operators:
+`of:Obligation` has four subclasses. Requirement, Restriction and explicit Permission have direct counterparts at the operator level (§3.4 and §4.2.3.1). They do not establish the bearer, conditions or strength of a rule. The [LegalRuleML crosswalk](reference/crosswalks/legalruleml.md) explains the limits of exchange.
 
 | of: term | LegalRuleML | gist | Meaning |
 |---|---|---|---|
 | `of:Requirement` | `lrml:Obligation` | `gist:Requirement` | A primary duty to act |
 | `of:Restriction` | `lrml:Prohibition` | `gist:Restriction` | A primary duty to refrain |
 | `of:Permission` | `lrml:Permission` | `gist:Permission` | An authorized capacity to act |
-| `of:Reparation` | `lrml:Reparation` | `gist:Requirement` + `gist:Intention` (+ `gist:Event` when actuated) — see Reparation gist-binding note below | A secondary duty triggered by violation of a primary obligation |
+| `of:Reparation` | Approximate reparation pattern (§§3.4, 3.6 and 4.2.3.2) | `gist:Requirement` + `gist:Intention` (+ `gist:Event` when actuated) — see Reparation gist-binding note below | A secondary duty triggered by violation of a primary obligation |
 
 `of:Obligation` itself is also valid for a concrete, source-grounded normative position whose deontic operator has not yet been verified. This is an explicit evidence state. A v0.6 adopter MUST NOT silently convert an unknown operator into `of:Requirement`.
 
-**Reparation gist binding (v0.2).** `of:Reparation` is kept as a distinct deontic subclass — LegalRuleML 1:1 alignment, SPARQL queryability (`?r a of:Reparation`), and type-keyed validators all depend on it. What v0.2 changed is the *gist* binding for that class, per Semantic Arts feedback (Dave McComb, 2026-05-26). gist does not need a fourth deontic class; instead it expresses reparation as a layered pattern: the secondary duty is a `gist:Requirement`; the declared legislative intent to repair (compensation, restitution, deterrence) attaches as `gist:Intention` to the creating Term; the actuated reparation, when it occurs, is recorded via the proceeding strand and conceptually maps to `gist:Event`. v0.1 left this binding open; v0.2 closes it. See [reference/crosswalks/gist.md](reference/crosswalks/gist.md) for the full rationale.
+**Reparation gist binding (v0.2).** OF keeps a distinct secondary duty for queries and type-specific validation. LegalRuleML `lrml:Reparation` links a penalty statement to a prescriptive statement. A lossless mapping would need both statements and their relationship. What v0.2 changed is the *gist* binding for that class, per Semantic Arts feedback (Dave McComb, 2026-05-26). gist does not need a fourth deontic class; instead it expresses reparation as a layered pattern: the secondary duty is a `gist:Requirement`; the declared legislative intent to repair (compensation, restitution, deterrence) attaches as `gist:Intention` to the creating Term; the actuated reparation, when it occurs, is recorded via the proceeding strand and conceptually maps to `gist:Event`. v0.1 left this binding open; v0.2 closes it. See [reference/crosswalks/gist.md](reference/crosswalks/gist.md) for the full rationale.
 
 ### The category layer
 
@@ -108,9 +108,9 @@ Categories are adopter-published, like every other record. The spec defines the 
 | `of:vacates` | Determination | Determination | Nullifies a prior Determination |
 | `of:anchors` | Determination \| Term \| Obligation | Obligation \| Term \| ObligationCategory | Interpretive reference. (1) Determination → Obligation: the ruling interprets the obligation. (2) Term → Term: a JIA term interprets a statutory term. (3) Obligation → Obligation: a re-allocated obligation references its statutory ground. (4) Determination → ObligationCategory: the ruling concerns the duty concept generally rather than any one statutory obligation. Always asserted, never inferred. |
 | `of:scheme` | ObligationCategory | (IRI) | The concept scheme this Category belongs to (skos:inScheme). Lets an adopter publish more than one taxonomy and lets a consumer tell whose taxonomy a Category came from. |
-| `of:defeats` | Term | Term | Term-level override (Lawsky default logic, LegalRuleML §7.4). General/fallback defeasibility predicate. Distinct from `anchors`: defeats is override; anchors is interpretation without override. |
-| `of:rebuts` | Term | Term | Subproperty of `of:defeats`. Defeating Term denies the *conclusion* of the defeated Term (a counter-rule that asserts the opposite outcome). Per LegalRuleML §7.4 rebut/undercut distinction. Any `of:rebuts` assertion also entails `of:defeats`. |
-| `of:undercuts` | Term | Term | Subproperty of `of:defeats`. Defeating Term denies the *applicability* of the defeated Term in this context (an exception that says the rule doesn't fire here, without contradicting it elsewhere). Per LegalRuleML §7.4. Any `of:undercuts` assertion also entails `of:defeats`. |
+| `of:defeats` | Term | Term | General Term-level override. An `anchors` link alone expresses interpretation without override. |
+| `of:rebuts` | Term | Term | Subproperty of `of:defeats`. Defeating Term denies the *conclusion* of the defeated Term (a counter-rule that asserts the opposite outcome). Any `of:rebuts` assertion also entails `of:defeats`. |
+| `of:undercuts` | Term | Term | Subproperty of `of:defeats`. Defeating Term denies the *applicability* of the defeated Term in this context (an exception that says the rule doesn't fire here, without contradicting it elsewhere). Any `of:undercuts` assertion also entails `of:defeats`. |
 | `of:violationOf` | Reparation (legacy declaration) | Obligation (legacy declaration) | Deprecated for new authoring in the next release candidate. Use `triggers_on_violation_of` on the Reparation, pointing to the primary Obligation. Existing schema acceptance, context mapping, vocabulary IRI and record values remain preserved. This deprecation introduces no inverse inference or automatic conversion of legacy assertions. See [deprecation record](reference/deprecations.md). |
 | `of:supersedes` | Instrument | Instrument | Enacted whole-Instrument replacement relationship. Its operative timing and effect on particular duties require separate scoped evidence; enactment alone does not establish that predecessor duties have ceased. |
 | `of:wouldSupersede` | Instrument | Instrument | Whole-Instrument replacement (pre-enactment, subjunctive) |
@@ -233,7 +233,7 @@ Upstream-standard class IRIs (gist, LegalRuleML, Akoma Ntoso, ELI, ECLI) MAY or 
 
 - **gist namespace** (`https://w3id.org/semanticarts/ns/ontology/gist/`) resolves to a namespace overview page (200).
 - **gist per-class IRIs** (e.g., `https://w3id.org/semanticarts/ns/ontology/gist/GovernmentOrganization`) currently return 404 — Semantic Arts publishes the namespace but not per-class HTML. The vendored Turtle file at `vendor/gist/gistCore.ttl` is the authoritative local reference.
-- **LegalRuleML** publishes per-term IRIs that resolve to the OASIS standard documents.
+- **LegalRuleML** vocabulary references identify constructs. The crosswalk cites the dated OASIS document directly.
 - **ELI / ECLI** resolution depends on the member state's implementation.
 
 These are URIs in the technical RDF/JSON-LD sense — globally unique identifiers that don't strictly require HTTP resolution for parsing or validation. Conformance Level 1 adopters are not required to host content at upstream URIs.
@@ -386,7 +386,7 @@ This matrix recommends crosswalk policies for adopter-owned naming profiles. The
 | Term | Akoma Ntoso element IRI (`akn_uri`) | Recommend | provision has an AKN representation |
 | Term | `section` | Require | always |
 | Term | executable encoding | Optional | executable logic exists |
-| Obligation | LegalRuleML deontic alignment | Recommend | the `of:` deontic class already maps |
+| Obligation | LegalRuleML deontic alignment | Recommend | see the operator and reparation limits in the crosswalk |
 | Obligation | EuroVoc concept (`sameAs`) | Recommend | subject has a EuroVoc concept |
 | Proceeding | ECLI | Require | ECLI jurisdiction |
 | Proceeding | neutral citation | Require | common-law neutral-citation jurisdiction, no ECLI |
@@ -411,7 +411,7 @@ The `of:defeats` predicate expresses a cross-Term override relation: if Term A `
 
 ### Sub-types
 
-LegalRuleML §7.4 distinguishes *rebuttal* (the defeating rule provides an opposite conclusion) from *undercut* (the defeating rule attacks the applicability of the defeated rule in this context). v0.1 used a single binary `of:defeats` for both cases. v0.2 introduces `of:rebuts` and `of:undercuts` as subproperties of `of:defeats`:
+LegalRuleML `lrml:Override` orders rules (§3.4 and §4.2.1). It approximates Term priority only where the relevant rules and direction are identified. The precedence rules above, including transitivity, belong to OF. OF introduced two refinements in v0.2. Neither can be inferred from priority alone.
 
 - **`of:rebuts`** — the defeating Term asserts an *opposite outcome*. Example: a later statute that reverses the legal conclusion of an earlier rule on the same facts.
 - **`of:undercuts`** — the defeating Term denies that the defeated Term *applies* in this context. Example: an exception clause that carves a fact pattern out of an otherwise-applicable rule without contradicting the rule elsewhere.
@@ -491,7 +491,7 @@ Once v1.0 ships:
 - Released artifacts remain immutable; corrections and deprecations are documented.
 - No support period, update cadence, uptime, hosting duration or parallel maintenance is promised. A future v2 proposal defines its transition terms when proposed.
 
-The [accepted v1.0 gates](reference/v1-acceptance-contract.md) govern release evidence. External adoption, independent certification, LegalRuleML community feedback and upstream w3id filing/acceptance/deployment are follow-up goals, not prerequisites. SHACL is demand-triggered. These decisions do not waive the contribution-governance requirements above.
+The [accepted v1.0 gates](reference/v1-acceptance-contract.md) govern release evidence. G5 requires both documented alignment and the [bounded bidirectional exchange](reference/legalruleml-exchange/README.md). This demonstration does not expand the adopter conformance levels. External adoption, independent certification, LegalRuleML community feedback and upstream w3id filing/acceptance/deployment are follow-up goals, not prerequisites. SHACL is demand-triggered. These decisions do not waive the contribution-governance requirements above.
 
 ### Deprecation
 
@@ -528,10 +528,10 @@ Round-tripping the four examples and three adopter projections surfaced these fi
 - Closed party-role vocabulary for `Allegation.asserted_by`
 - Closed vocabularies for `duty_holder_type`, `trigger` (kept repo-local in v0.1)
 - LegalRuleML encoding pointer (`of:legalRuleMLEncoding` parallel to `of:executableEncoding`)
-- Priority hierarchies per LegalRuleML §7.4 (rebut/undercut sub-types landed in v0.2 as `of:rebuts` / `of:undercuts`; explicit priority chains remain deferred)
+- Explicit priority chains remain deferred. OF added `of:rebuts` and `of:undercuts` in v0.2.
 
 **Resolved in v0.2 by external review (see [external review questions](reference/review/external-review-questions.md)):**
-- gist binding for `of:Reparation`: layered pattern `gist:Requirement` + `gist:Intention` (declared intent on the creating Term) + `gist:Event` (actuated reparation, recorded via the proceeding strand). The `of:Reparation` class itself is preserved — LegalRuleML 1:1 alignment and SPARQL queryability depend on it. Per Dave McComb / Semantic Arts, 2026-05-26.
+- gist binding for `of:Reparation`: layered pattern `gist:Requirement` + `gist:Intention` (declared intent on the creating Term) + `gist:Event` (actuated reparation, recorded via the proceeding strand). OF preserves `of:Reparation` as a queryable secondary duty. Per Dave McComb / Semantic Arts, 2026-05-26.
 - Allegation gist binding: `gist:Statement` does not exist in gist; bind assertion text to `gist:Content` and reach for `gist:Intention` only when the claim is intent-bearing.
 
 ## Changelog

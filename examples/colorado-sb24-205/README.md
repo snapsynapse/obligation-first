@@ -158,7 +158,7 @@ content: >
 created_by: https://obligationfirst.org/v1/examples/colorado-sb24-205/term/sb24-205-duty-of-care
 ```
 
-Obligation-First keeps `of:Reparation` as a distinct deontic subclass — the LegalRuleML 1:1 alignment and SPARQL queryability both depend on it. The *gist binding* for Reparation, per Semantic Arts feedback (Dave McComb, 2026-05-26): the declared duty maps to `gist:Requirement`; the legislative intent to repair attaches as `gist:Intention` to the creating Term; the actuated reparation, when it occurs, is recorded through the proceeding strand and conceptually maps to `gist:Event`.
+Obligation-First keeps `of:Reparation` as a separately queryable secondary duty. LegalRuleML models the connection between a penalty statement and a prescription. The *gist binding* for Reparation, per Semantic Arts feedback (Dave McComb, 2026-05-26): the declared duty maps to `gist:Requirement`; the legislative intent to repair attaches as `gist:Intention` to the creating Term; the actuated reparation, when it occurs, is recorded through the proceeding strand and conceptually maps to `gist:Event`.
 
 ## Layer 2 — Enforcement posture (the proceeding strand)
 

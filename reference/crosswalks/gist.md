@@ -18,13 +18,13 @@ Mapping every `of:` term to its gist class binding. Source: [Semantic Arts gist]
 | `of:Requirement` | `gist:Requirement` | `lrml:Obligation` |
 | `of:Restriction` | `gist:Restriction` | `lrml:Prohibition` |
 | `of:Permission` | `gist:Permission` | `lrml:Permission` |
-| `of:Reparation` | `gist:Requirement` + `gist:Intention` (+ `gist:Event` when actuated) — see note | `lrml:Reparation` |
+| `of:Reparation` | `gist:Requirement` + `gist:Intention` (+ `gist:Event` when actuated) — see note | Approximate [reparation pattern](legalruleml.md) |
 
 ### Reparation gist binding (v0.2)
 
-Per [Dave McComb / Semantic Arts feedback, 2026-05-26](../../CHANGELOG.md), the gist binding for `of:Reparation` is closed in v0.2. The `of:Reparation` class itself is **kept** as a distinct deontic subclass — LegalRuleML 1:1 alignment, SPARQL queryability (`?r a of:Reparation`), and type-keyed validators all depend on it. What changed is how that class expresses in gist terms. gist does not need a fourth deontic class; instead it carries reparation in three layers:
+Per [Dave McComb / Semantic Arts feedback, 2026-05-26](../../CHANGELOG.md), the gist binding for `of:Reparation` is closed in v0.2. OF keeps the distinct secondary duty for SPARQL queries (`?r a of:Reparation`) and type-specific validation. What changed is how that class expresses in gist terms. gist does not need a fourth deontic class; instead it carries reparation in three layers:
 
-1. **The statutory declaration** — the secondary duty itself maps to `gist:Requirement`. (An `of:Reparation` instance is a gist:Requirement at the gist level; the of: class adds the legal-domain distinction LegalRuleML and adopters need.)
+1. **The statutory declaration** — the secondary duty itself maps to `gist:Requirement`. (An `of:Reparation` instance is a gist:Requirement at the gist level; the of: class adds the violation trigger.)
 2. **The declared intent to repair** — compensation, restitution, deterrence — attaches as a `gist:Intention` on the creating Term. Most consumers won't need this layer, but it is the right anchor for the speech-act intent of the statute.
 3. **The actuated reparation** — when a remedy is actually ordered or carried out, it is recorded through the proceeding strand as a `Determination`. Conceptually that disposition maps to `gist:Event`; a formal of:→gist:Event binding for the actuated act is deferred to a later minor version.
 
@@ -50,7 +50,7 @@ This mirrors Dave's contract analogy: a contract document is `gist:Content`; the
 | `of:decides` | (no direct gist analog) | Custom relation: a Determination resolves an Allegation. |
 | `of:anchors` | (no direct gist analog) | Custom relation: an interpretive record anchors to a specific Obligation or Term, or to an ObligationCategory when it concerns the concept generally. |
 | `gist:isCategorizedBy` | direct gist predicate | Classifies a concrete Obligation under an `of:ObligationCategory` bound to `gist:Category`. `skos:exactMatch` remains concept-to-concept only. |
-| `of:defeats` | (no direct gist analog) | Custom relation: defeasibility per Lawsky / LegalRuleML §7.4. |
+| `of:defeats` | (no direct gist analog) | OF Term priority approximates LegalRuleML rule priority. See the [crosswalk](legalruleml.md). |
 
 ## Vendoring
 

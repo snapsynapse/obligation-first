@@ -26,8 +26,8 @@
 
 bundle: obligation-first
 # of-version: manifest-bundle
-bundle_version: 0.6.8
-bundle_date: 2026-12-09
+bundle_version: 0.6.9
+bundle_date: 2026-12-14
 
 files:
   examples/air-canada/README.md: 080e01a8e1c90e9d06f9f6d1ac8dfdee1ca3b5d1394ac77e4a6bbd9909805874
@@ -42,7 +42,7 @@ files:
   examples/colorado-evolution/README.md: 698531c763616736fca6897466f74098c7112fcd7ec3b388bd00b4605661c43b
   examples/colorado-evolution/records/instrument-co-sb24-205-predecessor.json: 16794eadf43d66071a771fb4f8b294082f0359f9adef48c79b8491d2313ca97e
   examples/colorado-evolution/records/instrument-co-sb26-189-successor.json: c5d01a13d4390432406beca71f1ed4af385ab8b70f6d2400fe74a932bb57f0fd
-  examples/colorado-sb24-205/README.md: 2ab0304e3a5da9978b2fbbddbd1da00abdc70ed9ffed808a17d06a0d16495551
+  examples/colorado-sb24-205/README.md: b3265bdd974355c09c13e3cd4e5035622839cd9d256484628900f8c123e73c25
   examples/colorado-sb24-205/records/allegation-co-sb24-205-enforcement-challenge.json: 866898ae6a1c190d3f85f0e313db7d32cee1adf7a6659e60d3fd06ccf892d593
   examples/colorado-sb24-205/records/authority-co-attorney-general.json: 15cd2958316f53401d8c7681ebd1b92986085cde78d2f3dc33091dedac510d18
   examples/colorado-sb24-205/records/authority-co-general-assembly.json: d8fa2a40081c47a5892aee77b6b98a32613a8a426485dd2525ac3aff09395ff5
@@ -101,29 +101,29 @@ files:
   examples/publedge-jia-utah-72/records/instrument-us-ut-oaip-jia-2026-001.json: 749c13ccef70be61f07e5f1deb6e65bf5e90ede28157651ada105c770fb13611
   examples/publedge-jia-utah-72/records/obligation-us-ut-oaip-jia-2026-001-display-disclosure.json: 015868fca5d44d63506acd0935fde7cfeaf6b65273fe08f0dcf4c2e978b7e0a2
   examples/publedge-jia-utah-72/records/term-us-ut-oaip-jia-2026-001-1.json: bc83ea309c09c51d3068b841fcafc9cd45beb36199d740655eb7406bf607c312
-  INTENT.md: 3f381ac746449a644d4e9e64c777d77d49be02a34b0a7e04e08afc69aa8e638a
+  INTENT.md: 1933bbb5ea046b530a1d0b24df47fe3e0da49414619404095575e11861edd617
   LICENSE-APACHE: 3cbeb832e52ede2c154d4977567b70f204a853342e51d843458f9b785771f069
   LICENSE-CC-BY-4.0: 62a68518848c2fdcd108ff5cc11ba1516440c507bf425d5e76ad36886fd5752a
   NOTICE: 3f2ce598a6a3764e500c61e46ab707606ab3aa911eb780f28b87455dffece286
-  PRIOR-ART.md: 52aad9656267bfd90cbe0056d2433e5879aa589d90f80eafb4e2c77725bc447f
-  PROTOCOL.md: 1db988de3e1c4077aaefaa08f032ca6d466c1f33567af60b15ee714a91c2f7b5
+  PRIOR-ART.md: 388d79d15b8e4e789d4cfc8effeea0cc14fbd6563f22a5d0772374554b69709b
+  PROTOCOL.md: a060afda58c4ddec63dc30bcde8671ca5de1397e9a78b99460e2a24f0068352c
   reference/crosswalks/akomantoso.md: 9c1e5519788708f25ad084a0fe73aa3402ff39e9f7942c350d23b2b95720d3e4
   reference/crosswalks/eli-ecli.md: 04d72007db68ee1e6f1532e7b53089e48af6ee8ce58b1ab92d59481f0d58a3e9
-  reference/crosswalks/gist.md: 7878e5a3662f6f1a6b3a84edbf1dc4ab8032cf893ae2afef5c1e3d95e6c28452
-  reference/crosswalks/legalruleml.md: 0ff935d88d57b266f249c93393991f39f804853984b39a5a8be81ba644f90363
+  reference/crosswalks/gist.md: 9d8926ed49fc9d8a67f082d41ce9b22c3f01dd6cb998137ba8018c4dcbe93271
+  reference/crosswalks/legalruleml.md: f7e5ef80249297dd277d17ef3e0164e0e716671d71bfb3384e6453c6eacfac73
   reference/crosswalks/ruml.md: d90bc6360f9f78ec22367300af084096f252e6536a7345967b51582bf6c18997
-  ROADMAP.md: 2b030aa7f6625a2ad2cb3cc1d069c019eb6e0019d28f0aef1023c057d394d527
+  ROADMAP.md: 3429e97e526379802f562ded47c27669b268f3ae35629e937387177b99daa67d
   schema/allegation.schema.json: f1166364f71bcd59177504e769a8037117600b2a78b4f33e0494f6e00cd44b12
   schema/authority.schema.json: ede988f066a778bac22a148a64243fe1a80b5cc4362b68bad722dcae5bc74450
   schema/common.schema.json: cd3380f994135dbd0cc5553552a3073929dfdea55c83f56e784e8da85375f5e1
-  schema/context.jsonld: 2f52c1dd21d51ca762f2445bf2fa9941f1c5edad3b2eadfccedadc52ed4f98c7
+  schema/context.jsonld: 25630ee66aa89df7a06c59c5ac973bfc3021ec90ac16d31eb16dd73e49e7af8f
   schema/determination.schema.json: 8cb1766fe2bcc31dceb6b54656a8764405e7a082010b44f9393ada89eddf0c39
   schema/executable-encoding.schema.json: 4311262cb07d3feb2fee8a42ac1bb83e490a4c1285a79d8da13e38b42c032810
   schema/instrument.schema.json: dea85420c2fa47f461022023355acdd1478d5dff2ed2ef6cd3f3d1c4861eecb2
   schema/jurisdiction.schema.json: fc6f7a6badd0e3a96d62c8ee62711979b597eac36fa50bddc408a9e7f4098054
   schema/naming-profile.schema.json: ce25421aea6a758a8b1cc60bf871588cdc28f3f1dcd80574cbafcd5a47351a70
   schema/obligation-category.schema.json: 2e2b06d0df7ca959492ada5711b9dc2e62addf3470b65bf7f2bc305bbd301354
-  schema/obligation.schema.json: eec4293dd5208d38fb7fcd2a78064c6f5abefe6d5c853954842579f0bf91e924
+  schema/obligation.schema.json: bade03661ff52e5a36f83c247b1d56f9b6b7e850ed751e12ee72152ccb91634c
   schema/party.schema.json: 851daf4cbd7b24089bc3ba4ac7cc6f60866742d0b0b896e1db4413e82bd48192
   schema/proceeding.schema.json: 4f4be2ad9d27438fef7f039b042d54f1f92d2da050663e90ba7e63b5ee38f0b8
   schema/term.schema.json: 56520814d7eaaa7e2117b7abfa744120140b575b79e04f2e84c5e85c8875d682

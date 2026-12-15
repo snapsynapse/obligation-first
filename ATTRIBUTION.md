@@ -15,7 +15,7 @@ Obligation-First builds on a substantial body of prior work. This file credits t
 
 ## Deontic logic and rules
 
-- **LegalRuleML 1.0** (OASIS) — deontic operator standard. https://docs.oasis-open.org/legalruleml/
+- [LegalRuleML Core Specification Version 1.0](https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/legalruleml-core-spec-v1.0-os.html), OASIS Standard, 30 August 2021. The [crosswalk](reference/crosswalks/legalruleml.md) describes the scope of alignment.
 - **Sarah Lawsky** — "Formalizing the Code" (2017), "A Logic for Statutes" (2018). Default-logic foundations for defeasible statutory reasoning.
 
 ## Rules-as-code

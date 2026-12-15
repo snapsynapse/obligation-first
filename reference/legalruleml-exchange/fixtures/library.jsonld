@@ -1,0 +1,56 @@
+[
+  {
+    "@context": "https://obligationfirst.org/v1/context.jsonld",
+    "@type": "of:Instrument", "@id": "https://example.org/policy/library", "title": "Library"
+  },
+  {
+    "@context": "https://obligationfirst.org/v1/context.jsonld",
+    "@type": "of:Party", "@id": "https://example.org/party/alex", "name": "Alex"
+  },
+  {
+    "@context": "https://obligationfirst.org/v1/context.jsonld",
+    "@type": "of:Party", "@id": "https://example.org/party/sam", "name": "Sam"
+  },
+  {
+    "@context": "https://obligationfirst.org/v1/context.jsonld",
+    "@type": "of:Term", "@id": "https://example.org/term/returns",
+    "parent_instrument": "https://example.org/policy/library",
+    "summary": "When a loan is due, Alex must return the book."
+  },
+  {
+    "@context": "https://obligationfirst.org/v1/context.jsonld",
+    "@type": "of:Requirement", "@id": "https://example.org/rule/one",
+    "created_by": ["https://example.org/term/returns"],
+    "duty_holders": ["https://example.org/party/alex"],
+    "applicability": "https://example.org/condition/a-loan-is-due",
+    "content": "https://example.org/action/return-the-book", "title": "Return the book"
+  },
+  {
+    "@context": "https://obligationfirst.org/v1/context.jsonld",
+    "@type": "of:Term", "@id": "https://example.org/term/holds",
+    "parent_instrument": "https://example.org/policy/library",
+    "summary": "When a hold is active, Alex must not renew the loan."
+  },
+  {
+    "@context": "https://obligationfirst.org/v1/context.jsonld",
+    "@type": "of:Restriction", "@id": "https://example.org/rule/two",
+    "created_by": ["https://example.org/term/holds"],
+    "duty_holders": ["https://example.org/party/alex"],
+    "applicability": "https://example.org/condition/a-hold-is-active",
+    "content": "https://example.org/action/renew-the-loan", "title": "Renew the loan"
+  },
+  {
+    "@context": "https://obligationfirst.org/v1/context.jsonld",
+    "@type": "of:Term", "@id": "https://example.org/term/access",
+    "parent_instrument": "https://example.org/policy/library",
+    "summary": "When the library is open, Sam may use the archive."
+  },
+  {
+    "@context": "https://obligationfirst.org/v1/context.jsonld",
+    "@type": "of:Permission", "@id": "https://example.org/rule/three",
+    "created_by": ["https://example.org/term/access"],
+    "duty_holders": ["https://example.org/party/sam"],
+    "applicability": "https://example.org/condition/the-library-is-open",
+    "content": "https://example.org/action/use-the-archive", "title": "Use the archive"
+  }
+]

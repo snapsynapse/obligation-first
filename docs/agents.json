@@ -1,7 +1,7 @@
 {
   "name": "Obligation-First",
   "description": "An open upper schema for normative content (laws, cases, joint interpretations) bound to Semantic Arts gist.",
-  "version": "v0.6.8",
+  "version": "v0.6.9",
   "url": "https://obligationfirst.org/",
   "publisher": {
     "name": "PAICE.work PBC",
@@ -35,7 +35,7 @@
     "llms_txt": "https://obligationfirst.org/llms.txt",
     "llms_full": "https://obligationfirst.org/llms-full.txt",
     "evaluation_status": "https://obligationfirst.org/evaluation-status.json",
-    "release_package": "https://obligationfirst.org/releases/v0.6.8/",
+    "release_package": "https://obligationfirst.org/releases/v0.6.9/",
     "sitemap": "https://obligationfirst.org/sitemap.xml",
     "repo": "https://github.com/snapsynapse/obligation-first",
     "scope_evaluator": {
@@ -87,7 +87,7 @@
     "identifier_crosswalks": "Standard identifiers ride as typed crosswalks on the record, never as the @id. Cross-adopter joins key on crosswalks, not slugs. Matrix (RFC 2119, conditional on coverage): ELI (eli_uri, MUST for instruments where the jurisdiction issues ELIs), ECLI / neutral_citation (MUST for citable court decisions), Akoma Ntoso (akn_uri, SHOULD/MAY where an AKN representation exists), urn:lex (MAY, fallback where no ELI), Wikidata QID (sameAs, SHOULD for authorities with an entry), EuroVoc concept (sameAs/exactMatch, SHOULD where the subject has a concept). Added in v0.3.",
     "naming_profiles": "Each adopter publishes a naming profile, a JSON-LD of:NamingProfile document served at /.well-known/obligation-first-naming-profile.jsonld (application/ld+json) and validated by https://obligationfirst.org/v1/schema/naming-profile.schema.json. It declares, per entity type, VoID uriSpace and uriRegexPattern plus an RFC 6570 uriTemplate and a list of supplied crosswalks. A flat text/plain provenance sidecar at /.well-known/obligation-first-naming-profile-manifest.txt carries profile-sha256 and profile-bytes. The profile is adopter-owned and descriptive of what the adopter actually mints; Obligation-First consumes and validates against it, and never prescribes the slug grammar. Required to be 'bound' (Level 2). Concept added in v0.3; format defined in v0.4.",
     "jurisdiction": "of:Jurisdiction represents legal competence, not geography. territorial_scope uses geographic identifiers such as ISO 3166 where applicable; institutional_scope names organizations, treaty systems, standards bodies, or legal orders. Legacy gist:Jurisdiction plus ref remains valid during the v0.5 migration window.",
-    "reparation_gist_binding": "gist:Requirement (secondary duty) + gist:Intention (declared intent on creating Term) + gist:Event (actuated reparation, via proceeding strand) \u2014 v0.2 binding-only refinement per Semantic Arts feedback; of:Reparation class preserved",
+    "reparation_gist_binding": "gist:Requirement (secondary duty) + gist:Intention (declared intent on creating Term) + gist:Event (actuated reparation, via proceeding strand) \u2014 v0.2 binding-only refinement per Semantic Arts feedback; of:Reparation class preserved. The LegalRuleML correspondence is approximate. Its Reparation links a penalty statement to a prescription.",
     "allegation_gist_binding": "gist:Content (assertion text) + gist:Intention (only when the claim is itself intent-bearing \u2014 libel, fraud, defamation). gist defines no gist:Statement class. Refined in v0.2 per Semantic Arts feedback.",
     "relations": {
       "issuedBy": "Instrument or Determination to Authority issuer; legacy Proceeding issuedBy remains accepted as hearing spelling, while new authoring uses heardBy.",
@@ -106,9 +106,9 @@
       "constrains": "Determination \u2192 Instrument | Term | Obligation | Determination",
       "resulting_instrument": "Determination \u2192 Instrument[]",
       "anchors": "Determination | Term | Obligation \u2192 Obligation | Term",
-      "defeats": "Term \u2192 Term[] \u2014 Term-level override, LegalRuleML \u00a77.4 (general / fallback)",
-      "rebuts": "Term \u2192 Term[] \u2014 subproperty of defeats; opposite-conclusion case (LegalRuleML \u00a77.4). Added in v0.2.",
-      "undercuts": "Term \u2192 Term[] \u2014 subproperty of defeats; denies-applicability case (LegalRuleML \u00a77.4). Added in v0.2.",
+      "defeats": "Term \u2192 Term[] \u2014 Term priority approximates LegalRuleML rule priority when corresponding rules are known (general / fallback)",
+      "rebuts": "Term \u2192 Term[] \u2014 subproperty of defeats; opposite-conclusion case (OF refinement). Added in v0.2.",
+      "undercuts": "Term \u2192 Term[] \u2014 subproperty of defeats; denies-applicability case (OF refinement). Added in v0.2.",
       "triggers_on_violation_of": "Reparation \u2192 Obligation \u2014 Reparation-side assertion",
       "violationOf": "Legacy declaration accepted for compatibility; deprecated for new authoring in this reference candidate. Use triggers_on_violation_of on the Reparation pointing to the primary Obligation. No inverse inference or automatic conversion of legacy assertions.",
       "supersedes": "Instrument to Instrument enacted replacement; operative timing/scope/conditions are separate. This does not infer predecessor cessation or Term-level defeats.",
@@ -141,10 +141,10 @@
   "vocabulary_documentation": "https://obligationfirst.org/v1/vocabulary/",
   "candidate_status": {
     "state": "prepared-draft-reference",
-    "last_published_reference": "0.6.7",
+    "last_published_reference": "0.6.8",
     "v1_acceptance": "pending",
     "publication_evidence": "separate dated delivery record; not established by source metadata",
-    "status_as_of": "2026-12-09"
+    "status_as_of": "2026-12-14"
   },
   "v1_acceptance": {
     "contract": "https://github.com/snapsynapse/obligation-first/blob/main/reference/v1-acceptance-contract.md",
@@ -153,7 +153,7 @@
       "G2": "versioned conformance suite/report",
       "G3": "controlled canonical resolution and offline operation",
       "G4": "validation/manual-review coverage",
-      "G5": "pinned-standard LegalRuleML alignment review",
+      "G5": "LegalRuleML alignment review and bounded bidirectional exchange for Requirement, Restriction and explicit Permission",
       "G6": "GuideCheck profile 2.0.0 Level 3 with verifier v2.1.0",
       "G7": "exact three-adopter compatibility",
       "G8": "stable v1.x semantics and immutable releases without service commitment"

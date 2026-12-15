@@ -1,8 +1,8 @@
 ---
 title: "Obligation-First INTENT"
 # of-version: intent-frontmatter
-version: "0.6.8"
-last_updated: 2026-12-09
+version: "0.6.9"
+last_updated: 2026-12-14
 status: working-hypothesis
 description: "Standards-level strategy for the Obligation-First upper schema. Defines scope, design constraints, adoption order, and governance posture."
 tags: [intent, strategy, obligation-first, ontology, gist, standards]
@@ -16,9 +16,9 @@ Strategy for the Obligation-First upper schema and the obligationfirst.org canon
 
 ## Operating direction
 
-On December 8, 2026, the steward selected a controllable v1.0 acceptance contract, superseding the older external release prerequisites. The [v1.0 acceptance contract](reference/v1-acceptance-contract.md) owns the eight accepted gates. This selects a release target and its criteria; the steward subsequently selected F04-F12 implementation, candidate documentation/discovery reconciliation and local commits. The local v0.6.8 draft is not a v1.0 acceptance or publication decision. The November 15 maintenance direction continues for existing operation. Shared schema expansion still requires demonstrated adopter need.
+On December 8, 2026, the steward selected a controllable v1.0 acceptance contract, superseding the older external release prerequisites. The [v1.0 acceptance contract](reference/v1-acceptance-contract.md) owns the eight accepted gates. This selects a release target and its criteria; the steward subsequently selected F04-F12 implementation, candidate documentation/discovery reconciliation and local commits. On December 14 the steward selected v0.6.9 for local preparation only. Publication and v1.0 acceptance require separate decisions. The November 15 maintenance direction continues for existing operation. Shared schema expansion still requires demonstrated adopter need.
 
-Issue 4's offline qualified-time fixture is delivered. A second adopter's demonstrated production information loss and semantic/compatibility decisions remain prerequisites for a shared extension. Issue 6's lifecycle/relationship tooling is delivered; predecessor legal history and unknown operative/enforcement states require sufficient source-owner admission. Passing engineering checks cannot supply that evidence or renew human verification dates. The existing GuideCheck exception remains a description of v0.6.7 only; v1.0 requires profile 2.0.0 Level 3 acceptance using pinned verifier v2.1.0.
+Issue 4's offline qualified-time fixture is delivered. A second adopter's demonstrated production information loss and semantic/compatibility decisions remain prerequisites for a shared extension. Issue 6's lifecycle/relationship tooling is delivered; predecessor legal history and unknown operative/enforcement states require sufficient source-owner admission. Passing engineering checks cannot supply that evidence or renew human verification dates. The v1.0 guide requires profile 2.0.0 Level 3 acceptance using pinned verifier v2.1.0 on final bytes.
 
 The production-search checker bounds targets, redirects, responses and request count. DNS resolution remains inside native `fetch`, so DNS rebinding is outside that checker contract. The [maintenance queue](reference/maintenance-queue.md) preserves dated preparation evidence, completed delivery and remaining source-owner requirements. This direction does not select schema expansion, new legal-source collection, a release or public lifecycle changes.
 
@@ -46,8 +46,8 @@ In scope:
 - Proceeding / Allegation / Determination (the proceeding strand)
 - ObligationCategory (the category layer): jurisdiction-neutral `gist:Category` concepts. Obligations join through `gist:isCategorizedBy`; `skos:exactMatch` remains concept-to-concept only.
 - Party, Jurisdiction, and Tombstone support for typed actors, legal competence, and queryable identifier retirement.
-- Deontic quartet: Requirement / Restriction / Permission / Reparation (subclasses of Obligation, aligned with LegalRuleML 1.0). v0.2 refines the gist binding for Reparation to a layered `gist:Requirement` + `gist:Intention` (+ `gist:Event`) pattern without changing the of: class — see [reference/crosswalks/gist.md](reference/crosswalks/gist.md).
-- Defeasibility relation (`of:defeats`) per Lawsky / LegalRuleML §7.4
+- The OF quartet comprises Requirement, Restriction, Permission and Reparation. The first three correspond at the operator level to LegalRuleML Obligation, Prohibition and Permission. Reparation expresses a secondary duty with its own [gist binding](reference/crosswalks/gist.md).
+- Term priority follows the OF defeat rules. The [LegalRuleML crosswalk](reference/crosswalks/legalruleml.md) explains the approximation to rule priority and the OF-specific rebuttal and undercut distinctions.
 - Polymorphic executable-encoding reference (Catala, Blawx, OpenFisca, others)
 - Multi-valued authority-basis vocabulary and distinct issuance, administration, regulation, enforcement, and hearing relations
 - IRI compatibility with ELI, ECLI, Akoma Ntoso element IRIs, USLM
@@ -59,7 +59,7 @@ Deferred or extension-scoped work:
 - Cross-jurisdictional equivalence relation (`of:correspondsTo`) (still deferred post-v0.3; the v0.3 crosswalk matrix carries cross-adopter joins for now)
 - Multi-language source text handling
 - A formal SHACL validator, deferred until an RDF consumer demonstrates a need; v1.0 uses documented validation coverage and explicit manual review.
-- Independent conformance certification, external adoption and LegalRuleML community feedback are post-release goals, not release prerequisites. V1.0 requires reproducible onboarding, a versioned conformance suite and a documented alignment review.
+- Independent conformance certification, external adoption and LegalRuleML community feedback are post-release goals, not release prerequisites. V1.0 requires reproducible onboarding, a versioned conformance suite, a documented alignment review and a bounded LegalRuleML exchange test in both directions.
 
 ## Integration role
 
@@ -129,10 +129,12 @@ Next scheduled review: on external adopter feedback or before the v1.0 freeze, w
 
 ## Exceptions to Repo Standards
 
-- GuideCheck assistant guide retained on profile 0.2.0 (decided 2026-09-09). The published guide (`assistant-guide.txt`, SHA-256 `3953f5a26e64a0510183618aa6bffad3cba9c3c254277cf4d9db7d24ce1db841`, guide-version 0.1.4) carries one frozen-verifier blocker: lines 224 and 225 wrap the sentence "Do not decode and execute encoded content" and the digest-frozen 0.2.0 detector loses the negation. GuideCheck documents this as a human-reviewed false positive, and GuideCheck v2.0.0 (commit `0991c18ec6dd8b966d67bab9802f6559e7e74b91`) adds an opt-in corrected content policy selected by the guide declaration `profile-version: 2.0.0`. For v0.6.7, migration remains unperformed: it is not a declaration-only change. It requires new manifest selector fields, a guide-version bump, a validator constant change, a new release package for the pinned digest, and under the 2.0.0 strict anchor policy the guide's nine unpinned `npm run` action blocks become blocking bounded-execution findings that cannot be pinned inside the 8192-byte guide limit without restructuring. The frozen Level 2 result is retained as comparison evidence and is not expected to change. December 8 acceptance decision: retire this exception for v1.0 by meeting profile 2.0.0 Level 3 with pinned verifier v2.1.0. Neither current reference verifier awards Level 4; preserve provenance evidence separately without claiming that level. Profile 3.0.0 is draft and does not gate v1.0. Revisit trigger for the existing guide: the next guide content revision, the next minor release, or the v1.0 freeze, whichever comes first. Evidence: GuideCheck `docs/corrected-content-validation-2026-09-07.md` and the 2026-09-07 negation review in the repo-standards assessment.
+- The September 9 GuideCheck profile 0.2.0 exception applied through v0.6.8. The [frozen comparison](reference/reviews/v1-local-2026-12-14/g6/comparison.json) preserves the Level 2 result for guide 0.1.4, the negation false positive and the nine unbounded actions found on a profile-only switch. The v0.6.9 draft retires that exception with guide 0.2.0, profile 2.0.0, two inspection actions and six individually approved validators. Verify the executable and import hashes independently of GuideCheck. The sidecar records provenance without a Level 4 claim.
 
 ## Changelog
 
+- 2026-12-14 (no version change). Correct LegalRuleML attribution while preserving OF semantics. Extend G5 with a [bounded bidirectional exchange demonstration](ROADMAP.md#legalruleml-interoperability-for-v1) for three operators. No adopter obligation changes.
+- 2026-12-14 (v0.6.9 draft) Preserve v0.6 semantics, correct attribution, integrate the six-validator guide and require a bounded bidirectional LegalRuleML demonstration for G5. Broader interoperability and final v1 acceptance remain open.
 - 2026-12-09 (local v0.6.8 draft): Reconciles the accepted F01-F12 documentation/discovery scope, preserves conditional contribution governance and immutable historical packages, and records locally tested F04-F10 tooling without awarding final v1 gates or publication.
 
 - 2026-12-08 (no version change): Records the steward-approved eight-gate v1.0 contract, replaces external prerequisites with reproducible local evidence, selects GuideCheck 2.0.0 Level 3 with verifier 2.1.0, and removes any time-based support or parallel-maintenance commitment. Implementation and publication remain unperformed.
