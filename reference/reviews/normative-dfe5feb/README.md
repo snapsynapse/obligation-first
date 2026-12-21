@@ -101,7 +101,7 @@ Sam Rogers approved this v1 requirement on 2026-12-21. Enforce one reference per
 
 For R04–R06 and R23–R24 the scan found no top-level violationOf, wouldSupersede, defeats, rebuts or undercuts assertions. The two supersedes references are the previously reviewed [Colorado cases](../g8-f20bbf5.md#report-and-federation). They confer no child Term defeat by inference. The absence of supplied examples leaves semantic direction and source justification untested on these exports. Preserve mixed-cycle fixtures and review any asserted overrides on final inputs.
 
-## Decision 6 pending, R10, R12, R13 and R27
+## Decision 6 approved, R10, R12, R13 and R27
 
 The [permanence rule](../../../PROTOCOL.md#id-federation-and-crosswalks) covers published identifiers. The [local checker](../../../scripts/lib/identifier-continuity.mjs) compares a supplied baseline with the current inventory. It cannot identify a disappearance if both omit the same ID.
 
@@ -127,7 +127,29 @@ Four older IDs are absent from the current snapshots and predate the correspondi
 - PubLedge v0.1.1-pre through v0.1.3 include `/determination/us-ut-oaip-jia-2026-001-issuance.json`. Commits e605387d and 5c3baff9 withdraw an unevidenced issuance assertion for a proposed draft. Do not restore that assertion or treat the surviving Instrument as an equivalent issuance.
 - AI Incident Law v0.2.0 includes the allegation, determination and proceeding for AIEL-2026-039. Commit fb77023 and CHANGELOG.md document the duplicate merge into AIEL-2026-026. Verify each proposed replacement independently before assigning it.
 
-Recommendation for v1. Require a supplementary historical ID review under MR-NORMATIVE-GAPS before G7 acceptance. Keep existing baseline checks and immutable releases intact. Pin the owner inventories, include known publication evidence between tags, and compare all historical IDs with the candidate. Review type or identity changes against the owner evidence. For an absent ID, require an owner disposition with evidence of nonpublication, retirement or reviewed removal, including date, reason and replacement disposition as applicable. Keep unresolved cases pending. A confirmed unexplained disappearance fails review. Verify any claimed relocation separately over HTTP. This decision would authorize the review procedure only. Individual retirement treatments and changes to owner artifacts remain separate.
+Sam Rogers approved this v1 requirement on 2026-12-21. Require a supplementary historical ID review under MR-NORMATIVE-GAPS before G7 acceptance. Keep existing baseline checks and immutable releases intact. Pin the owner inventories, include known publication evidence between tags, and compare all historical IDs with the candidate. Review type or identity changes against the owner evidence. For an absent ID, require an owner disposition with evidence of nonpublication, retirement or reviewed removal, including date, reason and replacement disposition as applicable. Keep unresolved cases pending. A confirmed unexplained disappearance fails review. Verify any claimed relocation separately over HTTP. This decision authorizes the review procedure only. Individual retirement treatments and changes to owner artifacts remain separate.
+
+## Decision 7 pending, PubLedge historical issuance
+
+The historical ID is `https://publedge.org/determination/us-ut-oaip-jia-2026-001-issuance.json`. PubLedge v0.1.3 identifies an issuance Determination and separately names its target Instrument. Source commit e605387d and generated commit 5c3baff9 on 2026-07-30 removed the unsupported issuance. At the G8 owner revision the Instrument remains a proposed, unissued template. See PubLedge CHANGELOG.md, scripts/lib/obligation-first.js, scripts/eval-obligation-first-binding.js and tests/source-admission.test.js. The historical correction date is distinct from a new review date.
+
+Run the [counterfactual replay](publedge-removal.mjs) with the sibling PubLedge Git objects. It uses the full v0.1.3 aggregate inventory and the G8 owner revision. The two synthetic dispositions exist only in memory.
+
+Literal
+```bash
+node reference/reviews/normative-dfe5feb/publedge-removal.mjs
+```
+
+| Comparison against 130 current records | Local result |
+|---|---|
+| Existing 130-ID baseline | Pass. The withdrawn ID predates the baseline. |
+| Earlier 116-ID inventory | One removed-ID failure for the issuance |
+| Earlier inventory with reviewed removal and no replacement | Pass |
+| Earlier inventory naming the draft Instrument as replacement | Pass mechanically. The draft does not replace an issuance event. |
+
+The [checker](../../../scripts/lib/identifier-continuity.mjs) verifies a replacement target is different and active. It cannot establish that the target is a suitable successor. All four comparisons leave HTTP unverified.
+
+Recommendation pending steward approval. Record a [reviewed removal](../../../PROTOCOL.md#id-federation-and-crosswalks) with replacement_status `none` and no replaced_by. Retain the ID, former type, owner correction evidence, review date, reviewer and reason in PubLedge's supplementary history during implementation. Reserve the ID against reuse. Leave the v0.2.1 baseline and active export intact. A Tombstone could describe a retired record without asserting issuance, but would introduce a public retirement surface for a previously withdrawn assertion. The documented removal preserves the correction without reintroducing the ID into the export. Do not redirect to the draft or infer publication history from tags.
 
 ## Remaining scope
 
