@@ -176,7 +176,7 @@ Sam Rogers approved the three same-type replacement Tombstones on 2026-12-21. Im
 
 During implementation, generate the notices from a reviewed owner retirement plan and preserve the frozen historical inputs. Check all surfaces, prohibit crossed or missing successors, and retain the stale-file cleanup test with a genuinely unused path. The existing test uses the old 039 determination as disposable data. Reconcile candidate counts and fingerprints separately from historical Q3 assertions and replay the federation and consumer checks before delivery.
 
-## Decision 9 pending, EveryAILaw Utah type corrections
+## Decision 9 approved, EveryAILaw Utah type corrections
 
 EveryAILaw commit eaf7e4db470560a4511728defe5c6dcbfedb0f1f on 2026-09-08 changed three active records from `of:Obligation` to `of:Permission`. The [protocol](../../../PROTOCOL.md#entity-model) permits an unclassified Obligation when the operator has not been verified. Permission adds a specific assertion. The change affects consumers selecting records by type or relying on their previous scope.
 
@@ -203,7 +203,30 @@ All three retain the same identifier, owner key, grounding Term, category and se
 | G8 snapshot, 753 | Original 585 IDs | Same three failures |
 | G8 snapshot, 753 | Current 587 IDs | Pass |
 
-Recommendation pending steward approval. Accept these three transitions as documented pre-v1 corrections to the same records for historical continuity only. Keep their IDs and current baseline, preserve both historical states and cite the correction in the supplementary owner review. Record the type, scope and source changes explicitly. Retain strict automated type-drift detection for other changes. This disposition grants no automatic subtype exception, v1.x compatibility precedent or approval of the legal classification. MR-SOURCE still needs to assess whether Permission and the stated scope are supported.
+Sam Rogers approved this limited disposition on 2026-12-21. Accept these three transitions as documented pre-v1 corrections to the same records for historical continuity only. Keep their IDs and current baseline, preserve both historical states and cite the correction in the supplementary owner review. Record the type, scope and source changes explicitly. Retain strict automated type-drift detection for other changes. This disposition grants no automatic subtype exception, v1.x compatibility precedent or approval of the legal classification. MR-SOURCE still needs to assess whether Permission and the stated scope are supported.
+
+## Decision 10 pending, exact Tombstone former types
+
+The [local continuity checker](../../../scripts/lib/identifier-continuity.mjs) compares former_type with the exact type of an active baseline record. When the baseline already contains a Tombstone, it checks for disappearance and reactivation. The baseline entry then records only the Tombstone type and state. An incorrect former_type can persist undetected.
+
+Run the [historical type probe](former-types.mjs) with a full, clean EveryAILaw checkout at the G8 revision. It locates the first Tombstone transition at each of 17 companion paths and compares the predecessor at the same ID with the current notice. The comparison combines separate historical revisions in memory. It is not a release baseline.
+
+Literal
+```bash
+node reference/reviews/normative-dfe5feb/former-types.mjs
+```
+
+| Transition | Observed result |
+|---|---|
+| 53107a3dc2 | Ten deprecated category records had type of:Requirement. The notices say of:Obligation. |
+| 7201b3597b | The Rhode Island notification transparency record had type of:Requirement. Its notice says of:Obligation. The separate Term notice correctly preserves of:Term. |
+| Remaining five | The Authority and four other Obligation notices preserve their exact types. |
+
+The current owner baseline passes. The 17 historical comparisons produce 11 type-drift failures. Changing only former_type to of:Requirement across the affected aggregates, individual files and companions in a disposable copy clears all 11 and keeps the current baseline green. Of the eight applicable Level 2 checks, only export parity fails. The [layout lookup](../../../scripts/lib/conformance-layout.mjs) cannot map of:Requirement to the obligation directory. EveryAILaw scripts/lib/obligation-first.js also uses a literal type lookup for writing retired paths.
+
+Recommendation pending steward approval. Preserve the exact former OF type and use the broader entity family only for locating files. Correct the 11 EveryAILaw notices during implementation. Route Requirement, Restriction, Permission and Reparation through the existing Obligation directory in both writer and checker. Preserve all identifiers, replacement links, retired states, historical packages and baseline entries. The historical type describes how the owner classified a prior record. It makes no claim about its legal accuracy or the type of the successor.
+
+If approved, add regression cases for subtype routing, incorrect prior types, unknown types and misplaced companions. Require the supplementary historical review to compare exact predecessor types when the ordinary baseline already contains a Tombstone. Keep the existing strict active-to-Tombstone comparison. Rerun owner checks, surface parity and federation before accepting the correction.
 
 ## Remaining scope
 
