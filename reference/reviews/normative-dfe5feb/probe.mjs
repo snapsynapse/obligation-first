@@ -1,0 +1,81 @@
+// Development review only. No writes to the owner checkouts.
+import assert from 'node:assert/strict';
+import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { validateConformance } from '../../../scripts/lib/conformance.mjs';
+
+const read = async file => JSON.parse(await readFile(file, 'utf8'));
+const list = value => value == null ? [] : [value].flat();
+const owners = [
+  ['every-ai-law', 'docs', 753], ['publedge', 'docs', 130], ['ai-incident-law', '.', 357]
+];
+for (const [name, publication, count] of owners) {
+  const root = fileURLToPath(new URL('../../../../' + name + '/', import.meta.url));
+  const site = join(root, publication);
+  const profile = await read(join(site, '.well-known/obligation-first-naming-profile.jsonld'));
+  const dir = join(site, 'api/v1/of/records');
+  const records = new Map();
+  const active = new Set();
+  let retired = 0;
+  for (const file of (await readdir(dir)).sort()) {
+    const row = await read(join(dir, file));
+    const id = row['@id'];
+    assert(!records.has(id), id);
+    records.set(id, row);
+    const type = list(row['@type']).find(t => t.startsWith('of:')).slice(3);
+    const entity = ['Requirement', 'Restriction', 'Permission', 'Reparation'].includes(type) ? 'Obligation' : type;
+    if (entity === 'Tombstone') retired++;
+    else active.add(entity);
+    const rule = profile.entities[entity];
+    assert(id.startsWith(rule['void:uriSpace']) && new RegExp(rule['void:uriRegexPattern']).test(id), id);
+    // The three profiles use literal paths and a single slug. No general template parser.
+    const original = entity === 'Tombstone' ? row.former_type.slice(3) : entity;
+    const template = profile.entities[original].uriTemplate;
+    const slug = new URL(id).pathname.split('/').at(-1).replace(/\.json$/, '');
+    assert.equal(template.replace('{slug}', slug), id);
+    assert.deepEqual(await read(join(site, new URL(id).pathname)), row);
+  }
+  assert.equal(records.size, count);
+  const edges = {};
+  for (const [forward, back] of Object.entries({
+    hasTerm: 'parent_instrument', creates: 'created_by', recognizes: 'recognized_by', imposes: 'imposed_by'
+  })) {
+    edges[forward] = 0;
+    for (const [id, row] of records) for (const target of list(row[forward])) {
+      assert(list(records.get(target)?.[back]).includes(id), id + ' ' + forward + ' ' + target);
+      edges[forward]++;
+    }
+  }
+  const missing = Object.keys(profile.entities).filter(k => !profile.entities[k].uriTemplate);
+  console.log(name, { activeTypes: active.size, activeIDs: count - retired, retired, missing, edges });
+  if (name !== 'publedge') continue;
+  const config = await read(join(root, '.of-conformance.json'));
+  const baseDir = await mkdtemp(join(tmpdir(), 'of-normative-'));
+  try {
+    for (const path of [config.apiDir, config.baseline, config.profile, config.profileManifest,
+      ...Object.values(config.companions.dirs).map(d => join(config.companions.root, d))]) {
+      const dst = join(baseDir, path);
+      await mkdir(dirname(dst), { recursive: true });
+      await cp(join(root, path), dst, { recursive: true });
+    }
+    const source = await readFile(join(root, config.profileManifest), 'utf8');
+    for (const variant of ['control', 'missing', 'wrong-prefix']) {
+      const copy = structuredClone(profile);
+      const rule = copy.entities.Authority;
+      if (variant === 'missing') delete rule.uriTemplate;
+      if (variant === 'wrong-prefix') rule.uriTemplate = copy.entities.Instrument.uriTemplate;
+      const bytes = JSON.stringify(copy, null, 2) + '\n';
+      const digest = createHash('sha256').update(bytes).digest('hex');
+      await writeFile(join(baseDir, config.profile), bytes);
+      await writeFile(join(baseDir, config.profileManifest), source
+        .replace(/^profile-bytes: .+$/m, 'profile-bytes: ' + Buffer.byteLength(bytes))
+        .replace(/^profile-sha256: .+$/m, 'profile-sha256: ' + digest));
+      const result = await validateConformance(config, { baseDir, evaluationAsOf: '2026-12-21' });
+      assert.equal(result.recordCount, count);
+      console.log(variant, result.checks.map(c => c.name + '=' + c.status).join(' '), result.failures);
+    }
+  } finally { await rm(baseDir, { recursive: true, force: true }); }
+}
