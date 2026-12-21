@@ -35,7 +35,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: env.SKIP_AUDIT != 'true'
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: Install puppeteer + axe-core
         if: env.SKIP_AUDIT != 'true'
