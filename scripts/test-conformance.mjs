@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, writeFile, rm, symlink } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, writeFile, rm, rename, symlink } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { OF_CONTEXT, writeAdopterExport } from './lib/adopter-kit.mjs';
 import { createContinuityBaseline } from './lib/identifier-continuity.mjs';
 import { validateConformance, CONFORMANCE_CHECKS, recordReviewDigest } from './lib/conformance.mjs';
+import { separateCategoryIndex } from './lib/conformance-layout.mjs';
 
 const sha = value => createHash('sha256').update(value).digest('hex');
 const root = await mkdtemp(path.join(os.tmpdir(), 'of-conformance-'));
@@ -58,6 +59,48 @@ async function test(name, mutate, expected) {
 }
 try {
   await test('complete Level 2', async () => {});
+  async function mapped(c) {
+    c.layout = { individual: 'kind-stem', tombstones: 'former-type' };
+    delete c.companions.dirs.tombstones;
+    const move = (from, to) => rename(path.join(root, from), path.join(root, to));
+    await move('docs/tombstone/retired.json', 'docs/authority/retired.json');
+    await move('api/records/retired.json', 'api/records/tombstones-retired.json');
+    await move('api/records/live.json', 'api/records/authorities-live.json');
+  }
+  await test('shared former directory and kind filenames', mapped);
+  const category = { '@id': 'https://example.org/obligation-category/one.json' };
+  const scheme = { '@id': 'https://example.org/obligation-category/index.json', '@type': 'skos:ConceptScheme', categories: [category['@id']] };
+  const categories = [{ kind: 'obligationCategories', record: category }];
+  const recordsOnly = record => separateCategoryIndex([
+    { file: path.join(root, 'index.json'), record }, { file: path.join(root, 'one.json'), record: category },
+  ], categories, profile.adopter, root);
+  assert.deepEqual(recordsOnly(scheme).map(entry => entry.record), [category]);
+  for (const invalid of [category, { ...scheme, categories: [] }, { ...scheme, '@id': category['@id'] }]) {
+    assert.throws(() => recordsOnly(invalid), /category scheme index differs/);
+  }
+  for (const [label, mutate, expected] of [
+    ['wrong adopter', async () => { const b = await read('baseline.json'); b.adopter = 'https://other.org/'; await json('baseline.json', b); }, 'baseline adopter differs'],
+    ['wrong kind prefix', c => { c.layout.individual = 'stem'; }, 'missing or colliding flat'],
+    ['ambiguous retirement mapping', c => { c.companions.dirs.tombstones = 'authority'; }, 'companion dirs differ'],
+    ['directory escape', c => { c.companions.dirs.authorities = '../authority'; }, 'safe relative paths'],
+    ['root escape', c => { c.companions.root = '../docs'; }, 'unsafe mapped root'],
+    ['unsupported layout', c => { c.layout.ignore = ['other.json']; }, 'invalid export layout'],
+    ['missing retirement', () => rm(path.join(root, 'docs/authority/retired.json')), 'companion identifier inventory'],
+    ['duplicate companion', () => json('docs/authority/copy.json', live), 'duplicate identifier'],
+    ['unexpected companion', () => json('docs/authority/extra.json', authority('extra')), 'companion identifier inventory'],
+    ['wrong retirement location', () => rename(path.join(root, 'docs/authority/retired.json'), path.join(root, 'docs/authority/other.json')), 'missing or colliding companion'],
+    ['divergent retirement', () => json('docs/authority/retired.json', { ...tombstone, notes: 'changed' }), 'companion record differs'],
+    ['flat collision', async () => {
+      const body = await read('api/authorities.json');
+      body.authorities.push({ ...authority('second'), id: 'live' });
+      await json('api/authorities.json', body);
+      const index = await read('api/index.json');
+      index.counts.authorities++;
+      await json('api/index.json', index);
+      await json('api/records/authorities-second.json', body.authorities[1]);
+      await json('docs/authority/second.json', body.authorities[1]);
+    }, 'missing or colliding flat'],
+  ]) await test(label, async c => { await mapped(c); await mutate(c); }, expected);
   async function setRange(value) {
     const p = { ...profile, appliesTo: 'obligation-first ' + value };
     await json('profile.jsonld', p);

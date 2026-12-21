@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { cp, mkdtemp, mkdir, writeFile, readFile, rm, symlink, link, access } from 'node:fs/promises';
+import { cp, mkdtemp, mkdir, writeFile, readFile, rm, rename, symlink, link, access } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -237,6 +237,21 @@ try {
     observation.manual_reviews[0].outcome = state; aggregateConformance(observation);
     assert.equal(observation.status, 'blocked'); assert.equal(observation.complete, false); assert.equal(observation.manual_reviews[0].outcome, state); checks++;
   }
+  await reset();
+  const invocationFile = path.join(owner, 'conformance.json');
+  const mapped = await read(invocationFile);
+  mapped.layout = { individual: 'kind-stem' };
+  await json(invocationFile, mapped);
+  await rename(path.join(owner, 'api/records/a.json'), path.join(owner, 'api/records/authorities-a.json'));
+  const mappedRun = await invoke();
+  assert.equal(mappedRun.report.checks.find(c => c.id === 'owner-local/export-parity').result, 'pass');
+  assert.equal((await verifyConformanceBundle(mappedRun.outputPath)).valid, true);
+  const retained = mappedRun.report.inputs.find(item => item.kind === 'invocation');
+  const snapshot = path.join(mappedRun.outputPath, retained.snapshot_path);
+  const altered = await read(snapshot);
+  altered.layout.individual = 'stem';
+  await json(snapshot, altered);
+  assert.equal((await verifyConformanceBundle(mappedRun.outputPath)).valid, false);
   console.log(`F10 complete proof: ${good.report.checks.length} checks/fixtures and ${good.report.inputs.length} bound source/data/dependency files.`);
 } finally { await rm(temp, { recursive: true, force: true }); }
 console.log(`Conformance report boundaries: ${checks} controls passed.`);

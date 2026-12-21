@@ -11,6 +11,7 @@ import { validateIdentifierContinuityDetailed } from './identifier-continuity.mj
 import { hasCanonicalProfileLocation, validateNamingProfileDocument, REQUIRED_MANIFEST_KEYS } from '../validate-naming-profile.mjs';
 import { parseKeyValueManifest } from './manifest.mjs';
 import { parseRange, parseVersion } from './version-range.mjs';
+import { checkLayout, mappedParity, separateCategoryIndex } from './conformance-layout.mjs';
 
 const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
 export const CONFORMANCE_CHECKS = Object.freeze([
@@ -108,7 +109,7 @@ export async function validateConformance(config, { baseDir = process.cwd(), spe
   await run('inventory', async () => {
     const failures = [];
     if (!object(config)) throw new Error('invocation must be an object');
-    const allowed = ['level', 'profile', 'profileManifest', 'baseline', 'apiDir', 'kinds', 'companions', 'deprecated', 'tombstones', 'level3Review'];
+    const allowed = ['level', 'profile', 'profileManifest', 'baseline', 'apiDir', 'kinds', 'companions', 'deprecated', 'tombstones', 'level3Review', 'layout'];
     for (const key of Object.keys(config)) if (!allowed.includes(key)) failures.push(`unknown invocation field ${key}`);
     if (![2, 3].includes(config.level)) failures.push('level must explicitly be 2 or 3');
     for (const key of ['profile', 'baseline', 'apiDir']) if (!text(config[key])) failures.push(`missing ${key} path`);
@@ -120,6 +121,7 @@ export async function validateConformance(config, { baseDir = process.cwd(), spe
     if (config.level === 3 && !text(config.level3Review)) failures.push('Level 3 requires level3Review path');
     if (config.level === 2 && config.level3Review !== undefined) failures.push('level3Review is only accepted for Level 3');
     if (failures.length) return failures;
+    if (config.layout !== undefined) await checkLayout(config, baseDir);
     profileBytes = await readFile(resolve(config.profile));
     profile = JSON.parse(profileBytes.toString('utf8'));
     baseline = await json(resolve(config.baseline));
@@ -131,6 +133,7 @@ export async function validateConformance(config, { baseDir = process.cwd(), spe
     }
     if (baseline.adopter !== profile.adopter) failures.push('baseline adopter differs from profile');
     const apiDir = resolve(config.apiDir);
+    if (config.layout && (await lstat(path.join(apiDir, 'index.json'))).isSymbolicLink()) throw new Error('symlink in mapped API');
     const index = await json(path.join(apiDir, 'index.json'));
     if (!object(index.files) || !sameKeys(Object.keys(index.files), config.kinds) || !object(index.counts) || !sameKeys(Object.keys(index.counts), config.kinds)) failures.push('[OF-INVENTORY-KINDS] index files/counts differ from declared kinds');
     if (!object(index.files)) return failures;
@@ -140,11 +143,12 @@ export async function validateConformance(config, { baseDir = process.cwd(), spe
     const onDisk = (await readdir(apiDir, { withFileTypes: true })).filter(item => item.isFile() && item.name.endsWith('.json') && item.name !== 'index.json').map(item => item.name);
     if (!sameKeys(onDisk, fileNames)) return [...failures, 'aggregate JSON files differ from index inventory'];
     for (const [kind, file] of Object.entries(index.files)) {
+      if (config.layout && (file !== kind + '.json' || (await lstat(path.join(apiDir, file))).isSymbolicLink())) throw new Error('invalid mapped aggregate');
       const body = await json(path.join(apiDir, file));
       if (!Array.isArray(body[kind]) || index.counts[kind] !== body[kind].length) { failures.push(`${kind}: missing array or incorrect count`); continue; }
       for (const record of body[kind]) {
         if (!object(record) || entity(record) !== KIND_TYPE[kind]) failures.push(`${kind}: record has wrong entity type`);
-        aggregate.push({ record, rel: `${file}:${aggregate.length}` });
+        aggregate.push({ kind, record, rel: `${file}:${aggregate.length}` });
       }
     }
     flat = await loadSurface(path.join(apiDir, 'records'));
@@ -155,11 +159,19 @@ export async function validateConformance(config, { baseDir = process.cwd(), spe
       deprecated.push(...entries);
     }
     if (!reason(config.companions)) {
-      if (!sameKeys(Object.keys(config.companions.dirs), config.kinds)) failures.push('companion dirs differ from declared kinds');
+      const expected = config.kinds.filter(kind => kind !== 'tombstones' || !config.layout?.tombstones);
+      if (!sameKeys(Object.keys(config.companions.dirs), expected)) failures.push('companion dirs differ from declared kinds');
       const dirs = Object.values(config.companions.dirs);
       if (!dirs.every(safeRelative) || new Set(dirs).size !== dirs.length) failures.push('companion directories must be unique safe relative paths');
       if (failures.length) return failures;
-      for (const dir of dirs) companion.push(...await loadSurface(path.join(resolve(config.companions.root), dir)));
+      const root = resolve(config.companions.root);
+      if (config.layout && ((await lstat(root)).isSymbolicLink() || dirs.some(d => !/^[a-zA-Z0-9_-]+$/.test(d)))) throw new Error('unsafe mapped companion directory');
+      for (const [kind, dir] of Object.entries(config.companions.dirs)) {
+        const entries = await loadSurface(path.join(root, dir));
+        if (kind === 'obligationCategories' && config.layout?.categoryIndex) {
+          companion.push(...separateCategoryIndex(entries, aggregate, profile.adopter, path.join(root, dir)));
+        } else companion.push(...entries);
+      }
     }
     for (const [surface, entries] of [['aggregate', aggregate], ['individual', flat], ['deprecated', deprecated], ['companion', companion]]) {
       const ids = new Set();
@@ -243,7 +255,9 @@ export async function validateConformance(config, { baseDir = process.cwd(), spe
     result.warnings = output.warnings.filter(warning => { const key = JSON.stringify(warning); if (seen.has(key)) return false; seen.add(key); return true; });
     return output.failures.map(item => `[${item.code}] ${item.message}`);
   });
-  await run('export-parity', async () => validateAdopterExport({ apiDir: resolve(config.apiDir),
+  await run('export-parity', async () => config.layout
+    ? mappedParity({ config, aggregate, flat, companion, resolve, kinds: KIND_TYPE, adopter: profile.adopter })
+    : validateAdopterExport({ apiDir: resolve(config.apiDir),
     ...(reason(config.companions) ? {} : { docsDir: resolve(config.companions.root), companionDirs: config.companions.dirs }),
   }));
   await run('identifier-continuity', async () => {
