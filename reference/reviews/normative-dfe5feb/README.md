@@ -81,7 +81,7 @@ All three static profiles parse at the canonical path. The missing PubLedge refe
 
 Sam Rogers approved this owner correction on 2026-12-21. Implementation pending. Add both PubLedge links through its generators. Use discovery.naming_profile alongside its other endpoint URLs because its capabilities value is an array. Include the same canonical URL in llms.txt. Regenerate outputs, check any affected integrity metadata and test both links against the generated profile. Preserve the existing SHOULD for all adopters. This introduces no new required agents.json structure or Level 2 failure.
 
-## Decision 5 pending, R25
+## Decision 5 approved, R25
 
 The [encoding rule](../../../PROTOCOL.md#executableencoding-shape) permits multiple references, one per engine. The [Term](../../../schema/term.schema.json) and [Obligation](../../../schema/obligation.schema.json) schemas accept a single object or a nonempty array. Each [reference](../../../schema/executable-encoding.schema.json) requires a kind and URI. Two different objects can name the same engine.
 
@@ -95,11 +95,39 @@ None of the 1,240 owner records supplies executableEncoding. In a disposable Pub
 | Two references tagged other | All eight pass |
 | Empty array | Six shape failures across the two records and three surfaces |
 
-Recommendation for v1. Enforce one reference per engine per Term or Obligation at Level 2 and above. Automatically reject repeated named kinds within the same record, even when the URIs or versions differ. Object uniqueness alone misses this case. Keep single references and distinct engines valid. The catch-all `other` can represent different engines. For multiple such entries, require MR-NORMATIVE-GAPS evidence identifying each engine against the record and artifact URI. Reject a confirmed repeat and leave unresolved identity pending. No new engine registry or execution requirement is proposed. If approved, include paired acceptance and rejection fixtures and disclose the stricter outcome for migration.
+Sam Rogers approved this v1 requirement on 2026-12-21. Enforce one reference per engine per Term or Obligation at Level 2 and above. Automatically reject repeated named kinds within the same record, even when the URIs or versions differ. Object uniqueness alone misses this case. Keep single references and distinct engines valid. The catch-all `other` can represent different engines. For multiple such entries, require MR-NORMATIVE-GAPS evidence identifying each engine against the record and artifact URI. Reject a confirmed repeat and leave unresolved identity pending. No new engine registry or execution requirement is proposed. Implementation pending. Include paired acceptance and rejection fixtures and disclose the stricter outcome for migration.
 
 ## Other relationship observations
 
 For R04–R06 and R23–R24 the scan found no top-level violationOf, wouldSupersede, defeats, rebuts or undercuts assertions. The two supersedes references are the previously reviewed [Colorado cases](../g8-f20bbf5.md#report-and-federation). They confer no child Term defeat by inference. The absence of supplied examples leaves semantic direction and source justification untested on these exports. Preserve mixed-cycle fixtures and review any asserted overrides on final inputs.
+
+## Decision 6 pending, R10, R12, R13 and R27
+
+The [permanence rule](../../../PROTOCOL.md#id-federation-and-crosswalks) covers published identifiers. The [local checker](../../../scripts/lib/identifier-continuity.mjs) compares a supplied baseline with the current inventory. It cannot identify a disappearance if both omit the same ID.
+
+Run the [offline history probe](history.py) from the review checkout with the three sibling repositories and local tags. The [tag inventory](tags.txt) pins owner, tag, commit and observed unique ID count for 32 local version tags reachable from the G8 owner revisions, including prereleases. PubLedge v0.1.0-pre has no records in the scanned paths.
+
+Literal
+```bash
+python3 reference/reviews/normative-dfe5feb/history.py
+```
+
+The probe combines top-level OF records in API aggregates, individual files and known companion directories. It counts each ID once per owner across tags. A tag provides repository evidence only. It cannot establish publication, live HTTP behavior, all intervening deployments or identity equivalence through time.
+
+| Owner | Tagged union | Baseline IDs | Tagged outside baseline | Of those, present now | Absent now |
+|---|---:|---:|---:|---:|---:|
+| EveryAILaw | 601 | 587 | 14 | 14 | 0 |
+| PubLedge | 131 | 130 | 1 | 0 | 1 |
+| AI Incident Law | 360 | 317 | 43 | 40 | 3 |
+
+No tagged Tombstone disappeared or became active in the current snapshots. All three baseline ID sets match their named tag when companions are included. EveryAILaw v0.6.0 has two Rhode Island identifiers in companion files outside the individual inventory. The current fixture records those as Tombstones and three Utah Obligations as Permissions. See EveryAILaw commits 7201b3597b and eaf7e4db47 for the five changes. Another 152 EveryAILaw IDs occur in the current snapshot outside the scanned tag union.
+
+Four older IDs are absent from the current snapshots and predate the corresponding baseline releases. Both owners documented the underlying changes. Neither current continuity fixture lists a reviewed removal.
+
+- PubLedge v0.1.1-pre through v0.1.3 include `/determination/us-ut-oaip-jia-2026-001-issuance.json`. Commits e605387d and 5c3baff9 withdraw an unevidenced issuance assertion for a proposed draft. Do not restore that assertion or treat the surviving Instrument as an equivalent issuance.
+- AI Incident Law v0.2.0 includes the allegation, determination and proceeding for AIEL-2026-039. Commit fb77023 and CHANGELOG.md document the duplicate merge into AIEL-2026-026. Verify each proposed replacement independently before assigning it.
+
+Recommendation for v1. Require a supplementary historical ID review under MR-NORMATIVE-GAPS before G7 acceptance. Keep existing baseline checks and immutable releases intact. Pin the owner inventories, include known publication evidence between tags, and compare all historical IDs with the candidate. Review type or identity changes against the owner evidence. For an absent ID, require an owner disposition with evidence of nonpublication, retirement or reviewed removal, including date, reason and replacement disposition as applicable. Keep unresolved cases pending. A confirmed unexplained disappearance fails review. Verify any claimed relocation separately over HTTP. This decision would authorize the review procedure only. Individual retirement treatments and changes to owner artifacts remain separate.
 
 ## Remaining scope
 
