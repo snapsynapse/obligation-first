@@ -151,7 +151,7 @@ The [checker](../../../scripts/lib/identifier-continuity.mjs) verifies a replace
 
 Sam Rogers approved this disposition on 2026-12-21. Implementation pending. Record a [reviewed removal](../../../PROTOCOL.md#id-federation-and-crosswalks) with replacement_status `none` and no replaced_by. Retain the ID, former type, owner correction evidence, review date, reviewer and reason in PubLedge's supplementary history during implementation. Reserve the ID against reuse. Leave the v0.2.1 baseline and active export intact. A Tombstone could describe a retired record without asserting issuance, but would introduce a public retirement surface for a previously withdrawn assertion. The documented removal preserves the correction without reintroducing the ID into the export. Do not redirect to the draft or infer publication history from tags.
 
-## Decision 8 pending, AI Incident Law duplicate merge
+## Decision 8 approved, AI Incident Law duplicate merge
 
 AI Incident Law commit fb770231c81ebeb91004a4bbdfd0f8156af25cdb (2026-07-24), CHANGELOG.md and RELEASE_NOTES-v0.3.0.md document the merger of AIEL-2026-039 into AIEL-2026-026. Both were present at v0.2.0. The owner reserves 039 against reuse in scripts/validate-data.mjs.
 
@@ -172,9 +172,38 @@ These are successor links. The narratives, source URLs and some qualifications d
 
 The earlier 189-record inventory flags exactly the three missing IDs against the current 357 records. Three same-type replacements via Tombstones clear all three failures. Using the current owner baseline and profile, the temporary export with 345 active records and 15 Tombstones passes all eight applicable Level 2 checks with zero record warnings. The probe does not run the owner build or authorize publication.
 
-Recommendation pending steward approval. Preserve each original 039 URL as a deprecated Tombstone with its former type, a duplicate-merge explanation and exactly one replaced_by target of the corresponding 026 type. Keep 039 retired in the native dataset. Do not redirect, reactivate the duplicate or alter the surviving matter. Each old ID can then lead a consumer directly to its successor.
+Sam Rogers approved the three same-type replacement Tombstones on 2026-12-21. Implementation pending. Preserve each original 039 URL as a deprecated Tombstone with its former type, a duplicate-merge explanation and exactly one replaced_by target of the corresponding 026 type. Keep 039 retired in the native dataset. Do not redirect, reactivate the duplicate or alter the surviving matter. Each old ID can then lead a consumer directly to its successor.
 
 During implementation, generate the notices from a reviewed owner retirement plan and preserve the frozen historical inputs. Check all surfaces, prohibit crossed or missing successors, and retain the stale-file cleanup test with a genuinely unused path. The existing test uses the old 039 determination as disposable data. Reconcile candidate counts and fingerprints separately from historical Q3 assertions and replay the federation and consumer checks before delivery.
+
+## Decision 9 pending, EveryAILaw Utah type corrections
+
+EveryAILaw commit eaf7e4db470560a4511728defe5c6dcbfedb0f1f on 2026-09-08 changed three active records from `of:Obligation` to `of:Permission`. The [protocol](../../../PROTOCOL.md#entity-model) permits an unclassified Obligation when the operator has not been verified. Permission adds a specific assertion. The change affects consumers selecting records by type or relying on their previous scope.
+
+Run the [read-only replay](utah-types.mjs) against the sibling EveryAILaw Git history. It uses the correction, its parent 87d1611e4dfb9c477cc579d1443fd121a71bcda0 and the G8 snapshot. It verifies all six before/after file digests and the fields recorded in the owner's design/evidence/source-admission-projection-delta-2026-09-08.json.
+
+Literal
+```bash
+node reference/reviews/normative-dfe5feb/utah-types.mjs
+```
+
+The three affected records share the prefix `https://everyailaw.com/obligation/`.
+
+- `utah-sb149-chatbot-safety-policy-human-oversight.json`
+- `utah-sb149-chatbot-safety-policy-record-keeping.json`
+- `utah-sb149-chatbot-safety-policy-risk-assessment.json`
+
+All three retain the same identifier, owner key, grounding Term, category and section locator (§58-60-118) across the correction and G8 snapshot. The owner changed the cited bill from SB0149 to HB0452 and narrowed the description and applicability to conditions for seeking an affirmative defense. The correction commit changed only the three corresponding types in the continuity fixture.
+
+| Aggregate inventory | Comparison fixture | Local continuity |
+|---|---|---|
+| Before correction, 594 | Original 585 IDs | Pass |
+| After correction, 594 | Original 585 IDs | Three type-drift failures |
+| After correction, 594 | Corrected 585 IDs | Pass |
+| G8 snapshot, 753 | Original 585 IDs | Same three failures |
+| G8 snapshot, 753 | Current 587 IDs | Pass |
+
+Recommendation pending steward approval. Accept these three transitions as documented pre-v1 corrections to the same records for historical continuity only. Keep their IDs and current baseline, preserve both historical states and cite the correction in the supplementary owner review. Record the type, scope and source changes explicitly. Retain strict automated type-drift detection for other changes. This disposition grants no automatic subtype exception, v1.x compatibility precedent or approval of the legal classification. MR-SOURCE still needs to assess whether Permission and the stated scope are supported.
 
 ## Remaining scope
 
