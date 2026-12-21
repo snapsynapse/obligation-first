@@ -49,6 +49,11 @@ for (const [name, publication, count] of owners) {
       edges[forward]++;
     }
   }
+  // Count current types, including retired identifiers under Tombstone only.
+  const emitted = new Set(active);
+  if (retired) emitted.add('Tombstone');
+  const unused = Object.keys(profile.entities).filter(type => !emitted.has(type));
+  console.log(name, 'emitted', [...emitted].sort(), 'unused', unused);
   const missing = Object.keys(profile.entities).filter(k => !profile.entities[k].uriTemplate);
   const crosswalks = { listed: [], empty: [], omitted: [] };
   for (const [entity, rule] of Object.entries(profile.entities)) {
@@ -70,7 +75,8 @@ for (const [name, publication, count] of owners) {
       await cp(join(root, path), dst, { recursive: true });
     }
     const source = await readFile(join(root, config.profileManifest), 'utf8');
-    for (const variant of ['control', 'missing', 'wrong-prefix', 'omitted-list', 'empty-list', 'null-list', 'duplicate-entry']) {
+    for (const variant of ['control', 'missing', 'wrong-prefix', 'omitted-list', 'empty-list', 'null-list',
+      'duplicate-entry', 'missing-entity', 'unused-entity']) {
       const copy = structuredClone(profile);
       const rule = copy.entities.Authority;
       if (variant === 'missing') delete rule.uriTemplate;
@@ -79,6 +85,15 @@ for (const [name, publication, count] of owners) {
       if (variant === 'empty-list') rule.crosswalks = [];
       if (variant === 'null-list') rule.crosswalks = null;
       if (variant === 'duplicate-entry') rule.crosswalks = ['sameAs', 'sameAs'];
+      if (variant === 'missing-entity') delete copy.entities.Authority;
+      if (variant === 'unused-entity') {
+        copy.entities.Proceeding = {
+          'void:uriSpace': rule['void:uriSpace'].replace('/authority/', '/proceeding/'),
+          'void:uriRegexPattern': rule['void:uriRegexPattern'].replace('/authority/', '/proceeding/'),
+          uriTemplate: rule.uriTemplate.replace('/authority/', '/proceeding/'),
+          crosswalks: []
+        };
+      }
       const bytes = JSON.stringify(copy, null, 2) + '\n';
       const digest = createHash('sha256').update(bytes).digest('hex');
       await writeFile(join(baseDir, config.profile), bytes);
@@ -87,7 +102,7 @@ for (const [name, publication, count] of owners) {
         .replace(/^profile-sha256: .+$/m, 'profile-sha256: ' + digest));
       const result = await validateConformance(config, { baseDir, evaluationAsOf: '2026-12-21' });
       assert.equal(result.recordCount, count);
-      console.log(variant, result.checks.map(c => c.name + '=' + c.status).join(' '), result.failures);
+      console.log(variant, result.checks.map(c => c.name + '=' + c.status).join(' '), result.failures.length, result.failures.slice(0, 2));
     }
   } finally { await rm(baseDir, { recursive: true, force: true }); }
 }

@@ -37,7 +37,7 @@ Sam Rogers approved this v1 requirement on 2026-12-21. Require a template at Lev
 
 Implementation pending. Align the normative text, schema and validator, test missing and restored active templates plus valid retirement omission, review fixture impact and disclose the stricter outcome in the v1 migration material. Retain a manual procedure for expansion against actual issuer patterns beyond the supported automatic checks. This assessment changes no conformance outcome.
 
-## Decision 2 pending, R15, R22 and R28
+## Decision 2 approved, R15, R22 and R28
 
 [The naming profile rule](../../../PROTOCOL.md#naming-profile) calls for a declared list per entity. The [profile schema](../../../schema/naming-profile.schema.json) checks array type and uniqueness only when supplied. The [Level 3 checker](../../../scripts/lib/conformance.mjs) falls back to an empty list when the declaration is missing. A missing declaration can therefore remove a field from the expected applicability inventory. Profile digest binding still requires a fresh review when a profile changes.
 
@@ -49,10 +49,24 @@ Implementation pending. Align the normative text, schema and validator, test mis
 
 The same isolated Level 2 probe changes only the PubLedge Authority crosswalk declaration and refreshes the sidecar. The original `["sameAs"]`, omission and `[]` each pass all eight applicable checks. Null and duplicate entries each fail the profile check alone. This probe makes no Level 3 claim.
 
-Recommendation for v1. Require an explicit `crosswalks` array for every entity declaration at Level 2 and above, including Tombstone. Allow `[]` to declare no crosswalk commitments for that type. EveryAILaw declares `replaced_by` on Tombstones and AI Incident Law declares an empty list. Retirement removes the need to mint an identifier but still permits a crosswalk declaration.
+Sam Rogers approved this v1 requirement on 2026-12-21. Require an explicit `crosswalks` array for every entity declaration at Level 2 and above, including Tombstone. Allow `[]` to declare no crosswalk commitments for that type. EveryAILaw declares `replaced_by` on Tombstones and AI Incident Law declares an empty list. Retirement removes the need to mint an identifier but still permits a crosswalk declaration.
 
-If approved, align text and schema, cover omission and explicit emptiness in regression fixtures, and document the migration. Review existing commitments before filling any missing list. Keep record-level fields optional in the base schemas. Preserve the [Level 3](../../../PROTOCOL.md#level-3--crosswalk-conformant) applicability review and independent standard-identifier round trip where available. The recommended matrix remains guidance.
+Implementation pending. Align text and schema, cover omission and explicit emptiness in regression fixtures, and document the migration. Review existing commitments before filling any missing list. Keep record-level fields optional in the base schemas. Preserve the [Level 3](../../../PROTOCOL.md#level-3--crosswalk-conformant) applicability review and independent standard-identifier round trip where available. The recommended matrix remains guidance.
+
+## Decision 3 pending, R15 and R27
+
+The [profile shape](../../../PROTOCOL.md#profile-shape) says an adopter declares only types it publishes. The [record naming check](../../../scripts/lib/conformance.mjs) verifies that each supplied record has a declaration. It cannot establish that a given export contains everything the owner publishes.
+
+Each local owner profile declares six entity types. All 18 owner/type pairs occur in the corresponding individual records. Count Obligation subtypes under Obligation, ignore auxiliary gist types and count a retired ID as Tombstone, without also counting its former type. The probe compares the individual files with their companions. The [G8 parity evidence](../g8-f20bbf5.md#local-replay-on-2026-12-21) separately covers declared aggregates. These results do not rule out omitted publication surfaces.
+
+In the disposable PubLedge export, removing Authority fails record naming for eight IDs across three representations (24 diagnostics). Adding a well-formed Proceeding declaration without any Proceedings passes every applicable check. No owner data changed.
+
+Recommendation for v1. Retain automatic rejection of undeclared emitted types. Require reviewers to reconcile the reverse direction under MR-NORMATIVE-GAPS. A zero count in one export cannot distinguish an incomplete submission from a stale profile. Keep the [unused declaration vocabulary-floor control](../../../scripts/test-conformance.mjs) independent.
+
+1. Pin the owner revision, profile and review scope. Enumerate published record types independently from generators, publication directories and historical or deprecated surfaces. Record paths, counts and exclusions alongside the invocation.
+2. For each declaration absent from the submitted records, require evidence of where the owner publishes that type. If a required surface is missing, include it and rerun. An independently verified publication outside a narrower scope needs an explicit exclusion and cannot earn coverage in that run.
+3. Keep the review pending when evidence is insufficient. If the owner publishes no records of that type anywhere, fail the review until the profile is corrected. A planned type alone does not qualify. Never remove a published identifier to reconcile the sets.
 
 ## Remaining scope
 
-Continue through the [coverage ledger](../g2-g4-86597c5/README.md#review-ledger), including crosswalk declarations, remaining relationship semantics, discovery, historical continuity, independent producer inventories and exclusions, deprecations, and candidate evidence. Keep source adequacy in MR-SOURCE and Level 3 applicability in conditional MR-LEVEL3. Recheck hosted claims only against the appropriate published revisions.
+Continue through the [coverage ledger](../g2-g4-86597c5/README.md#review-ledger), including remaining relationship semantics, discovery, historical continuity, independent producer inventories and exclusions, deprecations, and candidate evidence. Keep source adequacy in MR-SOURCE and Level 3 applicability in conditional MR-LEVEL3. Recheck hosted claims only against the appropriate published revisions.
