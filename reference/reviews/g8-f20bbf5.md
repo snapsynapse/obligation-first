@@ -2,6 +2,8 @@
 
 Local assessment of f20bbf5663ed6e1c0b7ecbd48379a9de9c630de2 against v0.6.9. This is a development comparison of committed exports, with evaluation date 2026-12-21. No final v1 version, release decision, owner regeneration, source admission or human verification is implied. The Foundation reconciliation observation was stale. The inputs below came from clean owner checkouts matching their fetched defaults.
 
+See the [local replay and draft migration guidance](#local-replay-on-2026-12-21) for the subsequent implementation.
+
 ## Existing exports
 
 | Owner | Revision | Records | Tombstones | Continuity baseline |
@@ -39,11 +41,11 @@ The owner list and issue search cannot prove absence of external binding. Decisi
 - [x] Treat the stricter validator outcomes as migration-sensitive for release planning and retain explicit change notices and repair fixtures. ✅ 2026-12-21
 - [x] Establish the external-binding disposition for the conditional comment window before release selection. ✅ 2026-12-21
 
-Decision 1 approved, implementation pending. The identity is the exact value of the naming profile’s `adopter` field (the canonical site URL including the trailing slash). The profile document has a separate well-known URL. Update each owner’s writer and baseline identity only. Preserve baseline releases, identifiers and reviewed retirements, and retain strict equality in the validator.
+Decision 1 approved, implemented locally. The identity is the exact value of the naming profile’s `adopter` field (the canonical site URL including the trailing slash). The profile document has a separate well-known URL. Update each owner’s writer and baseline identity only. Preserve baseline releases, identifiers and reviewed retirements, and retain strict equality in the validator.
 
-Decision 2 approved, implementation pending. Retain the default layout and accept explicit, validated mappings for individual filenames and companion directories. Preserve published identifiers and original Tombstone paths. Reject missing, duplicate, unexpected or inconsistent records under either layout.
+Decision 2 approved, implemented locally. Retain the default layout and accept explicit, validated mappings for individual filenames and companion directories. Preserve published identifiers and original Tombstone paths. Reject missing, duplicate, unexpected or inconsistent records under either layout.
 
-Decision 3 approved, implementation pending. Extend the EveryAILaw Tombstone pattern to include `term` and the AI Incident Law pattern to include `party`, `proceeding` and `allegation`. Preserve the existing alternatives, identifiers and record bytes. Refresh both profile manifests and test that the four observed paths pass and unrelated paths fail.
+Decision 3 approved, implemented locally. Extend the EveryAILaw Tombstone pattern to include `term` and the AI Incident Law pattern to include `party`, `proceeding` and `allegation`. Preserve the existing alternatives, identifiers and record bytes. Refresh both profile manifests and test that the four observed paths pass and unrelated paths fail.
 
 Decision 4 approved. Treat the vocabulary-floor and canonical sidecar-path checks as conformance-breaking. Target v1.0 directly, with no intermediate 0.x release for these changes. Disclose both breaks in the changelog and migration notes, retain deterministic failing and repaired fixtures, and require all three actual adopter candidates to pass before release. This decision sets the target only. Release selection and the conditional comment window remain separate.
 
@@ -56,3 +58,43 @@ Decision 5 recorded on 2026-12-21. Sam Rogers reported “No known external adop
 3. **Owner profiles.** Correct the two Tombstone patterns and refresh their sidecars and affected derived checks. Review any fingerprint changes individually. Verify all retired IDs, reject unrelated paths, and compare record bytes before and after. Keep current version ranges until actual v1 testing.
 4. **Compatibility replay and migration.** Repeat the complete Level 2 comparison using the actual owner baselines and all declared surfaces without diagnostic substitutions. Check continuity, parity, federation and consumer answers. Record any unresolved differences. Prepare the two migration examples and disclosure text for the v1 package. Reserve release-pinned edits for coordinated candidate preparation.
 5. **Release review.** Perform the decision 5 recheck on the selected inputs before release selection. Require the actual three-owner G7 results, final normative comparison and remaining manual reviews. These proposed steps do not authorize publication or establish v1 acceptance.
+
+## Local replay on 2026-12-21
+
+Sam approved profile version 2.0.1 for the two corrections, deferred publication timestamps and the report limit increase, then expanded G8 to correct both producer contexts. Phases 1 through 4 use local branches named codex/g8-adopter-compatibility. The original comparison above describes the starting point.
+
+| Owner | Tested commit | Profile | Records | Applicable Level 2 checks | Record warnings |
+|---|---|---|---:|---|---:|
+| EveryAILaw | 224abf88814cf0ea205a529c0a3ad9724f82e85e | 2.0.1 | 753 | All eight passed | 0 |
+| PubLedge | 095777641f17c3fe9cc7b87845653f87df68d064 | 2.0.0 | 130 | All eight passed | 0 |
+| AI Incident Law | 914bd0ebe148acd1d9e33e6c950fa1e38c1961d2 | 2.0.1 | 357 | All eight passed | 0 |
+
+The checker was c364c7b2e1c94e489b8a75cd9b908f9bf495b31f, development against the 0.6.9 reference. Each owner supplied its actual .of-conformance.json, profile, sidecar and continuity baseline. All three baseline writers and baselines now use the exact adopter URL. EveryAILaw declares kind-prefixed filenames and the category index. Both owners with retirements declare former-type paths. PubLedge uses the default layout. All 29 Tombstones retain their identifiers. The profile corrections changed only the version in each corresponding fingerprint. AI Incident Law replays historical fingerprints with the historical profile, preserving the expected digests.
+
+The later context corrections changed only the contexts in the two producer fingerprints. Comparing parsed aggregates, individual records and companions to the commits immediately before the context changes found only @context differences across 2,259 EveryAILaw and 390 PubLedge representations. No record identifiers, compact field names, values or nulls changed. Consumers of expanded data must account for the predicate changes below.
+
+Run [the snapshot regression](g8-replay.mjs) from this checkout with the three sibling repositories at the listed commits and locked checker dependencies installed. It exercises all three declarations and probes all 19 predicate mappings with non-null values. Its zero-warning expectation applies to these snapshots only.
+
+Literal
+```bash
+node reference/reviews/g8-replay.mjs
+```
+
+### Report and federation
+
+The previous worker stopped at CHECK_OUTPUT_LIMIT. Its 2 MiB output bound was exceeded by approximately 7.47 MiB of serialized warning objects alone. EveryAILaw produced 12,119 distinct unmapped field occurrences and PubLedge 2,712, each repeated on three surfaces. The 44,493 occurrences are resolved for these exports. The general capacity issue remains deferred. No truncation, filtering, deduplication or limit change was applied.
+
+The combined development report used released-reference semantics, evaluation date 2026-12-21, one Level 2 run per owner, and empty manual review and component lists. Invocation d3e2bc76-7583-412a-a17f-754df092bdf2 returned blocked (exit 2), with 96 passes, 4 inapplicable, 2 pending, zero failures and zero errors. MR-SOURCE and MR-NORMATIVE-GAPS remain pending. No level was awarded.
+
+Federation passed with the starting owner revisions above as admission bases. Isolated rebuilds matched 760, 137 and 364 projection artifacts respectively. For limited local disk space, large files in these isolated builds used byte-checked APFS clone copies. All three declared consumer journeys had zero answer differences. Two separate OF-LIFECYCLE-REVIEW advisories persist unchanged in the cross-owner comparison. EveryAILaw and PubLedge both link SB26-189 to SB24-205 through supersedes and record the predecessor as repealed. Preserve [owner review of timing and scope](../delayed-replacement-colorado.md). This replay establishes no new legal conclusion.
+
+## Draft v1 migration and changelog text
+
+Target v1.0 directly. Two validator changes break conformance for previously accepted inputs.
+
+1. A profile that emits a Tombstone or other demonstrated v0.6-only vocabulary cannot admit pre-0.6 versions. For a tested 0.6 export, change `obligation-first >=0.5.0 <0.7.0` to `obligation-first >=0.6.0 <0.7.0` in appliesTo and match the sidecar range. Recompute the profile digest and byte count. Declare v1 compatibility only after testing that candidate.
+2. A supplied sidecar with `profile-path: /elsewhere.jsonld` must use `profile-path: /.well-known/obligation-first-naming-profile.jsonld`. Align the canonical URL with the adopter origin and that path. Local filenames remain flexible. The sidecar remains optional. See the [negative and repaired controls](g2-g4-86597c5/README.md#local-implementation).
+
+For expanded-data consumers, re-expand from the corrected owner contexts and refresh derived indexes. Previously undeclared fields fell through to the shared OF vocabulary. Projection status, basis and review fields now resolve under the respective EveryAILaw or PubLedge vocabulary. Evidence properties are scoped to their parent. In particular PubLedge maps root admission_status to pub:admissionStatus and evidence input admission_status to pub:inputAdmissionStatus. A global replacement would lose that distinction. Keep the shared kind predicate unchanged.
+
+Before delivery, refresh both corrected sidecar publication timestamps, recheck all derived artifacts and verify hosted bytes separately. All current profiles still exclude v1. Repeat G7 on final inputs, complete manual and normative review, recheck external bindings under decision 5 and publish the two disclosures with the candidate. Preserve prior releases. Within v1.x, breaking record, meaning, identifier or conformance changes require v2. No service period or update cadence is promised.
