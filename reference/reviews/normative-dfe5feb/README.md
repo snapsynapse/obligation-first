@@ -53,7 +53,7 @@ Sam Rogers approved this v1 requirement on 2026-12-21. Require an explicit `cros
 
 Implementation pending. Align text and schema, cover omission and explicit emptiness in regression fixtures, and document the migration. Review existing commitments before filling any missing list. Keep record-level fields optional in the base schemas. Preserve the [Level 3](../../../PROTOCOL.md#level-3--crosswalk-conformant) applicability review and independent standard-identifier round trip where available. The recommended matrix remains guidance.
 
-## Decision 3 pending, R15 and R27
+## Decision 3 approved, R15 and R27
 
 The [profile shape](../../../PROTOCOL.md#profile-shape) says an adopter declares only types it publishes. The [record naming check](../../../scripts/lib/conformance.mjs) verifies that each supplied record has a declaration. It cannot establish that a given export contains everything the owner publishes.
 
@@ -61,12 +61,26 @@ Each local owner profile declares six entity types. All 18 owner/type pairs occu
 
 In the disposable PubLedge export, removing Authority fails record naming for eight IDs across three representations (24 diagnostics). Adding a well-formed Proceeding declaration without any Proceedings passes every applicable check. No owner data changed.
 
-Recommendation for v1. Retain automatic rejection of undeclared emitted types. Require reviewers to reconcile the reverse direction under MR-NORMATIVE-GAPS. A zero count in one export cannot distinguish an incomplete submission from a stale profile. Keep the [unused declaration vocabulary-floor control](../../../scripts/test-conformance.mjs) independent.
+Sam Rogers approved manual reconciliation on 2026-12-21. Retain automatic rejection of undeclared emitted types. Require reviewers to reconcile the reverse direction under MR-NORMATIVE-GAPS. A zero count in one export cannot distinguish an incomplete submission from a stale profile. Keep the [unused declaration vocabulary-floor control](../../../scripts/test-conformance.mjs) independent.
 
 1. Pin the owner revision, profile and review scope. Enumerate published record types independently from generators, publication directories and historical or deprecated surfaces. Record paths, counts and exclusions alongside the invocation.
 2. For each declaration absent from the submitted records, require evidence of where the owner publishes that type. If a required surface is missing, include it and rerun. An independently verified publication outside a narrower scope needs an explicit exclusion and cannot earn coverage in that run.
 3. Keep the review pending when evidence is insufficient. If the owner publishes no records of that type anywhere, fail the review until the profile is corrected. A planned type alone does not qualify. Never remove a published identifier to reconcile the sets.
 
+## Decision 4 pending, R16 and R20
+
+The [canonical location](../../../PROTOCOL.md#canonical-location-and-media-type) and [script-free discovery](../../../PROTOCOL.md#discovery) are mandatory. References from agents.json and llms.txt are recommended. The probe reads the three local static publication trees directly, derives the expected URL from the adopter origin and checks both discovery files without executing site code.
+
+| Owner | Static profile | agents.json naming_profile | llms.txt URL |
+|---|---|---|---|
+| EveryAILaw | Present | Exact, under capabilities | Exact |
+| PubLedge | Present | Absent | Absent |
+| AI Incident Law | Present | Exact, under capabilities | Exact |
+
+All three static profiles parse at the canonical path. The missing PubLedge references are a recommendation gap. These local checks leave HTTPS, response media type and served bytes open for verification against the delivered revision.
+
+Recommendation pending steward approval. During adopter implementation, add both PubLedge links through its generators. Use discovery.naming_profile alongside its other endpoint URLs because its capabilities value is an array. Include the same canonical URL in llms.txt. Regenerate outputs, check any affected integrity metadata and test both links against the generated profile. Preserve the existing SHOULD for all adopters. No new required agents.json structure or Level 2 failure is proposed.
+
 ## Remaining scope
 
-Continue through the [coverage ledger](../g2-g4-86597c5/README.md#review-ledger), including remaining relationship semantics, discovery, historical continuity, independent producer inventories and exclusions, deprecations, and candidate evidence. Keep source adequacy in MR-SOURCE and Level 3 applicability in conditional MR-LEVEL3. Recheck hosted claims only against the appropriate published revisions.
+Continue through the [coverage ledger](../g2-g4-86597c5/README.md#review-ledger), including remaining relationship semantics, historical continuity, independent producer inventories and exclusions, deprecations, and candidate evidence. Keep source adequacy in MR-SOURCE and Level 3 applicability in conditional MR-LEVEL3. Recheck hosted claims only against the appropriate published revisions.

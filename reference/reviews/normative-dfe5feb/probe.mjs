@@ -16,6 +16,17 @@ for (const [name, publication, count] of owners) {
   const root = fileURLToPath(new URL('../../../../' + name + '/', import.meta.url));
   const site = join(root, publication);
   const profile = await read(join(site, '.well-known/obligation-first-naming-profile.jsonld'));
+  const expected = new URL('/.well-known/obligation-first-naming-profile.jsonld', profile.adopter).href;
+  const agents = await read(join(site, 'agents.json'));
+  const llms = await readFile(join(site, 'llms.txt'), 'utf8');
+  // Check the observed owner layouts without requiring a common agents.json structure.
+  const endpoints = ['capabilities', 'discovery'].filter(key => Object.hasOwn(agents[key] ?? {}, 'naming_profile'));
+  const links = llms.match(/https:\/\/[^\s)<>]+/g) ?? [];
+  console.log(name, 'static discovery', {
+    expected,
+    agents: endpoints.map(key => [key, agents[key].naming_profile === expected ? 'exact' : 'different']),
+    llms: links.includes(expected) ? 'exact' : 'missing or different'
+  });
   const dir = join(site, 'api/v1/of/records');
   const records = new Map();
   const active = new Set();
