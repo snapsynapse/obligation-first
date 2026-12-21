@@ -50,7 +50,15 @@ for (const [name, publication, count] of owners) {
     }
   }
   const missing = Object.keys(profile.entities).filter(k => !profile.entities[k].uriTemplate);
-  console.log(name, { activeTypes: active.size, activeIDs: count - retired, retired, missing, edges });
+  const crosswalks = { listed: [], empty: [], omitted: [] };
+  for (const [entity, rule] of Object.entries(profile.entities)) {
+    if (!Object.hasOwn(rule, 'crosswalks')) crosswalks.omitted.push(entity);
+    else {
+      assert(Array.isArray(rule.crosswalks));
+      crosswalks[rule.crosswalks.length ? 'listed' : 'empty'].push(entity);
+    }
+  }
+  console.log(name, { activeTypes: active.size, activeIDs: count - retired, retired, missing, edges, crosswalks });
   if (name !== 'publedge') continue;
   const config = await read(join(root, '.of-conformance.json'));
   const baseDir = await mkdtemp(join(tmpdir(), 'of-normative-'));
@@ -62,11 +70,15 @@ for (const [name, publication, count] of owners) {
       await cp(join(root, path), dst, { recursive: true });
     }
     const source = await readFile(join(root, config.profileManifest), 'utf8');
-    for (const variant of ['control', 'missing', 'wrong-prefix']) {
+    for (const variant of ['control', 'missing', 'wrong-prefix', 'omitted-list', 'empty-list', 'null-list', 'duplicate-entry']) {
       const copy = structuredClone(profile);
       const rule = copy.entities.Authority;
       if (variant === 'missing') delete rule.uriTemplate;
       if (variant === 'wrong-prefix') rule.uriTemplate = copy.entities.Instrument.uriTemplate;
+      if (variant === 'omitted-list') delete rule.crosswalks;
+      if (variant === 'empty-list') rule.crosswalks = [];
+      if (variant === 'null-list') rule.crosswalks = null;
+      if (variant === 'duplicate-entry') rule.crosswalks = ['sameAs', 'sameAs'];
       const bytes = JSON.stringify(copy, null, 2) + '\n';
       const digest = createHash('sha256').update(bytes).digest('hex');
       await writeFile(join(baseDir, config.profile), bytes);
