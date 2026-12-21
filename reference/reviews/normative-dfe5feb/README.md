@@ -205,7 +205,7 @@ All three retain the same identifier, owner key, grounding Term, category and se
 
 Sam Rogers approved this limited disposition on 2026-12-21. Accept these three transitions as documented pre-v1 corrections to the same records for historical continuity only. Keep their IDs and current baseline, preserve both historical states and cite the correction in the supplementary owner review. Record the type, scope and source changes explicitly. Retain strict automated type-drift detection for other changes. This disposition grants no automatic subtype exception, v1.x compatibility precedent or approval of the legal classification. MR-SOURCE still needs to assess whether Permission and the stated scope are supported.
 
-## Decision 10 pending, exact Tombstone former types
+## Decision 10 approved, exact Tombstone former types
 
 The [local continuity checker](../../../scripts/lib/identifier-continuity.mjs) compares former_type with the exact type of an active baseline record. When the baseline already contains a Tombstone, it checks for disappearance and reactivation. The baseline entry then records only the Tombstone type and state. An incorrect former_type can persist undetected.
 
@@ -224,9 +224,34 @@ node reference/reviews/normative-dfe5feb/former-types.mjs
 
 The current owner baseline passes. The 17 historical comparisons produce 11 type-drift failures. Changing only former_type to of:Requirement across the affected aggregates, individual files and companions in a disposable copy clears all 11 and keeps the current baseline green. Of the eight applicable Level 2 checks, only export parity fails. The [layout lookup](../../../scripts/lib/conformance-layout.mjs) cannot map of:Requirement to the obligation directory. EveryAILaw scripts/lib/obligation-first.js also uses a literal type lookup for writing retired paths.
 
-Recommendation pending steward approval. Preserve the exact former OF type and use the broader entity family only for locating files. Correct the 11 EveryAILaw notices during implementation. Route Requirement, Restriction, Permission and Reparation through the existing Obligation directory in both writer and checker. Preserve all identifiers, replacement links, retired states, historical packages and baseline entries. The historical type describes how the owner classified a prior record. It makes no claim about its legal accuracy or the type of the successor.
+Sam Rogers approved this v1 requirement and the 11 owner corrections on 2026-12-21. Preserve the exact former OF type and use the broader entity family only for locating files. Correct the 11 EveryAILaw notices during implementation. Route Requirement, Restriction, Permission and Reparation through the existing Obligation directory in both writer and checker. Preserve all identifiers, replacement links, retired states, historical packages and baseline entries. The historical type describes how the owner classified a prior record. It makes no claim about its legal accuracy or the type of the successor.
 
-If approved, add regression cases for subtype routing, incorrect prior types, unknown types and misplaced companions. Require the supplementary historical review to compare exact predecessor types when the ordinary baseline already contains a Tombstone. Keep the existing strict active-to-Tombstone comparison. Rerun owner checks, surface parity and federation before accepting the correction.
+Implementation pending. Add regression cases for subtype routing, incorrect prior types, unknown types and misplaced companions. Require the supplementary historical review to compare exact predecessor types when the ordinary baseline already contains a Tombstone. Keep the existing strict active-to-Tombstone comparison. Rerun owner checks, surface parity and federation before accepting the correction.
+
+## Decision 11 pending, replacement links across baseline states
+
+The [continuity checker](../../../scripts/lib/identifier-continuity.mjs) validates Tombstone replacement targets in the active-to-retired transition. It skips the target check for IDs already retired in the baseline and never visits current IDs outside that baseline. A previously valid link can therefore break on a subsequent release without a continuity failure.
+
+Run the [offline target probe](replacement-targets.mjs) with the G8 Git objects in sibling checkouts. It checks the current target inventory and runs 21 synthetic Level 2 comparisons. Each row keeps the current four-record export fixed and varies the historical state of the same identifier.
+
+Literal
+```bash
+node reference/reviews/normative-dfe5feb/replacement-targets.mjs
+```
+
+| Current replaced_by | Previously active | Previously retired | Outside baseline |
+|---|---|---|---|
+| Omitted, one active target or two active targets | Pass | Pass | Pass |
+| Self-reference | Fail | Pass | Pass |
+| Missing target | Fail | Pass | Pass |
+| Another Tombstone | Fail | Pass | Pass |
+| One active and one missing target | Fail | Pass | Pass |
+
+All 14 links from the 17 EveryAILaw notices resolve to different, non-Tombstone records. This includes the split of the composite EU authority into two targets. AI Incident Law has 12 notices without replacements at the pinned revision. PubLedge has no notices. Decision 8's three new notices remain implementation work.
+
+Recommendation pending steward approval. At Level 2 and above, check every supplied Tombstone replacement against the current logical inventory once, independently of baseline membership. Reject self, missing and Tombstone targets using OF-CONTINUITY-INVALID-REPLACEMENT. A single invalid target fails the list. Keep replacement optional and support multiple valid successors. Preserve existing active-to-retired former-type checks and reviewed-removal rules. Retain owner review of successor suitability, including valid changes of entity type. A successful lookup cannot establish equivalence or live HTTP behavior.
+
+If approved, add positive and negative cases for each baseline state, avoid duplicate diagnostics and disclose the stricter validation in v1 migration guidance. Check links again whenever a successor retires.
 
 ## Remaining scope
 
