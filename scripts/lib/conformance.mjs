@@ -29,6 +29,43 @@ export const recordReviewDigest = record => sha(JSON.stringify(record));
 const entity = record => OBLIGATION_TYPES.has(obligationFirstType(record)) ? 'Obligation' : obligationFirstType(record)?.slice(3);
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
 const sameKeys = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+
+// Only emitted vocabulary counts. Compare the v0.5.0 (5665e57) and v0.6.0
+// schemas by type: e.g. Instrument already had effective and enforcement_status.
+const provenance06 = ['source_citation', 'source_locator', 'source_version', 'language',
+  'evidence_type', 'retrieved', 'verified', 'asserted_by_adopter', 'describesSameEntityAs'];
+const scopes06 = ['territorial_scope', 'institutional_scope'];
+const lifecycle06 = ['lifecycle_status', 'operative_status', 'computed_as_of', 'full_enforcement', 'sunset', 'binding_basis'];
+const fields06 = {
+  Authority: [...scopes06, 'roles'],
+  Instrument: [...scopes06, ...lifecycle06, 'normative_force', 'administeredBy', 'regulatedBy',
+    'enforcedBy', 'amends', 'repeals', 'embodies_determination', 'parties', 'actor_roles'],
+  Term: [...lifecycle06, 'amends', 'summary', 'effective', 'enforcement_status'],
+  Obligation: [...scopes06, ...lifecycle06, 'isCategorizedBy', 'duty_holders', 'owed_to',
+    'duty_holder_roles', 'owed_to_roles', 'actor_roles', 'applicability', 'recognized_by',
+    'imposed_by', 'grounds', 'triggers', 'effective', 'enforcement_status'],
+  ObligationCategory: ['deprecated', 'replaced_by'],
+  Proceeding: [...scopes06, 'heardBy', 'parties', 'actor_roles'],
+  Allegation: [...scopes06, 'allegedly_violates', 'asserted_by_party', 'related_to_party'],
+  Determination: [...scopes06, 'constrains', 'vacates', 'imposes', 'recognizes', 'resulting_instrument', 'summary'],
+};
+
+function vocabulary06(record) {
+  const type = entity(record);
+  if (['Tombstone', 'Party', 'Jurisdiction'].includes(type)) return type;
+  if (!Object.hasOwn(fields06, type)) return;
+  if (obligationFirstType(record) === 'of:Obligation') return 'of:Obligation';
+  if (type === 'Term' && recordTypes(record).includes('gist:ContractTerm')) return 'gist:ContractTerm';
+  if (object(record.jurisdiction) && (record.jurisdiction['@type'] === 'of:Jurisdiction' ||
+      scopes06.some(key => Object.hasOwn(record.jurisdiction, key)))) return 'jurisdiction';
+  if (type === 'Authority') {
+    const basis = record.authority_basis;
+    if (Array.isArray(basis)) return 'authority_basis array';
+    if (object(basis) && (Object.hasOwn(basis, 'source_citation') || Object.hasOwn(basis, 'source_locator'))) return 'authority_basis provenance';
+  }
+  if (Array.isArray(record.issuedBy) && ['Instrument', 'Determination', 'Proceeding'].includes(type)) return 'issuedBy array';
+  return [...provenance06, ...fields06[type]].find(key => Object.hasOwn(record, key));
+}
 function range(value) {
   if (typeof value !== 'string' || !/^(?:\d+\.\d+\.x|(?:>=|<=|>|<|=)\s*\d+\.\d+\.\d+(?:[\s,]+(?:>=|<=|>|<|=)\s*\d+\.\d+\.\d+)*)$/.test(value.trim())) return null;
   return parseRange(value);
@@ -158,6 +195,15 @@ export async function validateConformance(config, { baseDir = process.cwd(), spe
     const parsedRange = declaration && range(declaration[1]);
     const version = parseVersion((await json(path.join(specRoot, 'package.json'))).version);
     if (!parsedRange || !parsedRange.test(version)) failures.push('profile appliesTo is invalid or excludes this validator version');
+    else if (!parsedRange.excludesBelow([0, 6, 0])) {
+      for (const { record, rel } of allSurfaces) {
+        const feature = vocabulary06(record);
+        if (feature) {
+          failures.push(`[OF-PROFILE-VOCABULARY-FLOOR] ${rel}: ${feature} requires a profile floor of at least 0.6.0`);
+          break;
+        }
+      }
+    }
     if (text(config.profileManifest)) {
       const raw = await readFile(resolve(config.profileManifest), 'utf8');
       const lines = raw.split('\n').filter(line => line.trim());

@@ -26,9 +26,9 @@ const config = {
   level: 2, profile: 'profile.jsonld', profileManifest: 'profile-manifest.txt', baseline: 'baseline.json', apiDir: 'api', kinds: ['authorities', 'tombstones'],
   companions: { root: 'docs', dirs: { authorities: 'authority', tombstones: 'tombstone' } }, deprecated: ['deprecated'], tombstones: 'included',
 };
-async function sidecar(p = profile) {
+async function sidecar(p = profile, versionRange = '>=0.6.0, <0.7.0') {
   const bytes = await readFile(path.join(root, 'profile.jsonld'));
-  await writeFile(path.join(root, 'profile-manifest.txt'), `profile-path: /.well-known/profile.jsonld\nprofile-version: ${p.profileVersion}\nprofile-sha256: ${sha(bytes)}\nprofile-bytes: ${bytes.length}\nadopter: ${p.adopter}\nspec: obligation-first\nspec-version-range: >=0.6.0, <0.7.0\ncanonical-url: https://example.org/.well-known/profile.jsonld\n`);
+  await writeFile(path.join(root, 'profile-manifest.txt'), `profile-path: /.well-known/profile.jsonld\nprofile-version: ${p.profileVersion}\nprofile-sha256: ${sha(bytes)}\nprofile-bytes: ${bytes.length}\nadopter: ${p.adopter}\nspec: obligation-first\nspec-version-range: ${versionRange}\ncanonical-url: https://example.org/.well-known/profile.jsonld\n`);
 }
 async function reset() {
   await rm(path.join(root, 'api'), { recursive: true, force: true });
@@ -58,6 +58,29 @@ async function test(name, mutate, expected) {
 }
 try {
   await test('complete Level 2', async () => {});
+  async function setRange(value) {
+    const p = { ...profile, appliesTo: 'obligation-first ' + value };
+    await json('profile.jsonld', p);
+    await sidecar(p, value);
+  }
+  for (const value of ['>=0.5.0 <0.7.0', '>0.5.99', '<0.7.0']) {
+    const rejected = await test('Tombstone with broad range ' + value, () => setRange(value), 'OF-PROFILE-VOCABULARY-FLOOR');
+    assert.equal(rejected.failures.length, 1);
+  }
+  for (const value of ['0.6.x', '>=0.6.1 <0.7.0', '>=0.5.0 >=0.6.0', '=' + JSON.parse(await readFile(new URL('../package.json', import.meta.url))).version]) {
+    await test('compatible Tombstone range ' + value, () => setRange(value));
+  }
+  async function legacyExport(c, fields) {
+    await writeAdopterExport({ recordsByKind: { authorities: [live] }, apiDir: path.join(root, 'api'), docsDir: path.join(root, 'docs') });
+    c.kinds = ['authorities'];
+    delete c.companions.dirs.tombstones;
+    c.tombstones = { notApplicable: 'No retirements in legacy export' };
+    await json('baseline.json', createContinuityBaseline({ adopter: profile.adopter, release: 'legacy', entries: [live, legacy].map(record => ({ record })) }));
+    await json('deprecated/legacy.json', { ...legacy, ...fields });
+    await setRange('>=0.5.0 <0.7.0');
+  }
+  await test('unused Tombstone declaration does not raise floor', c => legacyExport(c, { notes: 'heardBy' }));
+  await test('provenance on deprecated surface raises floor', c => legacyExport(c, { source_locator: 'Article 1' }), 'OF-PROFILE-VOCABULARY-FLOOR');
   for (const field of ['profile', 'profileManifest', 'baseline', 'apiDir', 'kinds', 'companions', 'deprecated', 'tombstones', 'level']) {
     await test(`missing ${field}`, async c => { delete c[field]; }, field === 'kinds' ? 'kinds' : field);
   }
