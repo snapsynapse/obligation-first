@@ -51,6 +51,9 @@ for (const [name, publication, count] of owners) {
   }
   assert.equal(records.size, count);
   const edges = {};
+  for (const field of ['violationOf', 'wouldSupersede', 'supersedes', 'defeats', 'rebuts', 'undercuts', 'executableEncoding']) {
+    edges[field] = [...records.values()].reduce((n, row) => n + list(row[field]).length, 0);
+  }
   for (const [forward, back] of Object.entries({
     hasTerm: 'parent_instrument', creates: 'created_by', recognizes: 'recognized_by', imposes: 'imposed_by'
   })) {
@@ -86,6 +89,33 @@ for (const [name, publication, count] of owners) {
       await cp(join(root, path), dst, { recursive: true });
     }
     const source = await readFile(join(root, config.profileManifest), 'utf8');
+    // Change the same two logical records across all three surfaces in the disposable copy.
+    const api = join(baseDir, config.apiDir);
+    const first = { kind: 'catala', uri: 'https://example.org/a', version: '1' };
+    const second = { kind: 'catala', uri: 'https://example.org/b', version: '2' };
+    for (const [variant, value] of Object.entries({
+      single: first, distinct: [first, { ...second, kind: 'blawx' }],
+      repeated: [first, second], other: [first, second].map(ref => ({ ...ref, kind: 'other' })),
+      empty: []
+    })) {
+      for (const kind of ['terms', 'obligations']) {
+        const file = join(api, kind + '.json');
+        const aggregate = await read(file);
+        const record = aggregate[kind][0];
+        record.executableEncoding = value;
+        await writeFile(file, JSON.stringify(aggregate));
+        await writeFile(join(api, 'records', record['pub:id'] + '.json'), JSON.stringify(record));
+        await writeFile(join(baseDir, config.companions.root, new URL(record['@id']).pathname), JSON.stringify(record));
+      }
+      const result = await validateConformance(config, { baseDir, evaluationAsOf: '2026-12-21' });
+      assert.equal(result.recordCount, count);
+      console.log('encoding', variant, result.checks.map(c => c.name + '=' + c.status).join(' '), result.failures.length);
+    }
+    // Restore source records before varying only the profile.
+    for (const path of [config.apiDir, ...['terms', 'obligations'].map(k =>
+      join(config.companions.root, config.companions.dirs[k]))]) {
+      await cp(join(root, path), join(baseDir, path), { recursive: true });
+    }
     for (const variant of ['control', 'missing', 'wrong-prefix', 'omitted-list', 'empty-list', 'null-list',
       'duplicate-entry', 'missing-entity', 'unused-entity']) {
       const copy = structuredClone(profile);

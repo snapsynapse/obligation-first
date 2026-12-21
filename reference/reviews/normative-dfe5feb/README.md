@@ -67,7 +67,7 @@ Sam Rogers approved manual reconciliation on 2026-12-21. Retain automatic reject
 2. For each declaration absent from the submitted records, require evidence of where the owner publishes that type. If a required surface is missing, include it and rerun. An independently verified publication outside a narrower scope needs an explicit exclusion and cannot earn coverage in that run.
 3. Keep the review pending when evidence is insufficient. If the owner publishes no records of that type anywhere, fail the review until the profile is corrected. A planned type alone does not qualify. Never remove a published identifier to reconcile the sets.
 
-## Decision 4 pending, R16 and R20
+## Decision 4 approved, R16 and R20
 
 The [canonical location](../../../PROTOCOL.md#canonical-location-and-media-type) and [script-free discovery](../../../PROTOCOL.md#discovery) are mandatory. References from agents.json and llms.txt are recommended. The probe reads the three local static publication trees directly, derives the expected URL from the adopter origin and checks both discovery files without executing site code.
 
@@ -79,7 +79,27 @@ The [canonical location](../../../PROTOCOL.md#canonical-location-and-media-type)
 
 All three static profiles parse at the canonical path. The missing PubLedge references are a recommendation gap. These local checks leave HTTPS, response media type and served bytes open for verification against the delivered revision.
 
-Recommendation pending steward approval. During adopter implementation, add both PubLedge links through its generators. Use discovery.naming_profile alongside its other endpoint URLs because its capabilities value is an array. Include the same canonical URL in llms.txt. Regenerate outputs, check any affected integrity metadata and test both links against the generated profile. Preserve the existing SHOULD for all adopters. No new required agents.json structure or Level 2 failure is proposed.
+Sam Rogers approved this owner correction on 2026-12-21. Implementation pending. Add both PubLedge links through its generators. Use discovery.naming_profile alongside its other endpoint URLs because its capabilities value is an array. Include the same canonical URL in llms.txt. Regenerate outputs, check any affected integrity metadata and test both links against the generated profile. Preserve the existing SHOULD for all adopters. This introduces no new required agents.json structure or Level 2 failure.
+
+## Decision 5 pending, R25
+
+The [encoding rule](../../../PROTOCOL.md#executableencoding-shape) permits multiple references, one per engine. The [Term](../../../schema/term.schema.json) and [Obligation](../../../schema/obligation.schema.json) schemas accept a single object or a nonempty array. Each [reference](../../../schema/executable-encoding.schema.json) requires a kind and URI. Two different objects can name the same engine.
+
+None of the 1,240 owner records supplies executableEncoding. In a disposable PubLedge copy the probe adds synthetic references to one Term and one Requirement, updating aggregate, individual and companion records together. It restores the originals before testing profile variants. No artifact is fetched or executed.
+
+| Reference shape on each record | Observed Level 2 outcome |
+|---|---|
+| Single Catala object | All eight applicable checks pass |
+| Catala and Blawx | All eight pass |
+| Two Catala references with different URIs and versions | All eight pass |
+| Two references tagged other | All eight pass |
+| Empty array | Six shape failures across the two records and three surfaces |
+
+Recommendation for v1. Enforce one reference per engine per Term or Obligation at Level 2 and above. Automatically reject repeated named kinds within the same record, even when the URIs or versions differ. Object uniqueness alone misses this case. Keep single references and distinct engines valid. The catch-all `other` can represent different engines. For multiple such entries, require MR-NORMATIVE-GAPS evidence identifying each engine against the record and artifact URI. Reject a confirmed repeat and leave unresolved identity pending. No new engine registry or execution requirement is proposed. If approved, include paired acceptance and rejection fixtures and disclose the stricter outcome for migration.
+
+## Other relationship observations
+
+For R04–R06 and R23–R24 the scan found no top-level violationOf, wouldSupersede, defeats, rebuts or undercuts assertions. The two supersedes references are the previously reviewed [Colorado cases](../g8-f20bbf5.md#report-and-federation). They confer no child Term defeat by inference. The absence of supplied examples leaves semantic direction and source justification untested on these exports. Preserve mixed-cycle fixtures and review any asserted overrides on final inputs.
 
 ## Remaining scope
 
