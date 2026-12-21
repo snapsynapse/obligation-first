@@ -29,7 +29,8 @@
         "export-parity",
         "export-warning",
         "export-level3",
-        "export-level3-missing"
+        "export-level3-missing",
+        "export-inventory"
       ]
     },
     {
@@ -59,7 +60,9 @@
         "export-parity",
         "export-warning",
         "export-level3",
-        "export-level3-missing"
+        "export-level3-missing",
+        "export-profile-floor",
+        "export-profile-path"
       ]
     },
     {

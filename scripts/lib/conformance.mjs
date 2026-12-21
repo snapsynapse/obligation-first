@@ -132,7 +132,7 @@ export async function validateConformance(config, { baseDir = process.cwd(), spe
     if (baseline.adopter !== profile.adopter) failures.push('baseline adopter differs from profile');
     const apiDir = resolve(config.apiDir);
     const index = await json(path.join(apiDir, 'index.json'));
-    if (!object(index.files) || !sameKeys(Object.keys(index.files), config.kinds) || !object(index.counts) || !sameKeys(Object.keys(index.counts), config.kinds)) failures.push('index files/counts differ from declared kinds');
+    if (!object(index.files) || !sameKeys(Object.keys(index.files), config.kinds) || !object(index.counts) || !sameKeys(Object.keys(index.counts), config.kinds)) failures.push('[OF-INVENTORY-KINDS] index files/counts differ from declared kinds');
     if (!object(index.files)) return failures;
     const fileNames = Object.values(index.files);
     if (new Set(fileNames).size !== fileNames.length || fileNames.some(file => !text(file) || path.basename(file) !== file || file.includes('\\') || file === 'index.json' || !file.endsWith('.json'))) failures.push('aggregate filenames must be unique safe JSON basenames');
