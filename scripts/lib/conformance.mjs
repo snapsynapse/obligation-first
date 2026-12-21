@@ -8,7 +8,7 @@ import {
 } from './adopter-kit.mjs';
 import { validateJsonLdRecordsDetailed } from './jsonld-contract.mjs';
 import { validateIdentifierContinuityDetailed } from './identifier-continuity.mjs';
-import { validateNamingProfileDocument, REQUIRED_MANIFEST_KEYS } from '../validate-naming-profile.mjs';
+import { hasCanonicalProfileLocation, validateNamingProfileDocument, REQUIRED_MANIFEST_KEYS } from '../validate-naming-profile.mjs';
 import { parseKeyValueManifest } from './manifest.mjs';
 import { parseRange, parseVersion } from './version-range.mjs';
 
@@ -214,7 +214,9 @@ export async function validateConformance(config, { baseDir = process.cwd(), spe
       if (manifest['profile-version'] !== profile.profileVersion || manifest.adopter !== profile.adopter || manifest.spec !== 'obligation-first') failures.push('profile sidecar identity mismatch');
       const sideRange = range(manifest['spec-version-range']);
       if (!sideRange || sideRange.display !== parsedRange?.display) failures.push('profile sidecar version range mismatch');
-      try { const url = new URL(manifest['canonical-url']); if (url.protocol !== 'https:' || url.hostname.startsWith('www.') || url.pathname !== manifest['profile-path'] || url.origin !== new URL(profile.adopter).origin || url.search || url.hash) throw new Error(); } catch { failures.push('profile sidecar canonical-url/profile-path must identify an HTTPS path at the adopter origin'); }
+      if (!hasCanonicalProfileLocation(manifest, profile.adopter)) {
+        failures.push('[OF-PROFILE-CANONICAL-PATH] profile sidecar must declare the canonical well-known profile path and URL at the adopter origin');
+      }
     }
     return failures;
   });

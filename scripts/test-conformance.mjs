@@ -28,7 +28,7 @@ const config = {
 };
 async function sidecar(p = profile, versionRange = '>=0.6.0, <0.7.0') {
   const bytes = await readFile(path.join(root, 'profile.jsonld'));
-  await writeFile(path.join(root, 'profile-manifest.txt'), `profile-path: /.well-known/profile.jsonld\nprofile-version: ${p.profileVersion}\nprofile-sha256: ${sha(bytes)}\nprofile-bytes: ${bytes.length}\nadopter: ${p.adopter}\nspec: obligation-first\nspec-version-range: ${versionRange}\ncanonical-url: https://example.org/.well-known/profile.jsonld\n`);
+  await writeFile(path.join(root, 'profile-manifest.txt'), `profile-path: /.well-known/obligation-first-naming-profile.jsonld\nprofile-version: ${p.profileVersion}\nprofile-sha256: ${sha(bytes)}\nprofile-bytes: ${bytes.length}\nadopter: ${p.adopter}\nspec: obligation-first\nspec-version-range: ${versionRange}\ncanonical-url: https://example.org/.well-known/obligation-first-naming-profile.jsonld\n`);
 }
 async function reset() {
   await rm(path.join(root, 'api'), { recursive: true, force: true });
@@ -96,6 +96,22 @@ try {
     ['range junk', p => { p.appliesTo = 'obligation-first junk >=0.6.0 <0.7.0'; }, 'invalid'],
   ]) await test(name, async () => { const p = structuredClone(profile); change(p); await json('profile.jsonld', p); await sidecar(p); }, expected);
   await test('actual suffix differs despite valid sample', async () => { const r = structuredClone(legacy); r['@id'] = r['@id'].replace('.json', ''); await json('deprecated/legacy.json', r); }, 'actual @id does not match');
+  for (const [label, change] of [
+    ['consistent wrong locators', raw => raw.replaceAll('/.well-known/obligation-first-naming-profile.jsonld', '/elsewhere.jsonld')],
+    ['path only', raw => raw.replace('profile-path: /', 'profile-path: /other/')],
+    ['wrong origin', raw => raw.replace('canonical-url: https://example.org', 'canonical-url: https://other.org')],
+    ['query', raw => raw.trimEnd() + '?copy=1'],
+    ['normalized alias', raw => raw.replace('example.org/.well-known', 'example.org/other/../.well-known')],
+  ]) {
+    const result = await test(label, async () => {
+      const file = path.join(root, 'profile-manifest.txt');
+      await writeFile(file, change(await readFile(file, 'utf8')));
+    }, 'OF-PROFILE-CANONICAL-PATH');
+    assert.equal(result.failures.length, 1);
+  }
+  await test('sidecar omitted with rationale', c => {
+    c.profileManifest = { notApplicable: 'No sidecar published.' };
+  });
   await test('stale sidecar', async () => { await writeFile(path.join(root, 'profile.jsonld'), JSON.stringify(profile)); }, 'hash/bytes stale');
   await test('sidecar wrong identity', async () => { const f = path.join(root, 'profile-manifest.txt'); await writeFile(f, (await readFile(f, 'utf8')).replace('profile-version: 1.0.0', 'profile-version: 2.0.0')); }, 'identity mismatch');
   await test('duplicate sidecar fields', async () => { const f = path.join(root, 'profile-manifest.txt'); await writeFile(f, (await readFile(f, 'utf8')) + 'spec: obligation-first\n'); }, 'duplicate keys');
