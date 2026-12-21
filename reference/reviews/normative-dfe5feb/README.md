@@ -129,7 +129,7 @@ Four older IDs are absent from the current snapshots and predate the correspondi
 
 Sam Rogers approved this v1 requirement on 2026-12-21. Require a supplementary historical ID review under MR-NORMATIVE-GAPS before G7 acceptance. Keep existing baseline checks and immutable releases intact. Pin the owner inventories, include known publication evidence between tags, and compare all historical IDs with the candidate. Review type or identity changes against the owner evidence. For an absent ID, require an owner disposition with evidence of nonpublication, retirement or reviewed removal, including date, reason and replacement disposition as applicable. Keep unresolved cases pending. A confirmed unexplained disappearance fails review. Verify any claimed relocation separately over HTTP. This decision authorizes the review procedure only. Individual retirement treatments and changes to owner artifacts remain separate.
 
-## Decision 7 pending, PubLedge historical issuance
+## Decision 7 approved, PubLedge historical issuance
 
 The historical ID is `https://publedge.org/determination/us-ut-oaip-jia-2026-001-issuance.json`. PubLedge v0.1.3 identifies an issuance Determination and separately names its target Instrument. Source commit e605387d and generated commit 5c3baff9 on 2026-07-30 removed the unsupported issuance. At the G8 owner revision the Instrument remains a proposed, unissued template. See PubLedge CHANGELOG.md, scripts/lib/obligation-first.js, scripts/eval-obligation-first-binding.js and tests/source-admission.test.js. The historical correction date is distinct from a new review date.
 
@@ -149,7 +149,32 @@ node reference/reviews/normative-dfe5feb/publedge-removal.mjs
 
 The [checker](../../../scripts/lib/identifier-continuity.mjs) verifies a replacement target is different and active. It cannot establish that the target is a suitable successor. All four comparisons leave HTTP unverified.
 
-Recommendation pending steward approval. Record a [reviewed removal](../../../PROTOCOL.md#id-federation-and-crosswalks) with replacement_status `none` and no replaced_by. Retain the ID, former type, owner correction evidence, review date, reviewer and reason in PubLedge's supplementary history during implementation. Reserve the ID against reuse. Leave the v0.2.1 baseline and active export intact. A Tombstone could describe a retired record without asserting issuance, but would introduce a public retirement surface for a previously withdrawn assertion. The documented removal preserves the correction without reintroducing the ID into the export. Do not redirect to the draft or infer publication history from tags.
+Sam Rogers approved this disposition on 2026-12-21. Implementation pending. Record a [reviewed removal](../../../PROTOCOL.md#id-federation-and-crosswalks) with replacement_status `none` and no replaced_by. Retain the ID, former type, owner correction evidence, review date, reviewer and reason in PubLedge's supplementary history during implementation. Reserve the ID against reuse. Leave the v0.2.1 baseline and active export intact. A Tombstone could describe a retired record without asserting issuance, but would introduce a public retirement surface for a previously withdrawn assertion. The documented removal preserves the correction without reintroducing the ID into the export. Do not redirect to the draft or infer publication history from tags.
+
+## Decision 8 pending, AI Incident Law duplicate merge
+
+AI Incident Law commit fb770231c81ebeb91004a4bbdfd0f8156af25cdb (2026-07-24), CHANGELOG.md and RELEASE_NOTES-v0.3.0.md document the merger of AIEL-2026-039 into AIEL-2026-026. Both were present at v0.2.0. The owner reserves 039 against reuse in scripts/validate-data.mjs.
+
+Run the [offline merge probe](ail-merge.mjs) with the clean AI Incident Law checkout at the G8 revision and its v0.2.0 Git objects. It compares the two historical chains and the surviving chain, then builds a temporary export with three synthetic Tombstones.
+
+Literal
+```bash
+node reference/reviews/normative-dfe5feb/ail-merge.mjs
+```
+
+| Retired 039 record | Proposed 026 successor | Identity evidence in the owner records |
+|---|---|---|
+| Proceeding | Proceeding | Same docket, court, recorded date and historical source. Each links to the corresponding allegation and determination. |
+| Allegation | Allegation | Same reported citation error in the same proceeding. Both determinations decide their respective allegations. |
+| Determination | Determination | Same issuing court, historical decision date and recorded disposition. The surviving determination still decides the surviving allegation. |
+
+These are successor links. The narratives, source URLs and some qualifications differ across versions. Preserve the survivor's current qualifications without copying withdrawn assertions or inferring an issuance date from a filing date. The probe compares owner records only and does not establish legal accuracy or hosted behavior.
+
+The earlier 189-record inventory flags exactly the three missing IDs against the current 357 records. Three same-type replacements via Tombstones clear all three failures. Using the current owner baseline and profile, the temporary export with 345 active records and 15 Tombstones passes all eight applicable Level 2 checks with zero record warnings. The probe does not run the owner build or authorize publication.
+
+Recommendation pending steward approval. Preserve each original 039 URL as a deprecated Tombstone with its former type, a duplicate-merge explanation and exactly one replaced_by target of the corresponding 026 type. Keep 039 retired in the native dataset. Do not redirect, reactivate the duplicate or alter the surviving matter. Each old ID can then lead a consumer directly to its successor.
+
+During implementation, generate the notices from a reviewed owner retirement plan and preserve the frozen historical inputs. Check all surfaces, prohibit crossed or missing successors, and retain the stale-file cleanup test with a genuinely unused path. The existing test uses the old 039 determination as disposable data. Reconcile candidate counts and fingerprints separately from historical Q3 assertions and replay the federation and consumer checks before delivery.
 
 ## Remaining scope
 
