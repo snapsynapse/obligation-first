@@ -46,6 +46,16 @@ private-inputs contains exact source/input/dependency bytes, the original privat
 
 The [requirement inventory](conformance-requirements-v1.json), [fixture inventory](conformance-fixtures-v1.json) and implementation/check registry are separate. Runtime coverage requires exact check IDs and exact fixture IDs. Requirement deletion, duplicate IDs, missing fixture references and absent implemented checks fail closed. The current inventory assigns local shape/graph/JSON-LD/profile/surface/continuity checks automatically; source adequacy, Level 3 applicability and uncovered normative semantics remain explicit manual work.
 
+The current inventory adds three export rejections to the previous 65 fixtures. The table lists the owning check and exact expected error. The report compares error and warning sets separately. Standalone tests repair copies of the generated inputs and require successful validation.
+
+| Fixture | Check | Expected error |
+|---|---|---|
+| export-inventory | CF-INVENTORY | OF-INVENTORY-KINDS |
+| export-profile-floor | CF-PROFILE | OF-PROFILE-VOCABULARY-FLOOR |
+| export-profile-path | CF-PROFILE | OF-PROFILE-CANONICAL-PATH |
+
+The existing missing Level 3 review case remains separate. The report schema stays at 1.0.0. Select both new inventory digests for new requests. For historical replay retain the original verifier revision, requests and digests. See the [local implementation record](../reviews/g2-g4-86597c5/README.md#local-implementation).
+
 MR-SOURCE covers source evidence within the declared scope. MR-NORMATIVE-GAPS requires a reproducible review of remaining level requirements, manual semantics, optional exclusions and coverage gaps; the local automatic inventory is not a claim of exhaustive normative coverage. MR-LEVEL3 is additionally required when Level 3 is requested. V1 G1-G8 remain individually required, and no source substitution or merely declared review makes missing adopter execution complete.
 
 The registered fixture worker exercises positive/negative graph pairs and full-export variants for shape, graph, actual naming, JSON-LD, representation parity, advisory warnings and Level 3. A negative case succeeds only for its exact expected error/warning set. Unrelated errors and missing expected codes fail the fixture. The fixed graph-pair evidence date is recorded separately from the requested corpus evaluation date.

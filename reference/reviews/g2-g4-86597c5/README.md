@@ -2,6 +2,8 @@
 
 Scope is Obligation-First version 0.6.9, clean source 86597c59484d6e547bf072ec967ba34e85a38c63. Assessment only. No v1 candidate, adopter compliance finding, source acceptance or legal attestation. All source line references below use this commit.
 
+The ledger below describes the baseline. See [local implementation](#local-implementation) for subsequent changes.
+
 ## What the report measures
 
 The [December 14 run](../v1-local-2026-12-14/coverage.json) was deliberately blocked on MR-SOURCE and MR-NORMATIVE-GAPS at 0.6.8. Its 17 distinct requirement IDs include pending and inapplicable outcomes. The other nine inventory entries are MR-LEVEL3 and G1 through G8. Neither fraction measures pass rate. See [counting logic](../../../scripts/lib/conformance-report.mjs#L274) and [profile requirements](../../contracts/conformance-requirements-v1.json).
@@ -54,7 +56,7 @@ Rows follow the [original matrix](../v1-g2-g4-g8-2026-12-09/matrix.md). Line num
 
 ## Reproduction and limits
 
-Run from the clean assessment revision with the locked dependencies installed. The [probe](probe.py) uses only the setup portion of the existing synthetic fixture, with the validator unchanged. Python 3.15.3 and Node 26.15.1. It creates and removes temporary data. No owner inputs or network calls.
+Run this historical probe from clean commit `2dca165` (assessment files plus the unchanged 86597c5 implementation) with the locked dependencies installed. The [probe](probe.py) uses only the setup portion of the existing synthetic fixture, with the validator unchanged. Python 3.15.3 and Node 26.15.1. It creates and removes temporary data. No owner inputs or network calls.
 Literal
 ```bash
 python3 reference/reviews/g2-g4-86597c5/probe.py
@@ -70,7 +72,7 @@ Engineering estimate for one contributor, excluding owner response time and publ
 - R33/R34. One to two days to map the separate invocation suite into report evidence or document the distinction, add targeted negative cases and verify coverage. Preserve older report replay. A new format or compatibility change needs its own review.
 - Remaining manual work depends on owner inventory size. First reconcile the separate source and normative reviews against the selected inputs. For v1 bind G1 onboarding, G2 report, G3 routes and offline behavior, G4 coverage, G5 exchange and alignment, G6 guide, G7 owner results and G8 stability to final source. Recreate the report after input changes. No automatic human approval.
 
-## Steward decisions (checked means approved for v1, implementation pending)
+## Steward decisions approved for v1
 
 - [x] Reject a profile range that admits pre-0.6 versions when the export demonstrably uses v0.6-only vocabulary. ✅ 2026-12-21
 - [x] Require supplied profile sidecars to declare the protocol’s canonical well-known path. ✅ 2026-12-21
@@ -85,3 +87,18 @@ Sam approved three additional report cases. Retain the existing missing Level 3 
 | Supplied sidecar points to a noncanonical profile path | CF-PROFILE for the published path | Keep the URL and path mutually consistent and the profile digest valid. Restore both locators to the canonical path. |
 
 Each repair must clear the targeted failure. Preserve legitimate legacy exports, narrower compatible ranges, arbitrary local filenames and optional sidecars. Hosted verification remains separate.
+
+## Local implementation
+
+Local commits 7aae8d5 (R18), 22b8e5c (R16/R19) and 18fe61c (R33/R34) implement the decisions above. See the [invocation rules](../../conformance-invocation.md) and [report diagnostics](../../contracts/conformance-report-v1.md). These stricter checks target v1 preparation. Before release, assess existing adopters and document any conformance break and migration under the versioning policy. No patch release is implied.
+
+The suite at 18fe61c passed 72 invocation cases plus CLI checks, the 84-row synthetic development proof and 62 report controls. All three rejection cases produced only the intended errors and the repaired copies passed. Both the old and new registries validated. Removing just the new cases and their bindings reproduced the previous inventory content. The original 65 fixture definitions remain intact. No historical owner bundle was rerun.
+
+| Input | SHA-256 |
+|---|---|
+| conformance-requirements-v1.json | `2a1b7dbbee85926135d8780e5922b5c31cbd7082493187d82ceef4d2f97f2723` |
+| conformance-fixtures-v1.json | `81dd59b53a764a1f29d1c80525190c014194cf6b78f430ff1ceaf0627743cb8f` |
+
+At clean 18fe61c the [integrated guide replay](../v1-local-2026-12-14/g6/README.md#v069-integration) passed with the pinned verifier, file comparisons and static import checks. The [exchange replay](../../legalruleml-exchange/README.md) used the five pinned schemas. Only the recorded Node version changed from 26.15.0 to 26.15.1. Neither check substitutes for final candidate evidence.
+
+For the final report, bind MR-SOURCE to the owners' cited passages and qualifications. Bind MR-NORMATIVE-GAPS to the final specification, independent owner inventories, exclusions, historical IDs and hosted observations. Include MR-LEVEL3 when claiming that level. Run all three owner candidates and G1 through G8 on the selected source. The local synthetic checks grant no conformance level.
