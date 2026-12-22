@@ -21,7 +21,7 @@ const legacy = { ...authority('legacy'), deprecated: true };
 const tombstone = { '@context': OF_CONTEXT, '@type': 'of:Tombstone', '@id': 'https://example.org/authority/retired.json', deprecated: true, former_type: 'of:Authority' };
 const profile = {
   '@context': OF_CONTEXT, '@type': 'of:NamingProfile', profileVersion: '1.0.0', appliesTo: 'obligation-first >=0.6.0 <0.7.0', adopter: 'https://example.org/',
-  entities: Object.fromEntries(['Authority', 'Tombstone'].map(type => [type, { 'void:uriSpace': 'https://example.org/authority/', 'void:uriRegexPattern': '^https://example\\.org/authority/[a-z0-9-]+\\.json$', uriTemplate: 'https://example.org/authority/{slug}.json', ...(type === 'Authority' ? { crosswalks: ['sameAs'] } : {}) }])),
+  entities: Object.fromEntries(['Authority', 'Tombstone'].map(type => [type, { 'void:uriSpace': 'https://example.org/authority/', 'void:uriRegexPattern': '^https://example\\.org/authority/[a-z0-9-]+\\.json$', uriTemplate: 'https://example.org/authority/{slug}.json', ...(type === 'Authority' ? { crosswalks: ['sameAs'] } : { crosswalks: [] }) }])),
 };
 const config = {
   level: 2, profile: 'profile.jsonld', profileManifest: 'profile-manifest.txt', baseline: 'baseline.json', apiDir: 'api', kinds: ['authorities', 'tombstones'],
@@ -131,6 +131,14 @@ try {
   await test('empty explicit rationale', async c => { c.companions = { notApplicable: ' ' }; }, 'companions');
   await test('invalid entity', async () => { const p = structuredClone(profile); delete p.entities.Authority; await json('profile.jsonld', p); await sidecar(p); }, 'undeclared minted entity');
   for (const [name, change, expected] of [
+    ['missing template', p => { delete p.entities.Authority.uriTemplate; }, 'missing uriTemplate'],
+    ['empty supplied template', p => { p.entities.Tombstone.uriTemplate = ''; }, 'uriTemplate'],
+    ['Tombstone template optional', p => { delete p.entities.Tombstone.uriTemplate; }, null],
+    ['empty crosswalks', p => { p.entities.Authority.crosswalks = []; }, null],
+    ['missing crosswalks', p => { delete p.entities.Authority.crosswalks; }, 'crosswalks'],
+    ['missing Tombstone crosswalks', p => { delete p.entities.Tombstone.crosswalks; }, 'crosswalks'],
+    ['duplicate crosswalks', p => { p.entities.Authority.crosswalks = ['sameAs', 'sameAs']; }, 'crosswalks'],
+    ['null crosswalks', p => { p.entities.Authority.crosswalks = null; }, 'crosswalks'],
     ['bad regex', p => { p.entities.Authority['void:uriRegexPattern'] = '['; }, 'does not compile'],
     ['unanchored', p => { p.entities.Authority['void:uriRegexPattern'] = 'https://example'; }, 'must anchor'],
     ['wrong template namespace', p => { p.entities.Authority.uriTemplate = 'https://other.org/{slug}'; }, 'uriTemplate must start'],

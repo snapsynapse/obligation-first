@@ -57,6 +57,8 @@ function escapeRegex(s) {
 function checkEntityPatterns(profile, file, failures) {
   for (const [entity, ep] of Object.entries(profile.entities || {})) {
     const pattern = ep["void:uriRegexPattern"];
+    if (!Object.hasOwn(ep, "crosswalks")) failures.push(`${file}: ${entity}: crosswalks must be declared, even when empty`);
+    if (!Object.hasOwn(ep, "uriTemplate") && entity !== "Tombstone") failures.push(`${file}: ${entity}: missing uriTemplate`);
     const space = ep["void:uriSpace"];
     let re;
     try {
@@ -76,7 +78,7 @@ function checkEntityPatterns(profile, file, failures) {
       );
     }
     const template = ep.uriTemplate;
-    if (template) {
+    if (template !== undefined) {
       if (space && !template.startsWith(space)) {
         failures.push(`${file}: ${entity}: uriTemplate must start with void:uriSpace (${space})`);
       }

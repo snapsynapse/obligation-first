@@ -31,7 +31,7 @@ export async function fixtureResults(directory, { specRoot, evaluationAsOf }) {
     }
     await writeAdopterExport({ recordsByKind, apiDir: path.join(base, 'api'), docsDir: path.join(base, 'docs'), generated: `${evaluationAsOf}T00:00:00Z` });
     if (variant === 'export-parity') await save('api/records/a.json', { ...record, notes: 'Altered individual copy' });
-    const profile = { '@context': OF_CONTEXT, '@type': 'of:NamingProfile', profileVersion: '1.0.0', appliesTo, adopter: 'https://example.org/', entities: { Authority: { 'void:uriSpace': 'https://example.org/authority/', 'void:uriRegexPattern': '^https://example\\.org/authority/[a-z]+\\.json$', uriTemplate: 'https://example.org/authority/{slug}.json' } } };
+    const profile = { '@context': OF_CONTEXT, '@type': 'of:NamingProfile', profileVersion: '1.0.0', appliesTo, adopter: 'https://example.org/', entities: { Authority: { 'void:uriSpace': 'https://example.org/authority/', 'void:uriRegexPattern': '^https://example\\.org/authority/[a-z]+\\.json$', uriTemplate: 'https://example.org/authority/{slug}.json', crosswalks: [] } } };
     // The descriptive rule accepts sample-slug as required by the shared helper.
     profile.entities.Authority['void:uriRegexPattern'] = '^https://example\\.org/authority/[a-z-]+\\.json$';
     if (recordsByKind.tombstones) {
