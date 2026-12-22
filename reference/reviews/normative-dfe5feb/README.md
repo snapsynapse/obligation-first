@@ -228,7 +228,7 @@ Sam Rogers approved this v1 requirement and the 11 owner corrections on 2026-12-
 
 Implementation pending. Add regression cases for subtype routing, incorrect prior types, unknown types and misplaced companions. Require the supplementary historical review to compare exact predecessor types when the ordinary baseline already contains a Tombstone. Keep the existing strict active-to-Tombstone comparison. Rerun owner checks, surface parity and federation before accepting the correction.
 
-## Decision 11 pending, replacement links across baseline states
+## Decision 11 approved, replacement links across baseline states
 
 The [continuity checker](../../../scripts/lib/identifier-continuity.mjs) validates Tombstone replacement targets in the active-to-retired transition. It skips the target check for IDs already retired in the baseline and never visits current IDs outside that baseline. A previously valid link can therefore break on a subsequent release without a continuity failure.
 
@@ -249,10 +249,33 @@ node reference/reviews/normative-dfe5feb/replacement-targets.mjs
 
 All 14 links from the 17 EveryAILaw notices resolve to different, non-Tombstone records. This includes the split of the composite EU authority into two targets. AI Incident Law has 12 notices without replacements at the pinned revision. PubLedge has no notices. Decision 8's three new notices remain implementation work.
 
-Recommendation pending steward approval. At Level 2 and above, check every supplied Tombstone replacement against the current logical inventory once, independently of baseline membership. Reject self, missing and Tombstone targets using OF-CONTINUITY-INVALID-REPLACEMENT. A single invalid target fails the list. Keep replacement optional and support multiple valid successors. Preserve existing active-to-retired former-type checks and reviewed-removal rules. Retain owner review of successor suitability, including valid changes of entity type. A successful lookup cannot establish equivalence or live HTTP behavior.
+Sam Rogers approved this v1 requirement on 2026-12-21. At Level 2 and above, check every supplied Tombstone replacement against the current logical inventory once, independently of baseline membership. Reject self, missing and Tombstone targets using OF-CONTINUITY-INVALID-REPLACEMENT. A single invalid target fails the list. Keep replacement optional and support multiple valid successors. Preserve existing active-to-retired former-type checks and reviewed-removal rules. Retain owner review of successor suitability, including valid changes of entity type. A successful lookup cannot establish equivalence or live HTTP behavior.
 
-If approved, add positive and negative cases for each baseline state, avoid duplicate diagnostics and disclose the stricter validation in v1 migration guidance. Check links again whenever a successor retires.
+Implementation pending. Add positive and negative cases for each baseline state, avoid duplicate diagnostics and disclose the stricter validation in v1 migration guidance. Check links again whenever a successor retires.
+
+## Independent surface comparison, R15 and R27
+
+Run the [inventory probe](surfaces.py) with clean sibling checkouts at the G8 revisions. It scans tracked JSON and JSON-LD under the local publication roots without using the invocation or index to select records. It compares top-level OF records and direct array entries with OF types and IDs, checks companion paths and rejects duplicate IDs within a surface.
+
+Literal
+```bash
+python3 reference/reviews/normative-dfe5feb/surfaces.py
+```
+
+The 18 aggregate files contain 1,240 records. All match the individual and companion representations, including 29 Tombstones. No separate deprecated corpus appeared within this scan. It cannot establish completeness of untracked, nested, dynamically served or differently encoded data. Reconcile generator paths, exclusions and deployment evidence on the final candidate.
+
+## Decision 12 pending, R04 and R32
+
+The [earlier decision](../v1-g2-g4-g8-2026-12-09/dispositions.md) approved documentation-only deprecation of violationOf for new authoring. It preserved legacy acceptance and left the effective version open. Compare the following files at v0.6.8 (10810e7), v0.6.9 (5ef9a0f) and the assessment base (2c276cf).
+
+- [PROTOCOL.md](../../../PROTOCOL.md#core-relations) still says the next release candidate. The [deprecation record](../../deprecations.md) still describes a local v0.6.8 draft.
+- The [changelog](../../../CHANGELOG.md) mentions deprecation guidance under v0.6.8 without naming this field. Historical entries describe earlier usage.
+- The [Obligation schema](../../../schema/obligation.schema.json) retains the iriSet reference at `$defs.BaseObligation.properties.violationOf` without a description. The [v1 notice rule](../../../PROTOCOL.md#deprecation) calls for the changelog, schema description and deprecation record.
+
+The independent scan found no literal violationOf field on any of the 1,240 records. That says nothing about aliases or outside users. The [legacy regression](../../../scripts/test-legacy-directional-boundaries.mjs) preserves acceptance without inferring local target or inverse semantics.
+
+Recommendation pending steward approval. Use v1.0 as the explicit effective version for new-authoring deprecation. During candidate preparation, synchronize the protocol, named changelog entry, schema description and published mirror, and deprecation record. For new Reparations use triggers_on_violation_of pointing to the primary Obligation. Preserve the legacy field, context, IRI, validation behavior and existing data throughout v1.x. Add notice and compatibility checks. No automatic conversion, inferred inverse, warning, rejection or historical release edit. Removal would need a separate v2 decision.
 
 ## Remaining scope
 
-Continue through the [coverage ledger](../g2-g4-86597c5/README.md#review-ledger), including remaining relationship semantics, historical continuity, independent producer inventories and exclusions, deprecations, and candidate evidence. Keep source adequacy in MR-SOURCE and Level 3 applicability in conditional MR-LEVEL3. Recheck hosted claims only against the appropriate published revisions.
+Decision 12 is the last identified policy question in this development assessment. After disposition, consolidate the implementation scope and verification plan. The [coverage ledger](../g2-g4-86597c5/README.md#review-ledger) still requires candidate-bound evidence, including source and normative review, final inventories and exclusions, historical dispositions, owner execution, release comparison and independent hosted checks where applicable. Keep source adequacy in MR-SOURCE and Level 3 applicability in conditional MR-LEVEL3. This review does not complete MR-NORMATIVE-GAPS for a release.
