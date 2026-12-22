@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   OBLIGATION_TYPES, obligationFirstType, recordTypes,
-  loadRecordDir, loadSchemas, validateRecordShapes, validateRecordGraph, validateAdopterExport,
+  loadRecordDir, loadSchemas, validateRecordShapes, validateRecordGraphDetailed, validateAdopterExport,
 } from './adopter-kit.mjs';
 import { validateJsonLdRecordsDetailed } from './jsonld-contract.mjs';
 import { validateIdentifierContinuityDetailed } from './identifier-continuity.mjs';
@@ -12,6 +12,26 @@ import { hasCanonicalProfileLocation, validateNamingProfileDocument, REQUIRED_MA
 import { parseKeyValueManifest } from './manifest.mjs';
 import { parseRange, parseVersion } from './version-range.mjs';
 import { checkLayout, mappedParity, separateCategoryIndex } from './conformance-layout.mjs';
+
+// Applies to composed Level 2/3 checks, including the registered graph pairs.
+export function levelGraphDiagnostics(entries, options) {
+  const failures = validateRecordGraphDetailed(entries, options);
+  for (const { record, rel } of entries) {
+    const type = obligationFirstType(record);
+    if (type !== 'of:Term' && !OBLIGATION_TYPES.has(type)) continue;
+    const engines = new Set();
+    for (const encoding of [record.executableEncoding].flat()) {
+      const kind = encoding?.kind;
+      if (!kind || kind === 'other') continue;
+      if (engines.has(kind)) failures.push({
+        code: 'OF-GRAPH-DUPLICATE-ENGINE', rel, field: 'executableEncoding',
+        message: `${rel}: executableEncoding repeats engine ${kind}`,
+      });
+      engines.add(kind);
+    }
+  }
+  return failures;
+}
 
 const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
 export const CONFORMANCE_CHECKS = Object.freeze([
@@ -248,7 +268,7 @@ export async function validateConformance(config, { baseDir = process.cwd(), spe
   });
   const schemas = await loadSchemas(path.join(specRoot, 'schema'));
   await run('shape', async () => validateRecordShapes(allSurfaces, schemas).map(item => `${item.entry.rel}: ${item.message} ${JSON.stringify(item.errors)}`));
-  await run('graph', async () => validateRecordGraph(entries, { asOf: evaluationAsOf }));
+  await run('graph', async () => levelGraphDiagnostics(entries, { asOf: evaluationAsOf }).map(item => `[${item.code}] ${item.message}`));
   await run('jsonld', async () => {
     const output = await validateJsonLdRecordsDetailed(allSurfaces, { contextDocument: await json(path.join(specRoot, 'schema/context.jsonld')) });
     const seen = new Set();

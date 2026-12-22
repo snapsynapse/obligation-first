@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { OF_CONTEXT, writeAdopterExport } from './lib/adopter-kit.mjs';
 import { createContinuityBaseline } from './lib/identifier-continuity.mjs';
-import { validateConformance, CONFORMANCE_CHECKS, recordReviewDigest } from './lib/conformance.mjs';
+import { levelGraphDiagnostics, validateConformance, CONFORMANCE_CHECKS, recordReviewDigest } from './lib/conformance.mjs';
 import { separateCategoryIndex } from './lib/conformance-layout.mjs';
 
 const sha = value => createHash('sha256').update(value).digest('hex');
@@ -58,6 +58,17 @@ async function test(name, mutate, expected) {
   return result;
 }
 try {
+  for (const type of ['Term', 'Obligation', 'Requirement', 'Restriction', 'Permission', 'Reparation']) {
+    const first = { kind: 'catala', uri: 'https://example.org/a', version: '1' };
+    const row = (slug, refs) => ({ rel: slug, record: { '@id': 'https://example.org/' + slug,
+      '@type': 'of:' + type, executableEncoding: refs } });
+    for (const kind of ['catala', 'blawx', 'other']) {
+      const pair = [kind === 'other' ? { ...first, kind } : first, { kind, uri: 'https://example.org/b', version: '2' }];
+      const errors = levelGraphDiagnostics([row('first', first), row('pair', pair)])
+        .filter(item => item.code === 'OF-GRAPH-DUPLICATE-ENGINE');
+      assert.deepEqual(errors.map(item => item.rel), kind === 'catala' ? ['pair'] : []);
+    }
+  }
   await test('complete Level 2', async () => {});
   async function mapped(c) {
     c.layout = { individual: 'kind-stem', tombstones: 'former-type' };

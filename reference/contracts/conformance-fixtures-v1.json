@@ -171,6 +171,22 @@
       "evaluation_as_of": "2026-12-09"
     },
     {
+      "id": "graph/OF-GRAPH-DUPLICATE-ENGINE/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-DUPLICATE-ENGINE/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-DUPLICATE-ENGINE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
       "id": "graph/OF-GRAPH-MISSING-ID/positive",
       "implementation": "graph-pairs",
       "expected_errors": [],

@@ -1,8 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { OF_CONTEXT, writeAdopterExport, validateRecordGraphDetailed } from './adopter-kit.mjs';
+import { OF_CONTEXT, writeAdopterExport } from './adopter-kit.mjs';
 import { createContinuityBaseline } from './identifier-continuity.mjs';
-import { validateConformance, recordReviewDigest } from './conformance.mjs';
+import { validateConformance, levelGraphDiagnostics, recordReviewDigest } from './conformance.mjs';
 import { sha256, filesUnder, readBounded } from './conformance-report-io.mjs';
 import { GRAPH_RULE_MUTATIONS } from '../../tests/fixtures/graph-rule-mutations.mjs';
 export const EXPORT_VARIANTS = ['export-valid','export-shape','export-graph','export-naming','export-jsonld','export-parity','export-warning','export-level3','export-level3-missing',
@@ -73,9 +73,15 @@ export async function fixtureResults(directory, { specRoot, evaluationAsOf }) {
     }
     outcomes.push({ id: variant, evaluation_as_of: evaluationAsOf, actual_errors: unique(result.checks.flatMap(check => check.failures.map(message => diagnosticCode(message, check.name)))), actual_warnings: unique(result.warnings.map(item => item.code)) });
   }
-  for (const fixture of GRAPH_RULE_MUTATIONS) for (const polarity of ['positive','negative']) {
+  const enginePair = kind => [{ rel: 'term.json', record: {
+    '@type': 'of:Term', '@id': 'https://example.org/term', executableEncoding: [
+      { kind: 'catala', uri: 'https://example.org/a' }, { kind, uri: 'https://example.org/b' }
+    ]
+  } }];
+  const duplicateEngine = { code: 'OF-GRAPH-DUPLICATE-ENGINE', valid: enginePair('blawx'), invalid: enginePair('catala') };
+  for (const fixture of [...GRAPH_RULE_MUTATIONS, duplicateEngine]) for (const polarity of ['positive','negative']) {
     const entries = structuredClone(polarity === 'positive' ? fixture.valid : fixture.invalid), before = JSON.stringify(entries);
-    const errors = validateRecordGraphDetailed(entries, { asOf: '2026-12-09' }).map(item => item.code);
+    const errors = levelGraphDiagnostics(entries, { asOf: '2026-12-09' }).map(item => item.code);
     if (JSON.stringify(entries) !== before) throw new Error('FIXTURE_INPUT_CHANGED');
     const file = `graph-${fixture.code}-${polarity}.json`; await writeFile(path.join(directory, file), before, { mode: 0o600 });
     generated.push({ path: file, sha256: sha256(before) });
