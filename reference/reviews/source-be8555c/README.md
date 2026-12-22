@@ -85,14 +85,26 @@ Sam Rogers approved this standard on 2026-12-21. Allow a generic record to satis
 
 For example, a reviewer may confirm that a provision addresses a provider's reporting conduct under specified conditions while leaving the force of that provision unresolved. Keep that qualification visible. A topic label alone cannot establish a concrete position. If a summary adds an unsupported “must”, hold that assertion even when the type is generic. A generic record alone supplies no basis for counting mandatory duties. No blanket acceptance or reclassification of the 265 records follows.
 
-## Decision 6 pending, category links and distinct duties
+## Decision 6 approved, category links and distinct duties
 
 The [category layer](../../../PROTOCOL.md#the-category-layer) separates a general topic from a concrete position. In the pinned EveryAILaw export, 273 records use isCategorizedBy across 266 source Terms. Of these Terms, 260 appear once, five appear twice and one appears three times. The six shared Terms account for 13 records. Within each group the category links differ and all other fields match after excluding identifiers, titles, category links and category metadata as listed in inventory.py.
 
 For example, the Rhode Island healthcare notice and review Term appears under Transparency & Disclosure and Human Oversight. Both records carry the same content. A reviewer should identify the passage supporting notification and separately check what supports oversight. One passage can support both. Neither the two titles nor the shared Term settles the number of distinct duties.
 
-Recommendation pending steward approval. Require a source-grounded reason for each category relationship. Review the underlying actor, conduct and conditions separately from the topic, reusing evidence under decision 1. A concept anchor can show topical relevance without asserting a specific statutory duty. Count distinct duties only when the source supports distinguishing them. Otherwise report records, Terms or category links with their units explicit. Preserve existing identifiers. Do not automatically split or combine records based on matching content or a common Term.
+Sam Rogers approved this standard on 2026-12-21. Require a source-grounded reason for each category relationship. Review the underlying actor, conduct and conditions separately from the topic, reusing evidence under decision 1. A concept anchor can show topical relevance without asserting a specific statutory duty. Count distinct duties only when the source supports distinguishing them. Otherwise report records, Terms or category links with their units explicit. Preserve existing identifiers. Do not automatically split or combine records based on matching content or a common Term.
+
+## Decision 7 pending, exact wording and the source being quoted
+
+The [source interface](../../../PROTOCOL.md#authority-and-source-interface) reserves Term.text for exact wording and Term.summary for editorial descriptions. Of 293 pinned Terms, 277 from EveryAILaw and 15 from PubLedge supply summary alone. One PubLedge Term supplies text alone. AI Incident Law exports no Terms. Its 71 Allegation.text fields belong to a separate schema and are outside this Term decision.
+
+The PubLedge first-session disclosure Term carries draft status. Its text matches the complete quoted field on line 33 of data/examples/instruments/us-ut-oaip-jia-2026-001.md at the pinned revision. The proposed 30-minute reminder is attributed to the unissued template. A reference to Utah legislation in the heading does not make the proposal a statutory quotation.
+
+The cited page in the pinned docs tree identifies the unissued draft but the probe found no contiguous match for the full wording in HTML character data after collapsing whitespace. This is a local comparison only. A reader following the page citation alone cannot readily reproduce the match.
+
+Recommendation pending steward approval. Review Term.text against the identified version and passage of the instrument being quoted, including an original draft when clearly attributed. Require a reproducible locator for that exact wording. Preserve the distinction between proposal and enactment. Place paraphrases and synthesized descriptions in summary and check them against the source for material qualifications. A reviewer should be able to trace the subject, action, force, conditions and exceptions without inferring missing context.
+
+For the PubLedge example, retain the draft wording as text if the owner makes the exact passage traceable through a stable reference to the original or reproduces it on the cited page. Otherwise use summary for the description. Leave this disposition open for owner review. No statutory interpretation, live-page verification or export change follows from the probe.
 
 ## Remaining review
 
-After the category decision, continue through exact text versus summary, role and source qualifications, historical notices and the owner's unresolved or conflicting evidence. Separate missing support for a positive assertion from an explicitly unknown underlying fact. Reassess the complete candidate inventory before any supported outcome.
+After the Term wording decision, continue through role and source qualifications, historical notices and the owner's unresolved or conflicting evidence. Separate missing support for a positive assertion from an explicitly unknown underlying fact. Reassess the complete candidate inventory before any supported outcome.
