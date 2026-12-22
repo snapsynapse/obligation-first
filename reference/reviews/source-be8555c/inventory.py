@@ -1,0 +1,70 @@
+"""Offline MR-SOURCE triage. Reads pinned Git objects and prints counts only."""
+import hashlib
+import json
+import subprocess
+from collections import Counter
+from pathlib import Path
+
+owners = [
+    ("every-ai-law", "docs/", "c81a3b62ff619077700f13fa92dd7d24b1958212", 753),
+    ("publedge", "docs/", "e07a0713937e00da7b6ac7b1866424fd37f4467f", 130),
+    ("ai-incident-law", "", "ab9e81a184167f477ac93bb6d87d184563aeedb1", 360),
+]
+
+
+def inventory(owner, prefix, revision, expected):
+    root = Path(__file__).resolve().parents[4] / owner
+
+    def read(path):
+        return subprocess.check_output(["git", "-C", root, "show", revision + ":" + path])
+
+    api = prefix + "api/v1/of/"
+    index = json.loads(read(api + "index.json"))
+    rows = []
+    for kind, file in index["files"].items():
+        group = json.loads(read(api + file))[kind]
+        assert len(group) == index["counts"][kind]
+        rows.extend(group)
+    assert len(rows) == len({r["@id"] for r in rows}) == expected
+    active = [r for r in rows if r["@type"] != "of:Tombstone"]
+    legacy = [r for r in active if r.get("admission_status") == "legacy-unreviewed"]
+    reviewed = [r for r in active if r.get("admission_status") == "source-consistency-reviewed-changes"]
+    assert len(active) == len(legacy) + len(reviewed)
+    sources = Counter(r["source"] for r in active if r.get("source"))
+    missing = Counter(str(r["@type"]) for r in active if not r.get("source"))
+    print(owner, "active", len(active), "retired", len(rows) - len(active),
+          "reviewed changes", len(reviewed), "legacy", len(legacy),
+          "legacy with verified", sum(bool(r.get("verified")) for r in legacy))
+    print("source values", len(sources), "shared", sum(n > 1 for n in sources.values()),
+          "max records per value", max(sources.values()), "missing", dict(missing))
+    authorities = [r for r in active if r["@type"] == "of:Authority"]
+    print("authorities", len(authorities), "jurisdiction", sum(bool(r.get("jurisdiction")) for r in authorities),
+          "basis", sum(bool(r.get("authority_basis")) for r in authorities))
+    if owner != "every-ai-law":
+        return
+
+    # Trace one field to a retained passage. No interpretation or source renewal.
+    native = "data/instruments/utah-sb149.md"
+    packet = json.loads(read("data/admission/receipts.json"))["records"][native]
+    unit = packet["units"]["section:Mental Health Chatbot Safety Policy/property:Deontic"]
+    assert unit["candidate_content"] == "permission"
+    evidence, = unit["evidence"]
+    source = packet["evidence"][evidence]
+    raw = read(source["path"])
+    assert hashlib.sha256(raw).hexdigest() == source["sha256"]
+    assert source["excerpt"] and source["excerpt"] in raw.decode()
+    linked = [r for r in active if r.get("eal:source_review_receipt_sha256") == packet["review"]["packet_sha256"]]
+    scoped = [r for r in linked if r["@id"].startswith("https://everyailaw.com/obligation/utah-sb149-chatbot-safety-policy-")]
+    assert len(scoped) == 3
+    for row in scoped:
+        assert row["@type"] == "of:Permission"
+        assert row["eal:source_review_record"] == native
+        assert row["eal:source_record_sha256"] == packet["record_sha256"]
+        assert row["source_review_unresolved"] == packet["unresolved"]
+        assert any(item["sha256"] == source["sha256"] for item in row["eal:source_review_evidence"])
+    print("Utah packet", len(linked), "selected projections", len(scoped),
+          "review actor", packet["review"]["actor_type"], "retained excerpt matched")
+
+
+for args in owners:
+    inventory(*args)
