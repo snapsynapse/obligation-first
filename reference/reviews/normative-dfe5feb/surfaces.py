@@ -18,7 +18,7 @@ def is_record(obj):
     return any(t.startswith("of:") for t in ([types] if isinstance(types, str) else types))
 
 
-for name, public, revision, expected in owners:
+def scan(name, public, revision, expected):
     root = Path(__file__).resolve().parents[4] / name
     def git(*args):
         return subprocess.check_output(["git", "-C", root, *args]).decode()
@@ -53,3 +53,9 @@ for name, public, revision, expected in owners:
     assert len(groups["individual"]) == expected
     print(name, sorted(files), {k: len(v) for k, v in groups.items()})
     print("literal violationOf keys on records:", sum("violationOf" in r for r in groups["individual"].values()))
+    return groups["individual"]
+
+
+if __name__ == "__main__":
+    for owner in owners:
+        scan(*owner)

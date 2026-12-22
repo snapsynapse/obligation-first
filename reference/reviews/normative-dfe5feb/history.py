@@ -81,8 +81,11 @@ def review(owner, head, prefix):
           "only in current", len(current.keys() - historical.keys()))
     for identifier in sorted(historical.keys() - current.keys()):
         print("absent", identifier, historical[identifier])
-    print("lost or reactivated Tombstones", sorted(k for k in retired if current.get(k) != "of:Tombstone"))
+    lost = sorted(k for k in retired if current.get(k) != "of:Tombstone")
+    print("lost or reactivated Tombstones", lost)
+    return set(historical) - current.keys(), lost
 
 
-for name, (commit, publication) in OWNERS.items():
-    review(name, commit, publication)
+if __name__ == "__main__":
+    for name, (commit, publication) in OWNERS.items():
+        review(name, commit, publication)

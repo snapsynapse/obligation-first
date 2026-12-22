@@ -2,6 +2,8 @@
 
 Opened 2026-12-21 against Obligation-First dfe5febe75bc32ebae075cd7ef9337634728b73c, version 0.6.9. This is a partial review against the [G4 coverage requirement](../../v1-acceptance-contract.md) and [manual report contract](../../contracts/conformance-report-v1.md). No manual outcome is awarded. Bind a fresh review to the eventual candidate.
 
+See the [phase 1–3 results and draft migration notes](implementation.md) for subsequent local implementation. The observations and pending actions below describe the assessment inputs.
+
 ## Reproduction
 
 Use the three sibling checkouts at the [G8 replay revisions](../g8-f20bbf5.md#local-replay-on-2026-12-21) and the review checkout with locked dependencies. Run from the Obligation-First root.
@@ -278,4 +280,4 @@ Sam Rogers approved the effective version on 2026-12-21. Implementation pending 
 
 ## Remaining scope
 
-All twelve development decisions are approved. The [implementation and verification plan](plan.md) is proposed for separate execution. The [coverage ledger](../g2-g4-86597c5/README.md#review-ledger) still requires candidate-bound evidence, including source and normative review, final inventories and exclusions, historical dispositions, owner execution, release comparison and independent hosted checks where applicable. Keep source adequacy in MR-SOURCE and Level 3 applicability in conditional MR-LEVEL3. This review does not complete MR-NORMATIVE-GAPS for a release.
+All twelve development decisions are approved. The [plan](plan.md) separates local development from the remaining phase 4 candidate work. The [coverage ledger](../g2-g4-86597c5/README.md#review-ledger) still requires candidate-bound evidence, including source and normative review, final inventories and exclusions, historical dispositions, owner execution, release comparison and independent hosted checks where applicable. Keep source adequacy in MR-SOURCE and Level 3 applicability in conditional MR-LEVEL3. This review does not complete MR-NORMATIVE-GAPS for a release.
