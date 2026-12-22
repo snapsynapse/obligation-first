@@ -93,7 +93,7 @@ For example, the Rhode Island healthcare notice and review Term appears under Tr
 
 Sam Rogers approved this standard on 2026-12-21. Require a source-grounded reason for each category relationship. Review the underlying actor, conduct and conditions separately from the topic, reusing evidence under decision 1. A concept anchor can show topical relevance without asserting a specific statutory duty. Count distinct duties only when the source supports distinguishing them. Otherwise report records, Terms or category links with their units explicit. Preserve existing identifiers. Do not automatically split or combine records based on matching content or a common Term.
 
-## Decision 7 pending, exact wording and the source being quoted
+## Decision 7 approved, exact wording and the source being quoted
 
 The [source interface](../../../PROTOCOL.md#authority-and-source-interface) reserves Term.text for exact wording and Term.summary for editorial descriptions. Of 293 pinned Terms, 277 from EveryAILaw and 15 from PubLedge supply summary alone. One PubLedge Term supplies text alone. AI Incident Law exports no Terms. Its 71 Allegation.text fields belong to a separate schema and are outside this Term decision.
 
@@ -101,10 +101,20 @@ The PubLedge first-session disclosure Term carries draft status. Its text matche
 
 The cited page in the pinned docs tree identifies the unissued draft but the probe found no contiguous match for the full wording in HTML character data after collapsing whitespace. This is a local comparison only. A reader following the page citation alone cannot readily reproduce the match.
 
-Recommendation pending steward approval. Review Term.text against the identified version and passage of the instrument being quoted, including an original draft when clearly attributed. Require a reproducible locator for that exact wording. Preserve the distinction between proposal and enactment. Place paraphrases and synthesized descriptions in summary and check them against the source for material qualifications. A reviewer should be able to trace the subject, action, force, conditions and exceptions without inferring missing context.
+Sam Rogers approved this standard on 2026-12-21. Review Term.text against the identified version and passage of the instrument being quoted, including an original draft when clearly attributed. Require a reproducible locator for that exact wording. Preserve the distinction between proposal and enactment. Place paraphrases and synthesized descriptions in summary and check them against the source for material qualifications. A reviewer should be able to trace the subject, action, force, conditions and exceptions without inferring missing context.
 
-For the PubLedge example, retain the draft wording as text if the owner makes the exact passage traceable through a stable reference to the original or reproduces it on the cited page. Otherwise use summary for the description. Leave this disposition open for owner review. No statutory interpretation, live-page verification or export change follows from the probe.
+For the PubLedge example, retain the draft wording as text and provide a stable reference to the original draft passage. Reproducing it on every surface is unnecessary. Owner implementation and verification remain open. No statutory interpretation, live-page verification or export change follows from the probe.
+
+## Decision 8 pending, quotations and summaries in Allegations
+
+The [Allegation schema](../../../schema/allegation.schema.json) requires text even when a source is described in the adopter’s words. The [context](../../../schema/context.jsonld) maps text to the same of:text predicate on Terms and Allegations. Consumers cannot safely treat that predicate as a quotation across both types today.
+
+All 71 pinned AI Incident Law Allegations copy the native error_description into text. None supplies summary. For AIEL-2024-001 the description reports the chatbot interaction and the tribunal’s finding. Its full wording does not occur as a contiguous passage in the retained decision transcription after whitespace normalization. This checks one passage against one transcription. It does not classify the other 70 or establish whether the account is accurate.
+
+Recommendation pending steward approval. In v1 require at least one of text or summary on Allegations, using the same distinction as Terms. Reserve text for an attributable exact passage. Use summary for an editorial account of the claim. Permit both when independently supported. Do not require a quotation to publish a supported summary.
+
+Review all 71 projections in the owner repository. Preserve identifiers and avoid a bulk field rename. Moving an editorial description into summary alone cannot resolve a mixture of allegations and findings. Review that boundary separately. A summary-only Allegation would fail the current required-text schema, so coordinate the v1 schema, producer, consumer and fixture changes and retain historical versions unchanged.
 
 ## Remaining review
 
-After the Term wording decision, continue through role and source qualifications, historical notices and the owner's unresolved or conflicting evidence. Separate missing support for a positive assertion from an explicitly unknown underlying fact. Reassess the complete candidate inventory before any supported outcome.
+After the Allegation wording decision, examine claim versus finding, then role and source qualifications, historical notices and the owner's unresolved or conflicting evidence. Separate missing support for a positive assertion from an explicitly unknown underlying fact. Reassess the complete candidate inventory before any supported outcome.

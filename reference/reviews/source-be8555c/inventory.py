@@ -51,6 +51,19 @@ def inventory(owner, prefix, revision, expected):
     forms = Counter(("text" in r, "summary" in r) for r in terms)
     print("Terms", len(terms), "text only", forms[True, False], "summary only", forms[False, True],
           "both", forms[True, True], "non-Term text", sum("text" in r for r in active) - sum("text" in r for r in terms))
+    if owner == "ai-incident-law":
+        allegations = [r for r in active if r["@type"] == "of:Allegation"]
+        records = json.loads(read("data/data.json"))["datasets"]["included"]["records"]
+        native = {r["error_id"]: r for r in records}
+        assert len(native) == len(records)
+        matches = sum(r["text"] == native[r["ai_incident_law_record_id"]]["error_description"]
+                      for r in allegations)
+        sample, = (r for r in allegations if r["ai_incident_law_record_id"] == "AIEL-2024-001")
+        retained = read("data/admission/raw/aiel-2024-001/bccrt-final-decision.txt").decode()
+        contiguous = " ".join(sample["text"].split()) in " ".join(retained.split())
+        print("Allegations", len(allegations), "matching native description", matches,
+              "with summary", sum("summary" in r for r in allegations),
+              "AIEL-2024-001 contiguous match in retained decision", contiguous)
     if owner == "publedge":
         draft, = (r for r in terms if "text" in r)
         native = "data/examples/instruments/us-ut-oaip-jia-2026-001.md"
