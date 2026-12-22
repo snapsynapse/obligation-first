@@ -102,10 +102,14 @@ export function validateIdentifierContinuity(entries, baseline) {
       if (record.former_type !== prior.type) {
         fail(CONTINUITY_DIAGNOSTIC_CODES.TYPE_DRIFT, `${prior.id}: Tombstone former_type ${record.former_type || "missing"} does not match ${prior.type}`, { id: prior.id });
       }
-      for (const replacement of asArray(record.replaced_by)) {
-        if (replacement === prior.id || current.get(replacement)?.state !== "active") {
-          fail(CONTINUITY_DIAGNOSTIC_CODES.INVALID_REPLACEMENT, `${prior.id}: Tombstone replacement ${replacement} must resolve to a different active identifier`, { id: prior.id });
-        }
+    }
+  }
+  // Targets can retire after the original transition, including between baselines.
+  for (const [id, item] of current) {
+    if (item.state !== "tombstone") continue;
+    for (const replacement of asArray(currentRecords.get(id).replaced_by)) {
+      if (replacement === id || current.get(replacement)?.state !== "active") {
+        fail(CONTINUITY_DIAGNOSTIC_CODES.INVALID_REPLACEMENT, `${id}: Tombstone replacement ${replacement} must resolve to a different active identifier`, { id });
       }
     }
   }

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, writeFile, readFile, rm, symlink, link, access } from 'node:fs/promises';
+import { cp, mkdtemp, mkdir, writeFile, readFile, rm, rename, symlink, link, access } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -9,6 +9,7 @@ import addFormats from 'ajv-formats';
 import { runConformanceReport, aggregateConformance, validateConformanceReport, verifyConformanceBundle } from './lib/conformance-report.mjs';
 import { sha256, gitIdentity } from './lib/conformance-report-io.mjs';
 import { validateConformanceContract } from './lib/conformance-report-contract.mjs';
+import { validateConformance } from './lib/conformance.mjs';
 import { OF_CONTEXT, writeAdopterExport } from './lib/adopter-kit.mjs';
 import { createContinuityBaseline } from './lib/identifier-continuity.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -24,7 +25,7 @@ const config = { version: 1, evaluation_as_of: '2026-12-09', mode: 'development'
 async function reset(record = original) {
   await rm(owner, { recursive: true, force: true }); await mkdir(owner);
   await writeAdopterExport({ recordsByKind: { authorities: [record] }, apiDir: path.join(owner, 'api'), docsDir: path.join(owner, 'docs'), generated: '2026-12-09T00:00:00Z' });
-  await json(path.join(owner, 'profile.jsonld'), { '@context': OF_CONTEXT, '@type': 'of:NamingProfile', profileVersion: '1.0.0', appliesTo: 'obligation-first >=0.6.0 <0.7.0', adopter: 'https://example.org/', entities: { Authority: { 'void:uriSpace': 'https://example.org/authority/', 'void:uriRegexPattern': '^https://example\\.org/authority/[a-z-]+\\.json$', uriTemplate: 'https://example.org/authority/{slug}.json' } } });
+  await json(path.join(owner, 'profile.jsonld'), { '@context': OF_CONTEXT, '@type': 'of:NamingProfile', profileVersion: '1.0.0', appliesTo: 'obligation-first >=0.6.0 <0.7.0', adopter: 'https://example.org/', entities: { Authority: { 'void:uriSpace': 'https://example.org/authority/', 'void:uriRegexPattern': '^https://example\\.org/authority/[a-z-]+\\.json$', uriTemplate: 'https://example.org/authority/{slug}.json', crosswalks: [] } } });
   await json(path.join(owner, 'baseline.json'), createContinuityBaseline({ adopter: 'https://example.org/', release: 'fixture-v1', entries: [{ record: original }] }));
   await json(path.join(owner, 'conformance.json'), { level: 2, profile: 'profile.jsonld', profileManifest: { notApplicable: 'Synthetic profile bytes supplied directly.' }, baseline: 'baseline.json', apiDir: 'api', kinds: ['authorities'], companions: { root: 'docs', dirs: { authorities: 'authority' } }, deprecated: { notApplicable: 'None in fixture.' }, tombstones: { notApplicable: 'None in fixture baseline.' } });
   await json(requestPath, config);
@@ -67,6 +68,55 @@ try {
   assert.equal(good.report.complete, true); assert.equal(good.report.accepted_level, null);
   assert(good.report.inputs.some(i => i.kind === 'dependency'));
   assert(good.report.evidence.network.self_tests === 6);
+  // Restore only the disputed declaration in a copy of each retained input.
+  for (const [id, code] of [
+    ['export-template', 'CF-PROFILE'],
+    ['export-crosswalks', 'CF-PROFILE'],
+    ['export-retired-target', 'OF-CONTINUITY-INVALID-REPLACEMENT'],
+    ['export-inventory', 'OF-INVENTORY-KINDS'],
+    ['export-profile-floor', 'OF-PROFILE-VOCABULARY-FLOOR'],
+    ['export-profile-path', 'OF-PROFILE-CANONICAL-PATH'],
+  ]) {
+    const row = good.report.checks.find(check => check.fixture_id === id);
+    assert.deepEqual(row.actual_diagnostics.map(d => d.code), [code]);
+    const dir = path.join(temp, id);
+    await cp(path.join(good.outputPath, 'private-inputs/work/generated-fixtures', id), dir, { recursive: true });
+    const invocation = await read(path.join(dir, 'invocation.json'));
+    if (id === 'export-template' || id === 'export-crosswalks') {
+      const file = path.join(dir, invocation.profile);
+      const profile = await read(file);
+      if (id === 'export-template') profile.entities.Authority.uriTemplate = 'https://example.org/authority/{slug}.json';
+      else profile.entities.Authority.crosswalks = [];
+      await json(file, profile);
+    } else if (id === 'export-retired-target') {
+      for (const rel of ['api/tombstones.json', 'api/records/retired.json', 'docs/tombstone/retired.json']) {
+        const file = path.join(dir, rel);
+        const body = await read(file);
+        (body.tombstones?.[0] ?? body).replaced_by = [original['@id']];
+        await json(file, body);
+      }
+    } else if (id === 'export-inventory') {
+      invocation.kinds = ['authorities'];
+    } else {
+      const file = path.join(dir, invocation.profileManifest);
+      let raw = await readFile(file, 'utf8');
+      if (id === 'export-profile-floor') {
+        const profileFile = path.join(dir, invocation.profile);
+        const profile = await read(profileFile);
+        profile.appliesTo = 'obligation-first >=0.6.0';
+        await json(profileFile, profile);
+        const bytes = await readFile(profileFile);
+        raw = raw.replace('>=0.5.0', '>=0.6.0')
+          .replace(/^profile-sha256: .*$/m, 'profile-sha256: ' + sha256(bytes))
+          .replace(/^profile-bytes: .*$/m, 'profile-bytes: ' + bytes.length);
+      } else {
+        raw = raw.replaceAll('/elsewhere.jsonld', '/.well-known/obligation-first-naming-profile.jsonld');
+      }
+      await writeFile(file, raw);
+    }
+    const repaired = await validateConformance(invocation, { baseDir: dir, evaluationAsOf: config.evaluation_as_of });
+    assert.deepEqual(repaired.failures, [], id);
+  }
   const repeated = await invoke({ request: ready });
   assert.notEqual(repeated.report.invocation, good.report.invocation);
   const semantic = r => r.checks.map(c => [c.id,c.result,c.actual_diagnostics.map(d => [d.code,d.severity])]);
@@ -203,6 +253,21 @@ try {
     observation.manual_reviews[0].outcome = state; aggregateConformance(observation);
     assert.equal(observation.status, 'blocked'); assert.equal(observation.complete, false); assert.equal(observation.manual_reviews[0].outcome, state); checks++;
   }
+  await reset();
+  const invocationFile = path.join(owner, 'conformance.json');
+  const mapped = await read(invocationFile);
+  mapped.layout = { individual: 'kind-stem' };
+  await json(invocationFile, mapped);
+  await rename(path.join(owner, 'api/records/a.json'), path.join(owner, 'api/records/authorities-a.json'));
+  const mappedRun = await invoke();
+  assert.equal(mappedRun.report.checks.find(c => c.id === 'owner-local/export-parity').result, 'pass');
+  assert.equal((await verifyConformanceBundle(mappedRun.outputPath)).valid, true);
+  const retained = mappedRun.report.inputs.find(item => item.kind === 'invocation');
+  const snapshot = path.join(mappedRun.outputPath, retained.snapshot_path);
+  const altered = await read(snapshot);
+  altered.layout.individual = 'stem';
+  await json(snapshot, altered);
+  assert.equal((await verifyConformanceBundle(mappedRun.outputPath)).valid, false);
   console.log(`F10 complete proof: ${good.report.checks.length} checks/fixtures and ${good.report.inputs.length} bound source/data/dependency files.`);
 } finally { await rm(temp, { recursive: true, force: true }); }
 console.log(`Conformance report boundaries: ${checks} controls passed.`);

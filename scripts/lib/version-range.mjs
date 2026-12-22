@@ -43,6 +43,7 @@ export function parseRange(text) {
     const minor = Number(pinned[2]);
     return {
       display: `>=${major}.${minor}.0 <${major}.${minor + 1}.0`,
+      excludesBelow: (floor) => compare([major, minor, 0], floor) >= 0,
       test: (v) => compare(v, [major, minor, 0]) >= 0 && compare(v, [major, minor + 1, 0]) < 0,
     };
   }
@@ -55,6 +56,10 @@ export function parseRange(text) {
 
   return {
     display: comparators.map((c) => `${c.op}${c.version.join(".")}`).join(" "),
+    // Comparators are conjunctive. For a satisfiable range any sufficiently
+    // strong lower bound suffices. >0.5.0 still admits later 0.5 patches.
+    excludesBelow: (floor) => comparators.some(({ op, version: [major, minor, patch] }) =>
+      [">=", ">", "="].includes(op) && compare([major, minor, op === ">" ? patch + 1 : patch], floor) >= 0),
     test: (v) =>
       comparators.every(({ op, version }) => {
         const c = compare(v, version);

@@ -57,6 +57,8 @@ function escapeRegex(s) {
 function checkEntityPatterns(profile, file, failures) {
   for (const [entity, ep] of Object.entries(profile.entities || {})) {
     const pattern = ep["void:uriRegexPattern"];
+    if (!Object.hasOwn(ep, "crosswalks")) failures.push(`${file}: ${entity}: crosswalks must be declared, even when empty`);
+    if (!Object.hasOwn(ep, "uriTemplate") && entity !== "Tombstone") failures.push(`${file}: ${entity}: missing uriTemplate`);
     const space = ep["void:uriSpace"];
     let re;
     try {
@@ -76,7 +78,7 @@ function checkEntityPatterns(profile, file, failures) {
       );
     }
     const template = ep.uriTemplate;
-    if (template) {
+    if (template !== undefined) {
       if (space && !template.startsWith(space)) {
         failures.push(`${file}: ${entity}: uriTemplate must start with void:uriSpace (${space})`);
       }
@@ -94,7 +96,20 @@ function checkEntityPatterns(profile, file, failures) {
   }
 }
 
-async function checkManifest(profileFile, profileBytes, failures) {
+const profilePath = '/.well-known/obligation-first-naming-profile.jsonld';
+
+export function hasCanonicalProfileLocation(manifest, adopter) {
+  try {
+    const origin = new URL(adopter);
+    return origin.protocol === 'https:' && !origin.hostname.startsWith('www.') &&
+      manifest['profile-path'] === profilePath &&
+      manifest['canonical-url'] === origin.origin + profilePath;
+  } catch {
+    return false;
+  }
+}
+
+async function checkManifest(profileFile, profileBytes, adopter, failures) {
   const manifestFile = profileFile.replace(/\.jsonld$/, "-manifest.txt");
   const manifestPath = path.join(profilesDir, manifestFile);
   let raw;
@@ -113,6 +128,9 @@ async function checkManifest(profileFile, profileBytes, failures) {
   }
   for (const key of REQUIRED_MANIFEST_KEYS) {
     if (!(key in manifest)) failures.push(`${manifestFile}: missing required field ${key}`);
+  }
+  if (!hasCanonicalProfileLocation(manifest, adopter)) {
+    failures.push(`${manifestFile}: noncanonical profile path or URL`);
   }
   const sha = createHash("sha256").update(profileBytes).digest("hex");
   if (manifest["profile-sha256"] !== sha) {
@@ -187,7 +205,7 @@ export async function validateNamingProfiles() {
       continue;
     }
     checkEntityPatterns(profile, file, failures);
-    await checkManifest(file, bytes, failures);
+    await checkManifest(file, bytes, profile.adopter, failures);
   }
 
   return failures;

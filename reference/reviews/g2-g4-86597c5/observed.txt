@@ -1,0 +1,4 @@
+control {"range":"obligation-first >=0.6.0 <0.7.0","records":3,"checks":["pass","pass","pass","pass","pass","pass","pass","pass","not-applicable"],"failures":[]}
+floor {"range":"obligation-first >=0.5.0 <0.7.0","records":3,"checks":["pass","pass","pass","pass","pass","pass","pass","pass","not-applicable"],"failures":[]}
+excluded {"range":"obligation-first >=0.6.99 <0.7.0","records":3,"checks":["pass","fail","pass","pass","pass","pass","pass","pass","not-applicable"],"failures":["profile: profile appliesTo is invalid or excludes this validator version"]}
+path {"range":"obligation-first >=0.6.0 <0.7.0","records":3,"checks":["pass","pass","pass","pass","pass","pass","pass","pass","not-applicable"],"failures":[]}

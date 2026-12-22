@@ -4,13 +4,34 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   OBLIGATION_TYPES, obligationFirstType, recordTypes,
-  loadRecordDir, loadSchemas, validateRecordShapes, validateRecordGraph, validateAdopterExport,
+  loadRecordDir, loadSchemas, validateRecordShapes, validateRecordGraphDetailed, validateAdopterExport,
 } from './adopter-kit.mjs';
 import { validateJsonLdRecordsDetailed } from './jsonld-contract.mjs';
 import { validateIdentifierContinuityDetailed } from './identifier-continuity.mjs';
-import { validateNamingProfileDocument, REQUIRED_MANIFEST_KEYS } from '../validate-naming-profile.mjs';
+import { hasCanonicalProfileLocation, validateNamingProfileDocument, REQUIRED_MANIFEST_KEYS } from '../validate-naming-profile.mjs';
 import { parseKeyValueManifest } from './manifest.mjs';
 import { parseRange, parseVersion } from './version-range.mjs';
+import { checkLayout, mappedParity, separateCategoryIndex } from './conformance-layout.mjs';
+
+// Applies to composed Level 2/3 checks, including the registered graph pairs.
+export function levelGraphDiagnostics(entries, options) {
+  const failures = validateRecordGraphDetailed(entries, options);
+  for (const { record, rel } of entries) {
+    const type = obligationFirstType(record);
+    if (type !== 'of:Term' && !OBLIGATION_TYPES.has(type)) continue;
+    const engines = new Set();
+    for (const encoding of [record.executableEncoding].flat()) {
+      const kind = encoding?.kind;
+      if (!kind || kind === 'other') continue;
+      if (engines.has(kind)) failures.push({
+        code: 'OF-GRAPH-DUPLICATE-ENGINE', rel, field: 'executableEncoding',
+        message: `${rel}: executableEncoding repeats engine ${kind}`,
+      });
+      engines.add(kind);
+    }
+  }
+  return failures;
+}
 
 const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
 export const CONFORMANCE_CHECKS = Object.freeze([
@@ -29,6 +50,43 @@ export const recordReviewDigest = record => sha(JSON.stringify(record));
 const entity = record => OBLIGATION_TYPES.has(obligationFirstType(record)) ? 'Obligation' : obligationFirstType(record)?.slice(3);
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
 const sameKeys = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+
+// Only emitted vocabulary counts. Compare the v0.5.0 (5665e57) and v0.6.0
+// schemas by type: e.g. Instrument already had effective and enforcement_status.
+const provenance06 = ['source_citation', 'source_locator', 'source_version', 'language',
+  'evidence_type', 'retrieved', 'verified', 'asserted_by_adopter', 'describesSameEntityAs'];
+const scopes06 = ['territorial_scope', 'institutional_scope'];
+const lifecycle06 = ['lifecycle_status', 'operative_status', 'computed_as_of', 'full_enforcement', 'sunset', 'binding_basis'];
+const fields06 = {
+  Authority: [...scopes06, 'roles'],
+  Instrument: [...scopes06, ...lifecycle06, 'normative_force', 'administeredBy', 'regulatedBy',
+    'enforcedBy', 'amends', 'repeals', 'embodies_determination', 'parties', 'actor_roles'],
+  Term: [...lifecycle06, 'amends', 'summary', 'effective', 'enforcement_status'],
+  Obligation: [...scopes06, ...lifecycle06, 'isCategorizedBy', 'duty_holders', 'owed_to',
+    'duty_holder_roles', 'owed_to_roles', 'actor_roles', 'applicability', 'recognized_by',
+    'imposed_by', 'grounds', 'triggers', 'effective', 'enforcement_status'],
+  ObligationCategory: ['deprecated', 'replaced_by'],
+  Proceeding: [...scopes06, 'heardBy', 'parties', 'actor_roles'],
+  Allegation: [...scopes06, 'allegedly_violates', 'asserted_by_party', 'related_to_party'],
+  Determination: [...scopes06, 'constrains', 'vacates', 'imposes', 'recognizes', 'resulting_instrument', 'summary'],
+};
+
+function vocabulary06(record) {
+  const type = entity(record);
+  if (['Tombstone', 'Party', 'Jurisdiction'].includes(type)) return type;
+  if (!Object.hasOwn(fields06, type)) return;
+  if (obligationFirstType(record) === 'of:Obligation') return 'of:Obligation';
+  if (type === 'Term' && recordTypes(record).includes('gist:ContractTerm')) return 'gist:ContractTerm';
+  if (object(record.jurisdiction) && (record.jurisdiction['@type'] === 'of:Jurisdiction' ||
+      scopes06.some(key => Object.hasOwn(record.jurisdiction, key)))) return 'jurisdiction';
+  if (type === 'Authority') {
+    const basis = record.authority_basis;
+    if (Array.isArray(basis)) return 'authority_basis array';
+    if (object(basis) && (Object.hasOwn(basis, 'source_citation') || Object.hasOwn(basis, 'source_locator'))) return 'authority_basis provenance';
+  }
+  if (Array.isArray(record.issuedBy) && ['Instrument', 'Determination', 'Proceeding'].includes(type)) return 'issuedBy array';
+  return [...provenance06, ...fields06[type]].find(key => Object.hasOwn(record, key));
+}
 function range(value) {
   if (typeof value !== 'string' || !/^(?:\d+\.\d+\.x|(?:>=|<=|>|<|=)\s*\d+\.\d+\.\d+(?:[\s,]+(?:>=|<=|>|<|=)\s*\d+\.\d+\.\d+)*)$/.test(value.trim())) return null;
   return parseRange(value);
@@ -71,7 +129,7 @@ export async function validateConformance(config, { baseDir = process.cwd(), spe
   await run('inventory', async () => {
     const failures = [];
     if (!object(config)) throw new Error('invocation must be an object');
-    const allowed = ['level', 'profile', 'profileManifest', 'baseline', 'apiDir', 'kinds', 'companions', 'deprecated', 'tombstones', 'level3Review'];
+    const allowed = ['level', 'profile', 'profileManifest', 'baseline', 'apiDir', 'kinds', 'companions', 'deprecated', 'tombstones', 'level3Review', 'layout'];
     for (const key of Object.keys(config)) if (!allowed.includes(key)) failures.push(`unknown invocation field ${key}`);
     if (![2, 3].includes(config.level)) failures.push('level must explicitly be 2 or 3');
     for (const key of ['profile', 'baseline', 'apiDir']) if (!text(config[key])) failures.push(`missing ${key} path`);
@@ -83,6 +141,7 @@ export async function validateConformance(config, { baseDir = process.cwd(), spe
     if (config.level === 3 && !text(config.level3Review)) failures.push('Level 3 requires level3Review path');
     if (config.level === 2 && config.level3Review !== undefined) failures.push('level3Review is only accepted for Level 3');
     if (failures.length) return failures;
+    if (config.layout !== undefined) await checkLayout(config, baseDir);
     profileBytes = await readFile(resolve(config.profile));
     profile = JSON.parse(profileBytes.toString('utf8'));
     baseline = await json(resolve(config.baseline));
@@ -94,8 +153,9 @@ export async function validateConformance(config, { baseDir = process.cwd(), spe
     }
     if (baseline.adopter !== profile.adopter) failures.push('baseline adopter differs from profile');
     const apiDir = resolve(config.apiDir);
+    if (config.layout && (await lstat(path.join(apiDir, 'index.json'))).isSymbolicLink()) throw new Error('symlink in mapped API');
     const index = await json(path.join(apiDir, 'index.json'));
-    if (!object(index.files) || !sameKeys(Object.keys(index.files), config.kinds) || !object(index.counts) || !sameKeys(Object.keys(index.counts), config.kinds)) failures.push('index files/counts differ from declared kinds');
+    if (!object(index.files) || !sameKeys(Object.keys(index.files), config.kinds) || !object(index.counts) || !sameKeys(Object.keys(index.counts), config.kinds)) failures.push('[OF-INVENTORY-KINDS] index files/counts differ from declared kinds');
     if (!object(index.files)) return failures;
     const fileNames = Object.values(index.files);
     if (new Set(fileNames).size !== fileNames.length || fileNames.some(file => !text(file) || path.basename(file) !== file || file.includes('\\') || file === 'index.json' || !file.endsWith('.json'))) failures.push('aggregate filenames must be unique safe JSON basenames');
@@ -103,11 +163,12 @@ export async function validateConformance(config, { baseDir = process.cwd(), spe
     const onDisk = (await readdir(apiDir, { withFileTypes: true })).filter(item => item.isFile() && item.name.endsWith('.json') && item.name !== 'index.json').map(item => item.name);
     if (!sameKeys(onDisk, fileNames)) return [...failures, 'aggregate JSON files differ from index inventory'];
     for (const [kind, file] of Object.entries(index.files)) {
+      if (config.layout && (file !== kind + '.json' || (await lstat(path.join(apiDir, file))).isSymbolicLink())) throw new Error('invalid mapped aggregate');
       const body = await json(path.join(apiDir, file));
       if (!Array.isArray(body[kind]) || index.counts[kind] !== body[kind].length) { failures.push(`${kind}: missing array or incorrect count`); continue; }
       for (const record of body[kind]) {
         if (!object(record) || entity(record) !== KIND_TYPE[kind]) failures.push(`${kind}: record has wrong entity type`);
-        aggregate.push({ record, rel: `${file}:${aggregate.length}` });
+        aggregate.push({ kind, record, rel: `${file}:${aggregate.length}` });
       }
     }
     flat = await loadSurface(path.join(apiDir, 'records'));
@@ -118,11 +179,19 @@ export async function validateConformance(config, { baseDir = process.cwd(), spe
       deprecated.push(...entries);
     }
     if (!reason(config.companions)) {
-      if (!sameKeys(Object.keys(config.companions.dirs), config.kinds)) failures.push('companion dirs differ from declared kinds');
+      const expected = config.kinds.filter(kind => kind !== 'tombstones' || !config.layout?.tombstones);
+      if (!sameKeys(Object.keys(config.companions.dirs), expected)) failures.push('companion dirs differ from declared kinds');
       const dirs = Object.values(config.companions.dirs);
       if (!dirs.every(safeRelative) || new Set(dirs).size !== dirs.length) failures.push('companion directories must be unique safe relative paths');
       if (failures.length) return failures;
-      for (const dir of dirs) companion.push(...await loadSurface(path.join(resolve(config.companions.root), dir)));
+      const root = resolve(config.companions.root);
+      if (config.layout && ((await lstat(root)).isSymbolicLink() || dirs.some(d => !/^[a-zA-Z0-9_-]+$/.test(d)))) throw new Error('unsafe mapped companion directory');
+      for (const [kind, dir] of Object.entries(config.companions.dirs)) {
+        const entries = await loadSurface(path.join(root, dir));
+        if (kind === 'obligationCategories' && config.layout?.categoryIndex) {
+          companion.push(...separateCategoryIndex(entries, aggregate, profile.adopter, path.join(root, dir)));
+        } else companion.push(...entries);
+      }
     }
     for (const [surface, entries] of [['aggregate', aggregate], ['individual', flat], ['deprecated', deprecated], ['companion', companion]]) {
       const ids = new Set();
@@ -158,6 +227,15 @@ export async function validateConformance(config, { baseDir = process.cwd(), spe
     const parsedRange = declaration && range(declaration[1]);
     const version = parseVersion((await json(path.join(specRoot, 'package.json'))).version);
     if (!parsedRange || !parsedRange.test(version)) failures.push('profile appliesTo is invalid or excludes this validator version');
+    else if (!parsedRange.excludesBelow([0, 6, 0])) {
+      for (const { record, rel } of allSurfaces) {
+        const feature = vocabulary06(record);
+        if (feature) {
+          failures.push(`[OF-PROFILE-VOCABULARY-FLOOR] ${rel}: ${feature} requires a profile floor of at least 0.6.0`);
+          break;
+        }
+      }
+    }
     if (text(config.profileManifest)) {
       const raw = await readFile(resolve(config.profileManifest), 'utf8');
       const lines = raw.split('\n').filter(line => line.trim());
@@ -168,7 +246,9 @@ export async function validateConformance(config, { baseDir = process.cwd(), spe
       if (manifest['profile-version'] !== profile.profileVersion || manifest.adopter !== profile.adopter || manifest.spec !== 'obligation-first') failures.push('profile sidecar identity mismatch');
       const sideRange = range(manifest['spec-version-range']);
       if (!sideRange || sideRange.display !== parsedRange?.display) failures.push('profile sidecar version range mismatch');
-      try { const url = new URL(manifest['canonical-url']); if (url.protocol !== 'https:' || url.hostname.startsWith('www.') || url.pathname !== manifest['profile-path'] || url.origin !== new URL(profile.adopter).origin || url.search || url.hash) throw new Error(); } catch { failures.push('profile sidecar canonical-url/profile-path must identify an HTTPS path at the adopter origin'); }
+      if (!hasCanonicalProfileLocation(manifest, profile.adopter)) {
+        failures.push('[OF-PROFILE-CANONICAL-PATH] profile sidecar must declare the canonical well-known profile path and URL at the adopter origin');
+      }
     }
     return failures;
   });
@@ -188,14 +268,16 @@ export async function validateConformance(config, { baseDir = process.cwd(), spe
   });
   const schemas = await loadSchemas(path.join(specRoot, 'schema'));
   await run('shape', async () => validateRecordShapes(allSurfaces, schemas).map(item => `${item.entry.rel}: ${item.message} ${JSON.stringify(item.errors)}`));
-  await run('graph', async () => validateRecordGraph(entries, { asOf: evaluationAsOf }));
+  await run('graph', async () => levelGraphDiagnostics(entries, { asOf: evaluationAsOf }).map(item => `[${item.code}] ${item.message}`));
   await run('jsonld', async () => {
     const output = await validateJsonLdRecordsDetailed(allSurfaces, { contextDocument: await json(path.join(specRoot, 'schema/context.jsonld')) });
     const seen = new Set();
     result.warnings = output.warnings.filter(warning => { const key = JSON.stringify(warning); if (seen.has(key)) return false; seen.add(key); return true; });
     return output.failures.map(item => `[${item.code}] ${item.message}`);
   });
-  await run('export-parity', async () => validateAdopterExport({ apiDir: resolve(config.apiDir),
+  await run('export-parity', async () => config.layout
+    ? mappedParity({ config, aggregate, flat, companion, resolve, kinds: KIND_TYPE, adopter: profile.adopter })
+    : validateAdopterExport({ apiDir: resolve(config.apiDir),
     ...(reason(config.companions) ? {} : { docsDir: resolve(config.companions.root), companionDirs: config.companions.dirs }),
   }));
   await run('identifier-continuity', async () => {

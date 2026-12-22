@@ -80,6 +80,33 @@
       "evaluation_as_of": "run"
     },
     {
+      "id": "export-inventory",
+      "implementation": "export-variants",
+      "expected_errors": [
+        "OF-INVENTORY-KINDS"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "run"
+    },
+    {
+      "id": "export-profile-floor",
+      "implementation": "export-variants",
+      "expected_errors": [
+        "OF-PROFILE-VOCABULARY-FLOOR"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "run"
+    },
+    {
+      "id": "export-profile-path",
+      "implementation": "export-variants",
+      "expected_errors": [
+        "OF-PROFILE-CANONICAL-PATH"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "run"
+    },
+    {
       "id": "graph/OF-TIME-FUTURE-EVIDENCE/positive",
       "implementation": "graph-pairs",
       "expected_errors": [],
@@ -139,6 +166,22 @@
       "implementation": "graph-pairs",
       "expected_errors": [
         "OF-TIME-SUNSET-OPERATIVE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-DUPLICATE-ENGINE/positive",
+      "implementation": "graph-pairs",
+      "expected_errors": [],
+      "expected_warnings": [],
+      "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "graph/OF-GRAPH-DUPLICATE-ENGINE/negative",
+      "implementation": "graph-pairs",
+      "expected_errors": [
+        "OF-GRAPH-DUPLICATE-ENGINE"
       ],
       "expected_warnings": [],
       "evaluation_as_of": "2026-12-09"
@@ -526,6 +569,33 @@
       ],
       "expected_warnings": [],
       "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "export-template",
+      "implementation": "export-variants",
+      "expected_errors": [
+        "CF-PROFILE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "run"
+    },
+    {
+      "id": "export-crosswalks",
+      "implementation": "export-variants",
+      "expected_errors": [
+        "CF-PROFILE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "run"
+    },
+    {
+      "id": "export-retired-target",
+      "implementation": "export-variants",
+      "expected_errors": [
+        "OF-CONTINUITY-INVALID-REPLACEMENT"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "run"
     }
   ]
 }
