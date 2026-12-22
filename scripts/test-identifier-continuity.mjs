@@ -14,6 +14,22 @@ const cases = [
   [C.ACTIVE_AND_TOMBSTONE, [entry("a"), entry("a", "of:Tombstone", { former_type: "of:Term" }), entry("old", "of:Tombstone", { former_type: "of:Term" })], baseline],
 ];
 const failures = [];
+for (const prior of [[entry("x")], [entry("x", "of:Tombstone", { former_type: "of:Term" })], []]) {
+  const history = createContinuityBaseline({ adopter: "Fixture", release: "v1", entries: prior });
+  for (const [targets, invalid] of [
+    [undefined, false], ["a", false], [["a", "b"], false],
+    ["x", true], ["missing", true], ["old", true], [["a", "missing"], true],
+  ]) {
+    const uri = name => entry(name).record["@id"];
+    const fields = { former_type: "of:Term" };
+    if (targets) fields.replaced_by = Array.isArray(targets) ? targets.map(uri) : uri(targets);
+    const rows = [...original, entry("b"), entry("x", "of:Tombstone", fields)];
+    const errors = validateIdentifierContinuity(rows, history);
+    if (errors.length !== Number(invalid) || errors.some(e => e.code !== C.INVALID_REPLACEMENT || e.id !== uri("x"))) {
+      failures.push("unexpected replacement diagnostics: " + JSON.stringify({ prior, targets, errors }));
+    }
+  }
+}
 for (const [code, records, fixtureBaseline] of cases) {
   const codes = validateIdentifierContinuity(records, fixtureBaseline).map((item) => item.code);
   if (!codes.includes(code)) failures.push(`${code}: bypass fixture was accepted (${codes.join(", ")})`);
