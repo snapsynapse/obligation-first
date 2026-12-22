@@ -34,14 +34,35 @@ Sam Rogers approved this procedure on 2026-12-21. Allow one retained evidence it
 
 For example, one passage can supply common wording for three projections. If one adds an unsupported scope claim, leave that claim unresolved or reject it on contrary evidence. A supported neighbor cannot clear it. Bind the final manual outcome to the candidate revisions and evidence under the report contract.
 
-## Decision 2 pending, evidence of authority and jurisdiction
+## Decision 2 approved, source fidelity and attribution
 
 All 82 EveryAILaw and eight PubLedge Authorities use native projections. For the 14 EveryAILaw Authorities without a top-level source, the probe matched exported packet and record digest values to the owner receipts. It checked retained file digests and excerpt presence for 14 name units, 14 jurisdiction units and all 13 records asserting roles. The remaining record omits roles. These checks establish a path to evidence. They do not independently recompute the owner’s structured record digest or judge the passages.
 
 AI Incident Law uses ten curated projections and 52 marked legacy-jurisdiction-inference. In scripts/build-obligation-first.mjs, buildAuthorityRecords uses the native jurisdiction label for both organization name and institutional scope in the fallback, retaining the first occurrence per ID. A citation from that occurrence may document a specific proceeding without establishing broader competence. Review each use of a shared Authority separately where the role or scope differs.
 
-Recommendation pending steward approval. Apply the [jurisdiction rule](../../../PROTOCOL.md#jurisdiction) through manual review. Accept traceable owner evidence even when the export omits source or authority_basis. Require the reviewer to identify passages supporting the organization, each asserted territorial or institutional scope and each claimed role for the relevant time and matter. A label, registry match, homepage or inference alone cannot establish competence. Prioritize the 52 inferred records and apply the same standard to curated and native projections. Hold unsupported claims for evidence, narrowing or omission by the owner. An unidentified organization prevents acceptance as an Authority. Keep optional fields optional and introduce no automatic rejection based on projection method.
+Sam Rogers approved the revised principle on 2026-12-21. Reviewers check who made a claim, what the source reports and whether the export preserves the action, role, scope, time and qualifications. Independent adjudication of legal competence is outside conformance. An authority may act beyond its powers, and its action remains reportable. No general proof of lawful power is required to report an act.
+
+Distinguish a body's stated mandate, an action it took and a ruling about that action. Attribute each to its source. Preserve a challenge or later ruling with its own scope, date and provenance when represented. Do not convert an adopter inference into a statement by the body. A dispute alone does not fail a faithful record. Hold an unsupported attribution for evidence or correction without passing judgment on legality.
+
+## Decision 3 pending, meaning of jurisdiction in v1
+
+The [jurisdiction definition](../../../PROTOCOL.md#jurisdiction), Level 2 text and descriptions in schema/common.schema.json and schema/jurisdiction.schema.json refer to legal competence. A consumer could read a successful check as confirming lawful power.
+
+Recommended wording for review only. A jurisdiction identifies the territorial or institutional legal scope attributed to the subject of a record on the available evidence. Its presence alone establishes neither the lawfulness of an action nor the extent of a body's powers. Retain the existing distinction from mere geography and the requirement to omit unsupported scope. Keep the current fields and validation shapes. Attribute any assertion about contested powers separately from the scope value.
+
+### Worked example from AI Incident Law
+
+The pinned export for Moffatt v. Air Canada cites 2024 BCCRT 149. These are review instructions for that export. The cited decision has not been independently reviewed here.
+
+| Exported assertion | What the reviewer checks |
+|---|---|
+| Proceeding aiel-2024-001-proceeding uses heardBy | Does the cited record identify the British Columbia Civil Resolution Tribunal as hearing this matter? |
+| Determination aiel-2024-001-determination uses issuedBy | Does it identify the tribunal as issuing this decision? |
+| The proceeding carries ca-bc and the tribunal name | Does the evidence support British Columbia and this tribunal as the legal context of this matter? |
+| The shared Authority carries the same values via legacy-jurisdiction-inference | Check the adopter's mapping independently. Do not extrapolate a general mandate over airline chatbots from one case. |
+
+If the source identifies the issuer but leaves territorial scope unclear, the issuer can pass review while territorial scope remains unresolved. A reviewer need never decide whether the tribunal was entitled to hear the dispute.
 
 ## Remaining review
 
-After the authority evidence decision, continue through operator classification, category versus concrete duty, exact text versus summary, role and source qualifications, historical notices and the owner's unresolved or conflicting evidence. Separate missing support for a positive assertion from an explicitly unknown underlying fact. Reassess the complete candidate inventory before any supported outcome.
+After the jurisdiction wording decision, continue through operator classification, category versus concrete duty, exact text versus summary, role and source qualifications, historical notices and the owner's unresolved or conflicting evidence. Separate missing support for a positive assertion from an explicitly unknown underlying fact. Reassess the complete candidate inventory before any supported outcome.
