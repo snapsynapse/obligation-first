@@ -44,11 +44,15 @@ Sam Rogers approved the revised principle on 2026-12-21. Reviewers check who mad
 
 Distinguish a body's stated mandate, an action it took and a ruling about that action. Attribute each to its source. Preserve a challenge or later ruling with its own scope, date and provenance when represented. Do not convert an adopter inference into a statement by the body. A dispute alone does not fail a faithful record. Hold an unsupported attribution for evidence or correction without passing judgment on legality.
 
-## Decision 3 pending, meaning of jurisdiction in v1
+## Decision 3 approved, meaning of jurisdiction in v1
 
 The [jurisdiction definition](../../../PROTOCOL.md#jurisdiction), Level 2 text and descriptions in schema/common.schema.json and schema/jurisdiction.schema.json refer to legal competence. A consumer could read a successful check as confirming lawful power.
 
-Recommended wording for review only. A jurisdiction identifies the territorial or institutional legal scope attributed to the subject of a record on the available evidence. Its presence alone establishes neither the lawfulness of an action nor the extent of a body's powers. Retain the existing distinction from mere geography and the requirement to omit unsupported scope. Keep the current fields and validation shapes. Attribute any assertion about contested powers separately from the scope value.
+Sam Rogers approved the following definition for v1 on 2026-12-21.
+
+> A jurisdiction identifies the territorial or institutional legal scope attributed to the subject of a record on the available evidence. Its presence alone establishes neither the lawfulness of an action nor the extent of a body's powers.
+
+Apply this definition to the protocol and schema descriptions during v1 implementation. Retain the existing distinction from mere geography and the requirement to omit unsupported scope. Keep the current fields and validation shapes. Attribute any assertion about contested powers separately from the scope value.
 
 ### Worked example from AI Incident Law
 
@@ -63,6 +67,16 @@ The pinned export for Moffatt v. Air Canada cites 2024 BCCRT 149. These are revi
 
 If the source identifies the issuer but leaves territorial scope unclear, the issuer can pass review while territorial scope remains unresolved. A reviewer need never decide whether the tribunal was entitled to hear the dispute.
 
+## Decision 4 pending, conditions and explicit Permission
+
+The [deontic quartet](../../../PROTOCOL.md#the-deontic-quartet) describes Permission as an authorized capacity to act. In the pinned EveryAILaw packet traced above, the retained HB0452 excerpt at lines 230 to 234 introduces an affirmative defense and lists conditions. The Record-Keeping & Documentation, Risk Assessment and Human Oversight projections all describe steps to qualify. Each inherits Permission from the same section. The inventory confirms the passage binding. It does not resolve what act each record says is authorized.
+
+Recommendation pending steward approval. For each Permission, identify the actor, the act the source authorizes and any limits. A condition for obtaining a benefit or defense alone does not establish permission to perform the qualifying step. A conditional authorization can still qualify when the source grants the act subject to conditions. No particular keyword is required.
+
+For example, a source allowing an applicant to file electronically if registered supports a conditional Permission to file electronically. It does not by itself authorize registration or require everyone to register.
+
+Keep the three Utah classifications open for owner review under this test. Check the act described by each projection against the retained text and qualifications. Do not infer a universal requirement or automatically change types. If the position is concrete and supported but its operator is unknown, evaluate the existing generic of:Obligation option separately with continuity review. The earlier identifier decision stands. This proposal decides no Utah legal question, source currency or individual reclassification.
+
 ## Remaining review
 
-After the jurisdiction wording decision, continue through operator classification, category versus concrete duty, exact text versus summary, role and source qualifications, historical notices and the owner's unresolved or conflicting evidence. Separate missing support for a positive assertion from an explicitly unknown underlying fact. Reassess the complete candidate inventory before any supported outcome.
+After the Permission decision, continue through remaining operator questions, category versus concrete duty, exact text versus summary, role and source qualifications, historical notices and the owner's unresolved or conflicting evidence. Separate missing support for a positive assertion from an explicitly unknown underlying fact. Reassess the complete candidate inventory before any supported outcome.
