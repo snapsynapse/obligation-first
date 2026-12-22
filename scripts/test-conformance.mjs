@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { OF_CONTEXT, writeAdopterExport } from './lib/adopter-kit.mjs';
 import { createContinuityBaseline } from './lib/identifier-continuity.mjs';
 import { levelGraphDiagnostics, validateConformance, CONFORMANCE_CHECKS, recordReviewDigest } from './lib/conformance.mjs';
-import { separateCategoryIndex } from './lib/conformance-layout.mjs';
+import { mappedParity, separateCategoryIndex } from './lib/conformance-layout.mjs';
 
 const sha = value => createHash('sha256').update(value).digest('hex');
 const root = await mkdtemp(path.join(os.tmpdir(), 'of-conformance-'));
@@ -79,6 +79,23 @@ try {
     await move('api/records/live.json', 'api/records/authorities-live.json');
   }
   await test('shared former directory and kind filenames', mapped);
+  for (const type of ['Obligation', 'Requirement', 'Restriction', 'Permission', 'Reparation', 'Unknown']) {
+    const record = { ...tombstone, '@id': 'https://example.org/obligation/old.json', former_type: 'of:' + type };
+    const parity = (dir, copy = record) => mappedParity({
+      config: { apiDir: 'api', layout: { tombstones: 'former-type', individual: 'stem' },
+        companions: { root: 'docs', dirs: { obligations: 'obligation' } } },
+      aggregate: [{ kind: 'tombstones', record }],
+      flat: [{ file: 'api/records/old.json', record }],
+      companion: [{ file: 'docs/' + dir + '/old.json', record: copy }],
+      resolve: value => value, kinds: { obligations: 'Obligation' }, adopter: profile.adopter
+    });
+    if (type === 'Unknown') assert.match(parity('obligation')[0], /unmapped/);
+    else {
+      assert.deepEqual(parity('obligation'), []);
+      assert.match(parity('authority')[0], /missing/);
+      assert.match(parity('obligation', { ...record, former_type: 'of:Term' })[0], /differs/);
+    }
+  }
   const category = { '@id': 'https://example.org/obligation-category/one.json' };
   const scheme = { '@id': 'https://example.org/obligation-category/index.json', '@type': 'skos:ConceptScheme', categories: [category['@id']] };
   const categories = [{ kind: 'obligationCategories', record: category }];

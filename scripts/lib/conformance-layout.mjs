@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { lstat } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
-import { recordFileStem } from './adopter-kit.mjs';
+import { OBLIGATION_TYPES, recordFileStem } from './adopter-kit.mjs';
 
 // Closed choices keep paths out of user-defined templates. Resolve expected
 // filenames against the inventory already read by the conformance runner.
@@ -59,7 +59,9 @@ export function mappedParity({ config, aggregate, flat, companion, resolve, kind
     if (!config.companions.dirs) continue;
     let target = kind;
     if (kind === 'tombstones' && config.layout.tombstones === 'former-type') {
-      target = Object.keys(kinds).find(key => 'of:' + kinds[key] === record.former_type);
+      // Directory families group subtypes. Keep former_type exact for continuity.
+      target = OBLIGATION_TYPES.has(record.former_type) ? 'obligations'
+        : Object.keys(kinds).find(key => 'of:' + kinds[key] === record.former_type);
       if (!target || target === 'tombstones' || !Object.hasOwn(config.companions.dirs, target)) {
         failures.push('unmapped Tombstone former type for ' + record['@id']);
         continue;
