@@ -264,7 +264,7 @@ python3 reference/reviews/normative-dfe5feb/surfaces.py
 
 The 18 aggregate files contain 1,240 records. All match the individual and companion representations, including 29 Tombstones. No separate deprecated corpus appeared within this scan. It cannot establish completeness of untracked, nested, dynamically served or differently encoded data. Reconcile generator paths, exclusions and deployment evidence on the final candidate.
 
-## Decision 12 pending, R04 and R32
+## Decision 12 approved, R04 and R32
 
 The [earlier decision](../v1-g2-g4-g8-2026-12-09/dispositions.md) approved documentation-only deprecation of violationOf for new authoring. It preserved legacy acceptance and left the effective version open. Compare the following files at v0.6.8 (10810e7), v0.6.9 (5ef9a0f) and the assessment base (2c276cf).
 
@@ -274,8 +274,8 @@ The [earlier decision](../v1-g2-g4-g8-2026-12-09/dispositions.md) approved docum
 
 The independent scan found no literal violationOf field on any of the 1,240 records. That says nothing about aliases or outside users. The [legacy regression](../../../scripts/test-legacy-directional-boundaries.mjs) preserves acceptance without inferring local target or inverse semantics.
 
-Recommendation pending steward approval. Use v1.0 as the explicit effective version for new-authoring deprecation. During candidate preparation, synchronize the protocol, named changelog entry, schema description and published mirror, and deprecation record. For new Reparations use triggers_on_violation_of pointing to the primary Obligation. Preserve the legacy field, context, IRI, validation behavior and existing data throughout v1.x. Add notice and compatibility checks. No automatic conversion, inferred inverse, warning, rejection or historical release edit. Removal would need a separate v2 decision.
+Sam Rogers approved the effective version on 2026-12-21. Implementation pending coordinated v1 candidate preparation. Use v1.0 as the explicit effective version for new-authoring deprecation. During candidate preparation, synchronize the protocol, named changelog entry, schema description and published mirror, and deprecation record. For new Reparations use triggers_on_violation_of pointing to the primary Obligation. Preserve the legacy field, context, IRI, validation behavior and existing data throughout v1.x. Add notice and compatibility checks. No automatic conversion, inferred inverse, warning, rejection or historical release edit. Removal would need a separate v2 decision.
 
 ## Remaining scope
 
-Decision 12 is the last identified policy question in this development assessment. After disposition, consolidate the implementation scope and verification plan. The [coverage ledger](../g2-g4-86597c5/README.md#review-ledger) still requires candidate-bound evidence, including source and normative review, final inventories and exclusions, historical dispositions, owner execution, release comparison and independent hosted checks where applicable. Keep source adequacy in MR-SOURCE and Level 3 applicability in conditional MR-LEVEL3. This review does not complete MR-NORMATIVE-GAPS for a release.
+All twelve development decisions are approved. The [implementation and verification plan](plan.md) is proposed for separate execution. The [coverage ledger](../g2-g4-86597c5/README.md#review-ledger) still requires candidate-bound evidence, including source and normative review, final inventories and exclusions, historical dispositions, owner execution, release comparison and independent hosted checks where applicable. Keep source adequacy in MR-SOURCE and Level 3 applicability in conditional MR-LEVEL3. This review does not complete MR-NORMATIVE-GAPS for a release.
