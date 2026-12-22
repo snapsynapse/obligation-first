@@ -37,6 +37,11 @@ def inventory(owner, prefix, revision, expected):
           "legacy with verified", sum(bool(r.get("verified")) for r in legacy))
     print("source values", len(sources), "shared", sum(n > 1 for n in sources.values()),
           "max records per value", max(sources.values()), "missing", dict(missing))
+    generic = [r for r in active if r["@type"] == "of:Obligation"]
+    fields = ("created_by", "duty_holder_roles", "source_locator", "isCategorizedBy")
+    print("generic Obligations", len(generic),
+          "with all four review fields", sum(all(r.get(k) for k in fields) for r in generic),
+          "admission", dict(Counter(r["admission_status"] for r in generic)))
     authorities = [r for r in active if r["@type"] == "of:Authority"]
     print("authorities", len(authorities), "jurisdiction", sum(bool(r.get("jurisdiction")) for r in authorities),
           "basis", sum(bool(r.get("authority_basis")) for r in authorities))
