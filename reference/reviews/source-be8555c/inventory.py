@@ -40,12 +40,34 @@ def inventory(owner, prefix, revision, expected):
     authorities = [r for r in active if r["@type"] == "of:Authority"]
     print("authorities", len(authorities), "jurisdiction", sum(bool(r.get("jurisdiction")) for r in authorities),
           "basis", sum(bool(r.get("authority_basis")) for r in authorities))
+    print("authority projection basis", dict(Counter(r["projection_basis"] for r in authorities)))
     if owner != "every-ai-law":
         return
 
     # Trace one field to a retained passage. No interpretation or source renewal.
     native = "data/instruments/utah-sb149.md"
-    packet = json.loads(read("data/admission/receipts.json"))["records"][native]
+    packets = json.loads(read("data/admission/receipts.json"))["records"]
+    traced = Counter()
+    for row in authorities:
+        if row.get("source"):
+            continue
+        path = row["eal:source_review_record"]
+        receipt = packets[path]
+        assert receipt["review"]["packet_sha256"] == row["eal:source_review_receipt_sha256"]
+        assert receipt["record_sha256"] == row["eal:source_record_sha256"]
+        for field in ("name", "jurisdiction", "roles"):
+            if field == "roles" and not row.get("roles"):
+                continue
+            unit = receipt["units"]["metadata:" + field]
+            assert unit["evidence"]
+            for key in unit["evidence"]:
+                item = receipt["evidence"][key]
+                data = read(item["path"])
+                assert hashlib.sha256(data).hexdigest() == item["sha256"]
+                assert item["excerpt"] and item["excerpt"] in data.decode()
+            traced[field] += 1
+    print("authorities without source, units with retained passages", dict(traced))
+    packet = packets[native]
     unit = packet["units"]["section:Mental Health Chatbot Safety Policy/property:Deontic"]
     assert unit["candidate_content"] == "permission"
     evidence, = unit["evidence"]
