@@ -42,6 +42,21 @@ def inventory(owner, prefix, revision, expected):
     print("generic Obligations", len(generic),
           "with all four review fields", sum(all(r.get(k) for k in fields) for r in generic),
           "admission", dict(Counter(r["admission_status"] for r in generic)))
+    categorized = [r for r in active if r.get("isCategorizedBy")]
+    groups = {}
+    for row in categorized:
+        term, = row["created_by"]
+        groups.setdefault(term, []).append(row)
+    shared = [group for group in groups.values() if len(group) > 1]
+    metadata = {"@id", "eal:id", "title", "isCategorizedBy", "eal:category_id",
+                "eal:group", "eal:search_terms"}
+    for group in shared:
+        assert len({tuple(r["isCategorizedBy"]) for r in group}) == len(group)
+        common = [{k: v for k, v in r.items() if k not in metadata} for r in group]
+        assert all(item == common[0] for item in common)
+    print("categorized records", len(categorized), "Terms", len(groups),
+          "records per Term", dict(Counter(map(len, groups.values()))),
+          "shared Terms with matching non-category fields", len(shared))
     authorities = [r for r in active if r["@type"] == "of:Authority"]
     print("authorities", len(authorities), "jurisdiction", sum(bool(r.get("jurisdiction")) for r in authorities),
           "basis", sum(bool(r.get("authority_basis")) for r in authorities))

@@ -77,14 +77,22 @@ For example, a source allowing an applicant to file electronically if registered
 
 Retain the three Utah identifiers and keep their classifications open for owner review under this test. Check the act described by each projection against the retained text and qualifications. Do not infer a universal requirement or automatically change types. If the position is concrete and supported but its operator is unknown, evaluate the existing generic of:Obligation option separately with continuity review. The earlier identifier decision stands. Legal interpretation, source currency and individual reclassification remain outside this decision.
 
-## Decision 5 pending, accepting an unknown operator
+## Decision 5 approved, accepting an unknown operator
 
 The [protocol](../../../PROTOCOL.md#the-deontic-quartet) allows a concrete normative position to use of:Obligation when the operator is unverified. EveryAILaw maps missing or unrecognized operator values to this type in scripts/lib/obligation-first.js. The pinned inventory finds 265 generic records, 248 with reviewed changes and 17 legacy. All supply created_by, duty_holder_roles, source_locator and isCategorizedBy. PubLedge and AI Incident Law export no generic records in this inventory. Field presence alone cannot show why an operator is unknown.
 
-Recommendation pending steward approval. Allow a generic record to satisfy MR-SOURCE when the reviewer can substantiate the underlying position, including the actor, conduct, source Term and relevant qualifications, and documents why the operator remains unverified. Record that limit in the assertion disposition. No new export field or quota for specific operators is needed. Investigate a lost or unrecognized source classification as a mapping issue before accepting the fallback.
+Sam Rogers approved this standard on 2026-12-21. Allow a generic record to satisfy MR-SOURCE when the reviewer can substantiate the underlying position, including the actor, conduct, source Term and relevant qualifications, and documents why the operator remains unverified. Record that limit in the assertion disposition. No new export field or quota for specific operators is needed. Investigate missing or unrecognized operator mappings as a mapping issue before accepting the fallback.
 
 For example, a reviewer may confirm that a provision addresses a provider's reporting conduct under specified conditions while leaving the force of that provision unresolved. Keep that qualification visible. A topic label alone cannot establish a concrete position. If a summary adds an unsupported “must”, hold that assertion even when the type is generic. A generic record alone supplies no basis for counting mandatory duties. No blanket acceptance or reclassification of the 265 records follows.
 
+## Decision 6 pending, category links and distinct duties
+
+The [category layer](../../../PROTOCOL.md#the-category-layer) separates a general topic from a concrete position. In the pinned EveryAILaw export, 273 records use isCategorizedBy across 266 source Terms. Of these Terms, 260 appear once, five appear twice and one appears three times. The six shared Terms account for 13 records. Within each group the category links differ and all other fields match after excluding identifiers, titles, category links and category metadata as listed in inventory.py.
+
+For example, the Rhode Island healthcare notice and review Term appears under Transparency & Disclosure and Human Oversight. Both records carry the same content. A reviewer should identify the passage supporting notification and separately check what supports oversight. One passage can support both. Neither the two titles nor the shared Term settles the number of distinct duties.
+
+Recommendation pending steward approval. Require a source-grounded reason for each category relationship. Review the underlying actor, conduct and conditions separately from the topic, reusing evidence under decision 1. A concept anchor can show topical relevance without asserting a specific statutory duty. Count distinct duties only when the source supports distinguishing them. Otherwise report records, Terms or category links with their units explicit. Preserve existing identifiers. Do not automatically split or combine records based on matching content or a common Term.
+
 ## Remaining review
 
-After the unknown operator decision, continue through category versus concrete duty, exact text versus summary, role and source qualifications, historical notices and the owner's unresolved or conflicting evidence. Separate missing support for a positive assertion from an explicitly unknown underlying fact. Reassess the complete candidate inventory before any supported outcome.
+After the category decision, continue through exact text versus summary, role and source qualifications, historical notices and the owner's unresolved or conflicting evidence. Separate missing support for a positive assertion from an explicitly unknown underlying fact. Reassess the complete candidate inventory before any supported outcome.
