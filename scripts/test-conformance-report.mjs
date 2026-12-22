@@ -70,6 +70,9 @@ try {
   assert(good.report.evidence.network.self_tests === 6);
   // Restore only the disputed declaration in a copy of each retained input.
   for (const [id, code] of [
+    ['export-template', 'CF-PROFILE'],
+    ['export-crosswalks', 'CF-PROFILE'],
+    ['export-retired-target', 'OF-CONTINUITY-INVALID-REPLACEMENT'],
     ['export-inventory', 'OF-INVENTORY-KINDS'],
     ['export-profile-floor', 'OF-PROFILE-VOCABULARY-FLOOR'],
     ['export-profile-path', 'OF-PROFILE-CANONICAL-PATH'],
@@ -79,7 +82,20 @@ try {
     const dir = path.join(temp, id);
     await cp(path.join(good.outputPath, 'private-inputs/work/generated-fixtures', id), dir, { recursive: true });
     const invocation = await read(path.join(dir, 'invocation.json'));
-    if (id === 'export-inventory') {
+    if (id === 'export-template' || id === 'export-crosswalks') {
+      const file = path.join(dir, invocation.profile);
+      const profile = await read(file);
+      if (id === 'export-template') profile.entities.Authority.uriTemplate = 'https://example.org/authority/{slug}.json';
+      else profile.entities.Authority.crosswalks = [];
+      await json(file, profile);
+    } else if (id === 'export-retired-target') {
+      for (const rel of ['api/tombstones.json', 'api/records/retired.json', 'docs/tombstone/retired.json']) {
+        const file = path.join(dir, rel);
+        const body = await read(file);
+        (body.tombstones?.[0] ?? body).replaced_by = [original['@id']];
+        await json(file, body);
+      }
+    } else if (id === 'export-inventory') {
       invocation.kinds = ['authorities'];
     } else {
       const file = path.join(dir, invocation.profileManifest);

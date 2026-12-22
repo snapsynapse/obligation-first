@@ -62,7 +62,9 @@
         "export-level3",
         "export-level3-missing",
         "export-profile-floor",
-        "export-profile-path"
+        "export-profile-path",
+        "export-template",
+        "export-crosswalks"
       ]
     },
     {
@@ -291,7 +293,8 @@
         "export-parity",
         "export-warning",
         "export-level3",
-        "export-level3-missing"
+        "export-level3-missing",
+        "export-retired-target"
       ]
     },
     {

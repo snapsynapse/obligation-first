@@ -269,3 +269,4 @@ try {
   cli = spawnSync(process.execPath, [script], { encoding: 'utf8' }); assert.equal(cli.status, 2);
   console.log(`Conformance: ${count} boundary fixtures and CLI exit checks passed.`);
 } finally { await rm(root, { recursive: true, force: true }); }
+await import("./test-encoding-review.mjs");

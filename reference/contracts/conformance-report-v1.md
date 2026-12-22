@@ -106,3 +106,7 @@ node scripts/test-conformance-report.mjs
 ```
 
 They cover complete and blocked runs, explicit as-of replay, independent spec/verifier identities, missing/unsupported inputs and ranges, warnings, fully executed failures, inventory shrinking, missing/unexpected negative diagnostics, stale/malformed components, timeout/interruption, changing inputs, output aliases/write failures, retained bytes and portable replay. No private service, live endpoint run, model call, owner mutation, release or publication is required.
+
+### Development fixture additions for the normative review
+
+Recompute both inventory digests for this revision. The graph pair OF-GRAPH-DUPLICATE-ENGINE distinguishes repeated named engines from distinct engines. Export-template and export-crosswalks exercise CF-PROFILE omissions. Export-retired-target exercises OF-CONTINUITY-INVALID-REPLACEMENT for an existing Tombstone. The report regression restores each missing declaration or target and reruns the repaired input. The [review procedure](../conformance-invocation.md#mr-normative-gaps-procedure) covers the evidence beyond these fixtures. Preserve earlier verifier and digest pairs for historical runs.

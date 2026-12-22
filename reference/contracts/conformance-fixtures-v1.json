@@ -569,6 +569,33 @@
       ],
       "expected_warnings": [],
       "evaluation_as_of": "2026-12-09"
+    },
+    {
+      "id": "export-template",
+      "implementation": "export-variants",
+      "expected_errors": [
+        "CF-PROFILE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "run"
+    },
+    {
+      "id": "export-crosswalks",
+      "implementation": "export-variants",
+      "expected_errors": [
+        "CF-PROFILE"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "run"
+    },
+    {
+      "id": "export-retired-target",
+      "implementation": "export-variants",
+      "expected_errors": [
+        "OF-CONTINUITY-INVALID-REPLACEMENT"
+      ],
+      "expected_warnings": [],
+      "evaluation_as_of": "run"
     }
   ]
 }
