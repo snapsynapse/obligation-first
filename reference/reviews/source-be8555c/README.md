@@ -30,7 +30,7 @@ Among active records, 24 EveryAILaw records lack a top-level source value, inclu
 
 Of the active records with a source value, 103 distinct values in EveryAILaw, 18 in PubLedge and 71 in AI Incident Law occur on multiple records within their respective exports. One value can occur on as many as 17 records. A shared URL alone cannot identify the relevant passage, version or claim.
 
-The EveryAILaw Utah packet for data/instruments/utah-sb149.md is linked to 19 active projections. The Mental Health Chatbot Safety Policy Deontic unit records permission and points to a retained passage. The probe matched the recorded source digest and exact excerpt, then checked the three relevant Permission records for the native record and packet bindings, evidence digest and unresolved qualifications. The recorded review actor is an agent. The check confirms traceability only. Whether the cited conditions support the Permission classification remains open, as required by [the continuity decision](../normative-dfe5feb/README.md#decision-9-approved-everyailaw-utah-type-corrections).
+The EveryAILaw Utah packet for data/instruments/utah-sb149.md is linked to 19 active projections. The Mental Health Chatbot Safety Policy Deontic unit records permission and points to a retained passage. The probe matched the recorded source digest and exact excerpt, then checked the three relevant Permission records for the native record and packet bindings, evidence digest and unresolved qualifications. The recorded review actor is an agent. The check confirms traceability only. The [classification correction](#utah-classification-correction-approved) follows the separate [continuity decision](../normative-dfe5feb/README.md#decision-9-approved-everyailaw-utah-type-corrections).
 
 Sam Rogers approved this procedure on 2026-12-21. Allow one retained evidence item to support several identified assertions when the same passage and qualifications apply. Require a separate disposition for each distinct assertion, including the record ID, field or relationship, projected value, source version and locator, evidence digest, relevant date, actor, scope, exceptions, reviewer and reasoning. Shared evidence can be referenced by key. Preserve individual differences in force, timing or scope. Recheck affected mappings when the source, projection or qualifications change. Do not infer support from a matching digest, receipt status, date or successful sample.
 
@@ -77,7 +77,7 @@ Sam Rogers approved this standard on 2026-12-21. For each Permission, identify t
 
 For example, a source allowing an applicant to file electronically if registered supports a conditional Permission to file electronically. It does not by itself authorize registration or require everyone to register.
 
-Retain the three Utah identifiers and keep their classifications open for owner review under this test. Check the act described by each projection against the retained text and qualifications. Do not infer a universal requirement or automatically change types. If the position is concrete and supported but its operator is unknown, evaluate the existing generic of:Obligation option separately with continuity review. The earlier identifier decision stands. Legal interpretation, source currency and individual reclassification remain outside this decision.
+The initial decision left the three Utah classifications open for owner review. See the [approved application of decisions 4–6](#utah-classification-correction-approved) below.
 
 ## Decision 5 approved, accepting an unknown operator
 
@@ -95,6 +95,22 @@ For example, the Rhode Island healthcare notice and review Term appears under Tr
 
 Sam Rogers approved this standard on 2026-12-21. Require a source-grounded reason for each category relationship. Review the underlying actor, conduct and conditions separately from the topic, reusing evidence under decision 1. A concept anchor can show topical relevance without asserting a specific statutory duty. Count distinct duties only when the source supports distinguishing them. Otherwise report records, Terms or category links with their units explicit. Preserve existing identifiers. Do not automatically split or combine records based on matching content or a common Term.
 
+### Utah classification correction approved
+
+On 2026-12-23 Sam Rogers approved changing each of the following EveryAILaw records from `of:Permission` to generic `of:Obligation`. Preserve each identifier under `https://everyailaw.com/obligation/`, its category, grounding Term and conditional scope. The three projections share one description of the conditions for an affirmative defense. Their category links alone do not establish three independent duties.
+
+| Record | Approved type | Basis in [enrolled HB 452](https://le.utah.gov/~2025/bills/hbillenr/HB0452.pdf), §58-60-118 |
+|---|---|---|
+| `utah-sb149-chatbot-safety-policy-record-keeping.json` | `of:Obligation` | (2)(b) identifies documentation the supplier must maintain to qualify. |
+| `utah-sb149-chatbot-safety-policy-risk-assessment.json` | `of:Obligation` | (3)(c)(iii)–(vi) covers testing, risk identification, reporting and response procedures in the qualifying policy. |
+| `utah-sb149-chatbot-safety-policy-human-oversight.json` | `of:Obligation` | (3)(c)(i) addresses therapist involvement in development and review. |
+
+The shared source mapping assigns a single operator to the entire section. Subsections (2), (6) and (7) limit the defense and preserve enforcement. The specific permissions in (4)(c) and (5)(b) concern additional filings and the division’s fee discretion. Neither supports treating these three qualifying steps as permissions. A universal requirement is also unsupported. Preserve the unresolved supplier-to-provider mapping and currentness qualifications.
+
+At EveryAILaw `3f22a8320520681cd255b34a19b731ed81ae36c8`, the retained `raw/us-ut/HB0452.md` SHA-256 was `1223a7bd0156baa3d35ce2f93e71df811de442c5e12e4535caceb332595db481`. The admission excerpt matched. All three aggregate records matched their individual and companion copies. The 753-record continuity check passed unchanged. Changing only these types in memory produced three `OF-CONTINUITY-TYPE-DRIFT` failures. Changing only the three corresponding expected types in the simulated baseline cleared them.
+
+Owner implementation remains pending. Correct the shared native mapping, refresh the admission evidence, regenerate the projections and review the exact baseline changes together. Preserve historical releases and strict continuity checks. This approval does not renew verification dates.
+
 ## Decision 7 approved, exact wording and the source being quoted
 
 The [source interface](../../../PROTOCOL.md#authority-and-source-interface) reserves Term.text for exact wording and Term.summary for editorial descriptions. Of 293 pinned Terms, 277 from EveryAILaw and 15 from PubLedge supply summary alone. One PubLedge Term supplies text alone. AI Incident Law exports no Terms. Its 71 Allegation.text fields belong to a separate schema and are outside this Term decision.
@@ -105,7 +121,13 @@ The cited page in the pinned docs tree identifies the unissued draft but the pro
 
 Sam Rogers approved this standard on 2026-12-21. Review Term.text against the identified version and passage of the instrument being quoted, including an original draft when clearly attributed. Require a reproducible locator for that exact wording. Preserve the distinction between proposal and enactment. Place paraphrases and synthesized descriptions in summary and check them against the source for material qualifications. A reviewer should be able to trace the subject, action, force, conditions and exceptions without inferring missing context.
 
-For the PubLedge example, retain the draft wording as text and provide a stable reference to the original draft passage. Reproducing it on every surface is unnecessary. Owner implementation and verification remain open. No statutory interpretation, live-page verification or export change follows from the probe.
+For the PubLedge example, retain the draft wording as text and provide a stable reference to the original draft passage. Reproducing it on every surface is unnecessary.
+
+### PubLedge draft citation correction approved
+
+On 2026-12-23 the hosted [draft page](https://publedge.org/us/utah/oaip/jia/2026-001/#first-session-disclosure-13-72a-203), [record](https://publedge.org/us/utah/oaip/jia/2026-001/record.json), [draft Markdown](https://publedge.org/data/examples/instruments/us-ut-oaip-jia-2026-001.md) and [Term](https://publedge.org/term/utah-mental-health-chatbot-disclosure-2026q2-first-session.json) matched PubLedge default revision `8c1eba88` byte for byte. At candidate `e07a0713` the Term has additional provenance fields. Its wording, source, locator and draft status match the hosted Term. The exact text is available at JSON Pointer `/record/terms/0/text` and in the original Markdown at line 33. The cited HTML heading exists but displays a shorter editorial account in quotation marks.
+
+Sam Rogers approved this owner correction under decision 7 on 2026-12-23. In the First-Session Disclosure section of us-ut-oaip-jia-2026-001, replace the quoted paraphrase with the exact wording from the native draft field `terms[0].text`. Label it as an unissued PubLedge proposal. Preserve the identifier, source URL, locator, draft status and separate statutory anchor. Add a regression test comparing the rendered quotation with the native field and exported Term and checking the visible attribution. Owner implementation and hosted verification remain pending.
 
 ## Decision 8 approved, quotations and summaries in Allegations
 
@@ -119,6 +141,16 @@ The December 23 wording review used Obligation-First `03e55e6` and AI Incident L
 
 The current schema rejected all 71 summary-only substitutions in a local compatibility test. Readers relying on `text` alone would lose the description. Both the current schema and the proposed shape accepted a change of meaning. Require source review in addition to structural checks. Preserve historical releases and identifiers. Coordinate schema, producer, reader and fixture changes separately. No bulk rename, automatic reclassification or migration is approved.
 
+### AIEL-2026-034 quotation correction approved
+
+On 2026-12-23 Sam Rogers approved replacing only the first sentence of `error_description` in AIEL-2026-034 under decisions 2 and 8.
+
+> According to the court, Jalen R. Harris said he first searched Westlaw for relevant cases, then used ChatGPT and cited nine nonexistent cases in the brief without checking them.
+
+The [Gentry sanctions order, ECF 25, page 4](https://storage.courtlistener.com/recap/gov.uscourts.laed.273860/gov.uscourts.laed.273860.25.0.pdf#page=4) recounts the hearing in the court’s words. The exported fragment “resorting to ChatGPT” differs from the court’s “resorted to ChatGPT” and cannot be attributed verbatim to Harris on this evidence. The approved sentence is an attributed paraphrase.
+
+Preserve the remaining sentences, sanctions, identifiers and dates. Owner implementation is pending. Bind the corrected field to ECF 25 under the owner’s admission procedure and verify the regenerated copies. Preserve the existing receipt for the separate merits order, ECF 58. The Allegation migration remains separate.
+
 ## Decision 9 approved, claim versus finding
 
 The [protocol](../../../PROTOCOL.md) uses `decides` to identify the Allegation a Determination resolves. The [Determination schema](../../../schema/determination.schema.json) provides `content` and `summary` for the ruling. In the pinned review, 58 of 71 descriptions lacked a separately identifiable claim on the available evidence. All 58 had a linked Determination, including 51 inferred from filing status. This does not establish that the underlying proceedings lacked claims.
@@ -127,6 +159,44 @@ In AIEL-2024-001, the tribunal characterizes the passenger’s reliance argument
 
 Sam Rogers approved this standard for v1 on 2026-12-23. An Allegation requires a source-supported assertion identifiable independently of the outcome. Attribute a deciding body’s characterization of the claim to that body. Keep findings and outcomes with the Determination. A ruling may document both sides of this distinction. A finding, filing status or `decides` link alone cannot supply a missing claim. Hold unsupported mappings for owner review and preserve existing identifiers pending a separate migration decision.
 
+### AIEL-2024-001 claim wording correction approved
+
+On 2026-12-23 Sam Rogers approved the same v1 Allegation summary for AI Incident Law AIEL-2024-001 and the [Air Canada example](../../../examples/air-canada/records/allegation-misrep.json) under decisions 8 and 9.
+
+> Moffatt said they relied on Air Canada’s chatbot, which advised that passengers could request a reduced bereavement fare within 90 days of ticket issuance, even after travel. The linked policy excluded requests once travel was complete.
+
+[2024 BCCRT 149](https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do), paragraphs 3 and 15–17, supports the reliance claim and the distinction between the chatbot and the linked policy. The example starts the 90 days after travel and adds a prior approval requirement unsupported by that passage. AI Incident Law uses the correct trigger but includes the liability finding. Keep the tribunal’s characterization in paragraph 24 attributed to the tribunal and its finding in paragraph 32 with the Determination.
+
+Apply the paraphrase to the owner projection, example and mirror during coordinated migration. Preserve identifiers, the cross-repository link and the owner’s decision to keep the matter searchable outside admitted AI-incident counts. Implementation and verification remain pending.
+
+### AIEL-2026-069 Allegation mapping hold approved
+
+On 2026-12-23 Sam Rogers approved retaining AIEL-2026-069 in AI Incident Law while holding its Allegation mapping for v1 under decision 9. The [Mitchell final order, D2026-16](https://foiadocuments.uspto.gov/oed/Mitchell-Order-D2026-16-Redacted.pdf), paragraphs 6–8, records jointly stipulated facts. Paragraph 19 records acknowledged violations and paragraph 20 orders the agreed public reprimand. These passages support the incident and outcome. They do not independently identify the underlying disciplinary allegation.
+
+At AI Incident Law `ab9e81a`, `aiel-2026-069-determination` links only to `aiel-2026-069-allegation` through `decides`. Hold acceptance of that mapping and the dependent link until the record supports a distinct claim or a separate migration decision resolves the dependency. Preserve the incident, stipulated facts, outcome, identifiers and existing links. The hold authorizes no deletion or reclassification.
+
+### AIEL-2026-049 opening brief verification correction approved
+
+On 2026-12-23 Sam Rogers approved correcting the opening-brief sequence in `error_description` and `mitigation_gap` for AIEL-2026-049. Azar reported asking a consultant to prepare an AI-assisted draft. The consultant warned him to check the citations. Azar said he asked a paralegal to check them before an AI system shortened the brief. The court found no indication that he checked for citation changes afterward. Azar attributed the errors to the shortening step.
+
+Describe the gap as a lack of evidence of renewed verification after editing. Do not infer that the initial check was completed, that Azar ignored the warning or that no review occurred. Keep the reply brief separate.
+
+The [February 18 appellate opinion, B329314, section I](https://websitedc.s3.amazonaws.com/documents/EFD_USA_v_BAND_PRO_FILM_AND_DIGITAL_IN_USA_18_February_2026.pdf#page=4) supports this sequence. The [March 13 modification](https://casemine.com/judgement/us/69b561fb17c547604acb9d2e) concerns a different passage. Both sources are third-party copies. The retained June 10 conference list establishes the denial of review only. Owner source admission, implementation and verification remain pending.
+
+### AIEL-2026-049 citation classification correction approved
+
+On 2026-12-23 Sam Rogers approved changing `error_type` from `hallucinated authority` to `fabricated quotations and misrepresented holdings`, the existing category used for AIEL-2026-070. Replace the `hallucinated-citations` tag with `fabricated-quotations` and `misrepresented-holdings`. Preserve unrelated tags.
+
+Identify the actual text and holdings of the cited California decisions in `canonical_source_conflicted`. Align the title and description with the defects identified in [B329314, section I and footnote 6](https://websitedc.s3.amazonaws.com/documents/EFD_USA_v_BAND_PRO_FILM_AND_DIGITAL_IN_USA_18_February_2026.pdf#page=3). The court identified invented quotations attributed to real decisions in both briefs and misstatements of what the authorities decided. Remove the assertion that the cited cases did not exist. Preserve the [opening brief verification sequence](#aiel-2026-049-opening-brief-verification-correction-approved). Owner source admission and implementation remain pending.
+
+### AIEL-2026-049 co-counsel characterization correction approved
+
+On 2026-12-23 Sam Rogers approved removing the characterization of Mitchell Keiter as exonerated from `error_description`, `reliance_or_harm` and `notes_on_resolution`. Use the following account consistently across those fields.
+
+> Mitchell Keiter signed the reply brief and stated that his responsibility was limited to formatting and filing it. The court imposed the $900 sanction on David Azar alone.
+
+The [appellate opinion, section I](https://websitedc.s3.amazonaws.com/documents/EFD_USA_v_BAND_PRO_FILM_AND_DIGITAL_IN_USA_18_February_2026.pdf#page=4) identifies Azar as the signer of the opening brief and Keiter as the signer of the reply. Attribute the description of Keiter’s limited responsibility to him. The sanction against Azar alone does not establish a broader finding of exoneration. Preserve the petition disposition, identifiers and both earlier corrections. Owner source admission, implementation and verification remain pending.
+
 ## Decision 10 approved, who asserted the claim
 
 The [Allegation schema](../../../schema/allegation.schema.json) distinguishes `asserted_by_party` from `related_to_party` and `asserted_by_adopter`. At AI Incident Law `ab9e81a`, all 71 active Allegations link to a Party marked as deployer through `related_to_party`. All use the same legacy `asserted_by` fallback reporting that the indexed fields do not identify the asserting party. None supplies `asserted_by_party`. This describes the export. The underlying source may identify the speaker.
@@ -134,6 +204,16 @@ The [Allegation schema](../../../schema/allegation.schema.json) distinguishes `a
 In 2024 BCCRT 149, paragraph 3 attributes the reliance and refund claim to Moffatt. Paragraph 4 attributes the procedural objection to Air Canada. The [proceeding example](../../../examples/air-canada/records/proceeding-moffatt.json) identifies their roles in the case. The [reliance example](../../../examples/air-canada/records/allegation-reliance.json) identifies Moffatt as the asserting party and Air Canada as the related party.
 
 Sam Rogers approved this standard for v1 on 2026-12-23. Attribute each claim to a Party only when the source connects that Party to that particular assertion. A proceeding role, a deployer link, the body reporting the claim or the adopter publishing it alone cannot establish who made it. An otherwise supported claim may retain an unknown speaker. Preserve that uncertainty without guessing an identity.
+
+### AIEL-2025-006 claim wording correction approved
+
+On 2026-12-23 Sam Rogers approved this v1 Allegation summary for AIEL-2025-006 under decisions 8–10.
+
+> The U.S. Army Corps of Engineers alleged that Huffman Construction’s post-hearing reply brief appeared to rely on AI because it contained false or misleading citations to the hearing transcript, the Rule 4 file and case law.
+
+The [October 23, 2025 Board decision](https://websitedc.s3.amazonaws.com/documents/Huffman_Construction_LLC_Hamady_10.23.25_Non-Disp_Decision.pdf#page=2), ASBCA Nos. 62591 and 62783, identifies the reply brief in paragraph 4 and attributes the motion to strike to the Corps in paragraph 5. Identify the Corps as the asserting party. Keep counsel’s admission in paragraph 6 and the Board’s independent findings in paragraph 7 separate from the Corps’ allegation. Preserve the qualification that AI use appeared likely to the Corps.
+
+The reviewed copy is hosted by a third party. Owner source admission, implementation and verification remain pending. Preserve the incident, outcome, identifiers and existing dates.
 
 ## Decision 11 approved, participation in a proceeding
 
@@ -225,6 +305,16 @@ In AIEL-2026-071 at AI Incident Law `ab9e81a`, the retained order reports counse
 
 Sam Rogers approved this standard for v1 on 2026-12-23. Allow a reviewer to mark a precisely attributed statement of uncertainty as supported when the source expressly establishes that uncertainty. Preserve whose knowledge or finding is limited and in what context. Silence or missing evidence alone cannot establish that the source declared the fact unknown. Keep any unsupported assertion about the event separate. Under the [report contract](../../contracts/conformance-report-v1.md), an unknown or conflicted review outcome still blocks acceptance.
 
+### AIEL-2026-071 drafting correction approved
+
+Sam Rogers approved this wording correction on 2026-12-23 under decision 21. In AIEL-2026-071, replace only the last sentence of `error_description` with the following sentence.
+
+> In his concurrence, Judge Glickman said it was unknown whether Hall also used the tool to draft the brief.
+
+The retained Douglas order in No. 24-CV-1099, PDF page 2, reports counsel’s use of the search tool to locate authorities and her failure to verify the citations. Judge Glickman’s concurrence, PDF page 19 (printed page 18), expressly leaves drafting use unknown. The PDF and transcript at AI Incident Law `ab9e81a` matched the admission receipt. The existing field receipt repeats the unsupported sentence.
+
+Preserve the reported research use, verification failure, classification, identifiers and dates. Owner implementation remains pending. Refresh the field evidence with both passages and verify the regenerated copies. The correction leaves the separate Allegation migration under decisions 8 and 9 open.
+
 ## Decision 22 approved, when a search can establish absence
 
 At AI Incident Law `ab9e81a`, the 71 unique active Allegations in `api/v1/of/allegations.json` matched the count in `api/v1/of/index.json`. Checking every object for the top-level key `asserted_by_party` found zero occurrences. That supports a claim about the field in this export. It cannot establish that the underlying sources identify no asserting parties. Paragraph 3 of 2024 BCCRT 149 attributes the refund claim to Moffatt.
@@ -306,6 +396,36 @@ In the [Italy example](#decision-17-approved-authority-roles-for-an-instrument),
 
 Sam Rogers approved this amendment to decisions 1, 20 and 25 on 2026-12-23. When an adopter withdraws an assertion or narrows it, the adopter SHOULD retain available evidence, gaps and conflict details for the discarded portion. Missing detail alone does not block correction. Document the change under the existing correction rules. Check affected mappings and require support for every retained or replacement claim, including any assertion about why the old claim was wrong. Preserve material qualifications, identifier continuity and the [existing acceptance requirements](../../v1-acceptance-contract.md).
 
+### AIEL-2026-040 referral correction approved
+
+On 2026-12-23 Sam Rogers approved withdrawing the unsupported Colorado State Bar referral from AIEL-2026-040 under decisions 20 and 31. Remove the affirmative referral statements from `error_description` and `reliance_or_harm` and remove the `bar-referral` tag. Replace “Bar referral confirmed” in `notes_on_resolution` with the following sentence.
+
+> The court considered referring Kachouroff to the Virginia Bar and declined to do so.
+
+The [Coomer order, document 424](https://storage.courtlistener.com/recap/gov.uscourts.cod.215068/gov.uscourts.cod.215068.424.0.pdf#page=13), dated May 7, 2026, describes a proposed Virginia referral on page 13 and declines it on page 15. The operative terms on pages 16–17 do not establish a Colorado referral. Leave any separate action outside the order unresolved. Owner implementation and verification of the regenerated Allegation and Determination remain pending. This disposition covers only the referral.
+
+### AIEL-2026-040 monetary sanction correction approved
+
+On 2026-12-23 Sam Rogers approved correcting the monetary attribution in `error_title`, `error_description`, `reliance_or_harm` and `notes_on_resolution`. Use the following wording in the resolution notes alongside the [approved referral correction](#aiel-2026-040-referral-correction-approved).
+
+> The court imposed a $5,000 sanction jointly and severally on Christopher Kachouroff and McSweeney Cynkar & Kachouroff PLLC. The earlier order imposed $3,000 on Kachouroff and his firm and a separate $3,000 on Jennifer DeMaster. The court reported cumulative sanctions of $8,000 for Kachouroff.
+
+The [Coomer order, document 424](https://storage.courtlistener.com/recap/gov.uscourts.cod.215068/gov.uscourts.cod.215068.424.0.pdf#page=4), page 4, recounts the earlier sanctions. Page 16 attributes the $8,000 to Kachouroff. Paragraph 3 on pages 16–17 imposes a single $5,000 sanction. Keep DeMaster’s sanction separate. Leave payment and any AI use by the firm unasserted. Owner implementation remains pending.
+
+### AIEL-2026-040 later filing attribution correction approved
+
+On 2026-12-23 Sam Rogers approved retaining AIEL-2026-040 under AI Incident Law’s undetermined attribution rule. Preserve Kachouroff’s admission of AI use for the earlier brief as historical context. The later response, document 404, attributed a real district court decision to the Tenth Circuit and misstated its holding. The [Coomer order, document 424](https://storage.courtlistener.com/recap/gov.uscourts.cod.215068/gov.uscourts.cod.215068.424.0.pdf#page=13), pages 2, 4–5, 9–10 and 13, distinguishes the earlier admission from the later verification failure. The court questioned counsel’s account and left the cause of the later error undetermined.
+
+| Field | Approved treatment |
+|---|---|
+| `ai_system_name` | Unspecified AI (raised in the record; attribution not determined) |
+| `error_type` | Misattributed authority and misrepresented holding |
+| `confidence_score` | `medium` |
+| `tags` | Replace `admitted-ai` with `attribution-not-determined`. |
+| `notes_on_resolution` | Include the court’s qualification “regardless of whether it was initially AI-generated or not” (page 13). |
+
+Describe the later citation defect consistently in the title, description, verification gap and harm summary. Leave AI causation unresolved. Preserve the approved referral and monetary corrections, stable identifier and dates. Owner admission evidence and regeneration remain pending.
+
 ## Decision 32 approved, scope of unresolved review questions
 
 At AI Incident Law `ab9e81a`, the same `source_review_unresolved` list for AIEL-2025-004 appears on five records, including the court and the Determination. The retained order, ECF 181, page 17, directs Ayala to pay $3,000. The receipt leaves payment unverified. Reporting the penalty ordered requires no investigation of later payment. Payment matters only if a claim or an applicable inclusion criterion depends on it.
@@ -350,4 +470,4 @@ Meeting this threshold qualifies the tested configuration for further evaluation
 
 As of 2026-12-23, decisions 1–36 are approved. No further evidence-sufficiency rule is queued. The [review ledger](../g2-g4-86597c5/README.md#review-ledger) maps to existing decisions. Apply decisions 4–5 to operator evidence (R01), 6 to categories (R02), 2–3 to authority and jurisdiction (R07 and R21), and 7–9 and 20 to wording and scope (R08).
 
-MR-SOURCE remains pending. Review the three Utah classifications, the PubLedge draft locator and the held AI Incident Law mappings with their owners. Reassess the complete candidate inventory, including historical notices, before any supported outcome. Bring a new policy question to the steward only when a concrete case exposes a gap. Record migration and identifier changes require separate decisions.
+MR-SOURCE remains pending. Verify the approved EveryAILaw, PubLedge, [AIEL-2024-001](#aiel-2024-001-claim-wording-correction-approved), [AIEL-2025-006](#aiel-2025-006-claim-wording-correction-approved), [AIEL-2026-034](#aiel-2026-034-quotation-correction-approved) and [AIEL-2026-071](#aiel-2026-071-drafting-correction-approved) corrections after owner implementation. For AIEL-2026-049 verify the [opening brief sequence](#aiel-2026-049-opening-brief-verification-correction-approved), [citation classification](#aiel-2026-049-citation-classification-correction-approved) and [co-counsel characterization](#aiel-2026-049-co-counsel-characterization-correction-approved) together. For AIEL-2026-040 verify the [referral](#aiel-2026-040-referral-correction-approved), [monetary sanction](#aiel-2026-040-monetary-sanction-correction-approved) and [later filing attribution](#aiel-2026-040-later-filing-attribution-correction-approved) together. Preserve the [AIEL-2026-069 mapping hold](#aiel-2026-069-allegation-mapping-hold-approved) and review remaining AI Incident Law mappings. Reassess the complete candidate inventory, including historical notices, before any supported outcome. Bring a new policy question to the steward only when a concrete case exposes a gap. Record migration and identifier changes require separate decisions.
