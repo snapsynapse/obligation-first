@@ -169,6 +169,14 @@ On 2026-12-23 Sam Rogers approved the same v1 Allegation summary for AI Incident
 
 Apply the paraphrase to the owner projection, example and mirror during coordinated migration. Preserve identifiers, the cross-repository link and the owner’s decision to keep the matter searchable outside admitted AI-incident counts. Implementation and verification remain pending.
 
+### AIEL-2026-023 Allegation mapping hold approved
+
+On 2026-12-24 Sam Rogers approved retaining AIEL-2026-023 in AI Incident Law and holding v1 acceptance of its Allegation mapping under decision 9. Preserve the incident, ruling, identifiers and existing links. The [verification wording correction](#aiel-2026-023-verification-wording-approved) stands independently.
+
+The [April 3 Sixth Circuit opinion in United States v. Farris](https://cases.justia.com/federal/appellate-courts/ca6/25-5623/25-5623-2026-04-03.pdf?ts=1775241085#page=3), pages 2–5, describes the court’s concerns about the briefs, its inquiry, Howe’s admissions and the court’s findings. The passage from the February 23 show-cause order asks about drafting, AI use and citation checks. It does not independently identify an allegation of misconduct. The full order was not located in the targeted search. Farris’s challenge to his sentence is a separate matter.
+
+At AI Incident Law `5f0deac`, the Proceeding’s `hasAllegation` and the Determination’s `decides` each point only to `aiel-2026-023-allegation`. Hold acceptance of both links with the mapping until evidence identifies a distinct claim or a separate migration decision resolves the dependency.
+
 ### AIEL-2026-069 Allegation mapping hold approved
 
 On 2026-12-23 Sam Rogers approved retaining AIEL-2026-069 in AI Incident Law while holding its Allegation mapping for v1 under decision 9. The [Mitchell final order, D2026-16](https://foiadocuments.uspto.gov/oed/Mitchell-Order-D2026-16-Redacted.pdf), paragraphs 6–8, records jointly stipulated facts. Paragraph 19 records acknowledged violations and paragraph 20 orders the agreed public reprimand. These passages support the incident and outcome. They do not independently identify the underlying disciplinary allegation.
@@ -214,6 +222,36 @@ On 2026-12-23 Sam Rogers approved this v1 Allegation summary for AIEL-2025-006 u
 The [October 23, 2025 Board decision](https://websitedc.s3.amazonaws.com/documents/Huffman_Construction_LLC_Hamady_10.23.25_Non-Disp_Decision.pdf#page=2), ASBCA Nos. 62591 and 62783, identifies the reply brief in paragraph 4 and attributes the motion to strike to the Corps in paragraph 5. Identify the Corps as the asserting party. Keep counsel’s admission in paragraph 6 and the Board’s independent findings in paragraph 7 separate from the Corps’ allegation. Preserve the qualification that AI use appeared likely to the Corps.
 
 The reviewed copy is hosted by a third party. Owner source admission, implementation and verification remain pending. Preserve the incident, outcome, identifiers and existing dates.
+
+### AIEL-2026-027 Allegation mapping approved
+
+On 2026-12-24 Sam Rogers approved retaining the v1 Allegation mapping for AIEL-2026-027 under decisions 8–10. Identify Bruce Stewart as the asserting party and use this summary.
+
+> Bruce Stewart argued that the appellants’ opening brief misquoted real cases and cited other cases that appeared not to exist.
+
+The [April 24 opinion in Ibach v. Stewart, SC-2025-0106, pages 8–13](https://publicportal-api.alappeals.gov/courts/68f021c4-6a44-4735-9a76-5360b2e8af13/cms/case/47683AFC-2F85-469D-8562-9DCA094BB680/docketentrydocuments/D95CDD15-7428-4CC9-8389-3CC27AC88089#page=8) quotes Stewart’s response brief. Page 12 supports both parts of the claim. The excerpts do not attribute an allegation of AI use, defects in the later reply or a request for sanctions to Stewart. Keep the [show-cause order and Hall’s admission](https://publicportal-api.alappeals.gov/courts/68f021c4-6a44-4735-9a76-5360b2e8af13/cms/case/47683AFC-2F85-469D-8562-9DCA094BB680/docketentrydocuments/D95CDD15-7428-4CC9-8389-3CC27AC88089#page=28) separate from Stewart’s assertion. Keep the court’s findings and sanctions with the Determination.
+
+At AI Incident Law `5f0deac`, the Allegation uses the unidentified-assertor fallback. At migration, preserve the Allegation identifier, represent Stewart separately from Hall’s deployer link and verify `hasAllegation` and `decides` against the [court’s reasoning on pages 33–35](https://publicportal-api.alappeals.gov/courts/68f021c4-6a44-4735-9a76-5360b2e8af13/cms/case/47683AFC-2F85-469D-8562-9DCA094BB680/docketentrydocuments/D95CDD15-7428-4CC9-8389-3CC27AC88089#page=33). Owner source admission, implementation and verification remain pending.
+
+### AIEL-2026-030 Allegation mapping approved
+
+On 2026-12-24 Sam Rogers approved retaining the v1 Allegation mapping for AIEL-2026-030 under decisions 8–10 and 12. Identify Juli Gumina and STG Divorce Law as the two asserting parties and use this summary.
+
+> Juli Gumina and STG Divorce Law sought sanctions against Robert S. Hulvat, arguing that his initial appellate brief violated the Illinois Supreme Court’s AI policy and rules by citing nonexistent authorities and fictitious holdings.
+
+[Hulvat v. Gumina, 2026 IL App (3d) 240628-U, paragraph 23](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/63539016-cb02-4575-b3da-0dd0632244c1/Hulvat%20v.%20Gumina%202026%20IL%20App%20%283d%29%20240628-U.pdf#page=7) identifies both movants. The caption also names Jennifer B. Hulvat, but the passage does not attribute the motion to her. [Paragraph 24](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/63539016-cb02-4575-b3da-0dd0632244c1/Hulvat%20v.%20Gumina%202026%20IL%20App%20%283d%29%20240628-U.pdf#page=8) distinguishes the court’s own show-cause order. Keep Hulvat’s concession, the court’s citation count, its findings and the fee award separate from the assertion.
+
+At AI Incident Law `5f0deac`, the Allegation uses the unidentified-assertor fallback. At migration, preserve its identifier, represent each asserting party separately from Hulvat’s deployer link and verify `hasAllegation` and `decides` against [paragraph 28](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/63539016-cb02-4575-b3da-0dd0632244c1/Hulvat%20v.%20Gumina%202026%20IL%20App%20%283d%29%20240628-U.pdf#page=9) and [paragraph 37](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/63539016-cb02-4575-b3da-0dd0632244c1/Hulvat%20v.%20Gumina%202026%20IL%20App%20%283d%29%20240628-U.pdf#page=13). The court granted sanctions but declined to strike the brief and dismiss the appeal. Owner source admission, implementation and verification remain pending.
+
+### AIEL-2026-052 Allegation mapping approved
+
+On 2026-12-24 Sam Rogers approved retaining the v1 Allegation mapping for AIEL-2026-052 under decisions 8–10, 12 and 33. Identify Pete Bansen and Mary Ann Bansen as the asserting parties for the citation claim only. Use this summary.
+
+> Pete and Mary Ann Bansen argued that Daniel Del Biaggio’s opening brief misrepresented the holding of PLCM Group, Inc. v. Drexler and attributed a fictitious quotation to that decision.
+
+[Del Biaggio v. Bansen, A174647, July 10, 2026, introduction and section III](https://law.justia.com/cases/california/court-of-appeal/2026/a174647.html) identifies the respondents and describes the PLCM example in their brief. Keep the court’s separate identification of the Gorman quotation and its attribution of AI use out of the Bansens’ assertion. The court agreed that the PLCM quotation was fictitious. It rejected the argument that the appeal was frivolous and declined to award sanctions to the Bansens. Floyd’s sanction was payable to the court.
+
+At AI Incident Law `5f0deac`, the Allegation uses the unidentified-assertor fallback. At migration, preserve its identifier, represent both Bansens separately from Floyd’s deployer role and verify `hasAllegation` and `decides` against the narrow claim. The inferred `confirmed` disposition must not imply the Bansens prevailed on their motion. Owner source admission, implementation and verification remain pending.
 
 ## Decision 11 approved, participation in a proceeding
 
@@ -299,6 +337,16 @@ In the [PubLedge agreement used for decisions 12 and 13](#worked-example-for-dec
 
 Sam Rogers approved this standard for v1 on 2026-12-23. Treat evidence as sufficient when a reviewer can establish every material part of the claim from the identified passage or passages in context, without supplying an unstated premise. One document can suffice. When only part of a claim is supported, narrow it to the supported statement or leave the full claim unresolved. Record what is missing. A link or document label alone cannot establish what the contents support.
 
+### AIEL-2026-023 verification wording approved
+
+On 2026-12-24 Sam Rogers approved one correction across two AI Incident Law fields under decisions 20 and 21. In `error_description`, replace “without verifying the authorities” with “without adequately verifying the authorities”. Replace `mitigation_gap` with the following sentence.
+
+> The court found that Howe relied on staff to supervise AI-generated work and inadequately verified the citations before filing.
+
+In [United States v. Farris, No. 25-5623, April 3, 2026](https://cases.justia.com/federal/appellate-courts/ca6/25-5623/25-5623-2026-04-03.pdf?ts=1775241085#page=4), page 1 describes insufficient verification, page 4 records Howe’s admission and page 5 addresses supervision. These passages do not establish that nobody checked any citation. This limit concerns the evidence reviewed. The court did not expressly declare the extent of checking unknown.
+
+Keep the other fields, identifiers and dates unchanged. Owner source admission, implementation and verification remain pending. Preserve the [separate mapping hold](#aiel-2026-023-allegation-mapping-hold-approved).
+
 ## Decision 21 approved, evidence of uncertainty
 
 In AIEL-2026-071 at AI Incident Law `ab9e81a`, the retained order reports counsel’s account of using a search tool to locate authorities. The concurrence expressly leaves open whether counsel also used it to draft the brief. That passage supports a statement about what the concurrence left unresolved. It establishes neither use nor non-use for drafting. The exported description instead attributes affirmative drafting use to the order.
@@ -343,6 +391,16 @@ In 2024 BCCRT 149, paragraphs 15–17, the tribunal reports that the chatbot inv
 
 Sam Rogers approved this standard for v1 on 2026-12-23. Before marking a claim conflicted, check whether the evidence addresses the same proposition, scope and time. Preserve each account and its attribution. If material evidence remains incompatible, block acceptance of the disputed claim and record what would resolve it. A reviewer may still support an accurate account of the disagreement. Document the basis for any resolution. Citation count alone cannot settle the conflict.
 
+### AIEL-2026-030 citation description correction approved
+
+On 2026-12-24 Sam Rogers approved the following description of the citation defects in AI Incident Law `error_description` under decisions 20, 25 and 33.
+
+> The court listed nine citations in Hulvat’s initial brief as referring to nonexistent cases. It explained that Hulvat miscited a real case, Krumwiede v. Tremco, Inc., and attributed a quotation to it that the decision does not contain. The court also identified misrepresented holdings in real cases.
+
+[Hulvat v. Gumina, 2026 IL App (3d) 240628-U, paragraph 29](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/63539016-cb02-4575-b3da-0dd0632244c1/Hulvat%20v.%20Gumina%202026%20IL%20App%20%283d%29%20240628-U.pdf#page=9) lists nine entries, explains the Krumwiede discrepancy and separately identifies Lehr as an example of a misrepresented holding. Preserve the court’s count and qualification together. Do not infer a revised total.
+
+Keep the AI policy and appellate rule findings and the [approved error date](#aiel-2026-030-error-date-correction-approved). This correction concerns the incident description only. Owner source admission, implementation and verification remain pending.
+
 ## Decision 26 approved, retained copies and mirrors
 
 For AIEL-2026-032 at AI Incident Law `ab9e81a`, the owner receipt identifies a Justia copy of the March 5, 2026 opinion in D085584 together with the March 13 modifying order. The retained PDF and extracted text match their recorded digests. These checks establish consistency with the receipt. They cannot authenticate the original filing or establish later events.
@@ -360,6 +418,96 @@ Sam Rogers approved this standard for v1 on 2026-12-23. When a claim about an or
 For AIEL-2024-010 at AI Incident Law `ab9e81a`, the Department of Justice case page gives a first-party account of the government’s filing of a Statement of Interest and summarizes the plaintiffs’ allegations. The court’s final order, ECF 135, paragraph 9, documents settlement approval. Neither the government’s account of the allegations nor settlement approval alone establishes liability.
 
 Sam Rogers approved this standard for v1 on 2026-12-23. Assess the source’s role for each claim. Identify what the author directly records, what the author reports from others and what the author infers. A document may serve several roles. Preserve attribution and apply the owner’s admission requirements to each use. A document-wide label such as `official` or `primary` cannot by itself settle the evidentiary weight of every passage.
+
+### AIEL-2026-027 attribution correction approved
+
+On 2026-12-24 Sam Rogers approved replacing the first two sentences of AI Incident Law `error_description` under decisions 20, 28 and 33 with this paraphrase.
+
+> The Supreme Court of Alabama identified numerous invalid, inaccurate or irrelevant citations in W. Perry Hall’s briefs. The reply brief attributed two misquotations in the opening brief to Hall’s first use of an AI research tool. At the hearing, Hall admitted that many authorities cited in his briefs did not exist and that he had improperly used AI to obtain them.
+
+The [April 24 opinion in Ibach v. Stewart, SC-2025-0106, page 2](https://publicportal-api.alappeals.gov/courts/68f021c4-6a44-4735-9a76-5360b2e8af13/cms/case/47683AFC-2F85-469D-8562-9DCA094BB680/docketentrydocuments/D95CDD15-7428-4CC9-8389-3CC27AC88089#page=2) describes the citation defects. [Pages 13–14](https://publicportal-api.alappeals.gov/courts/68f021c4-6a44-4735-9a76-5360b2e8af13/cms/case/47683AFC-2F85-469D-8562-9DCA094BB680/docketentrydocuments/D95CDD15-7428-4CC9-8389-3CC27AC88089#page=13) distinguish the reply brief’s explanation about two secondary sources from the court’s broader assessment of the reply. [Pages 28–29](https://publicportal-api.alappeals.gov/courts/68f021c4-6a44-4735-9a76-5360b2e8af13/cms/case/47683AFC-2F85-469D-8562-9DCA094BB680/docketentrydocuments/D95CDD15-7428-4CC9-8389-3CC27AC88089#page=28) report Hall’s admission at the February 4 hearing.
+
+Preserve the final sentence about dismissal and sanctions, the existing AI attribution, identifiers and dates. Owner source admission, implementation and verification remain pending. See the [verification scope correction](#aiel-2026-027-verification-scope-correction-approved).
+
+### AIEL-2026-027 verification scope correction approved
+
+On 2026-12-24 Sam Rogers approved replacing “No verification of AI-generated authorities before filing.” in AI Incident Law `mitigation_gap` under decisions 20, 28 and 33.
+
+> In the reply brief, Hall acknowledged relying on AI summaries of two articles without independently checking the original texts.
+
+The [April 24 opinion in Ibach v. Stewart, SC-2025-0106, pages 13–14](https://publicportal-api.alappeals.gov/courts/68f021c4-6a44-4735-9a76-5360b2e8af13/cms/case/47683AFC-2F85-469D-8562-9DCA094BB680/docketentrydocuments/D95CDD15-7428-4CC9-8389-3CC27AC88089#page=13) quotes the reply brief at page 27, footnote 1. The acknowledgment concerns two secondary sources. Hall’s [hearing admission on page 28](https://publicportal-api.alappeals.gov/courts/68f021c4-6a44-4735-9a76-5360b2e8af13/cms/case/47683AFC-2F85-469D-8562-9DCA094BB680/docketentrydocuments/D95CDD15-7428-4CC9-8389-3CC27AC88089#page=28) concerns obtaining nonexistent authorities through AI. Neither passage establishes that Hall checked none of the citations.
+
+Keep the [incident description correction](#aiel-2026-027-attribution-correction-approved) and preserve identifiers and dates. Owner source admission, implementation and verification remain pending. See the [approved Allegation mapping](#aiel-2026-027-allegation-mapping-approved).
+
+### AIEL-2026-030 tool attribution correction approved
+
+On 2026-12-24 Sam Rogers approved setting AI Incident Law `ai_system_name` to “Generative AI legal research tool (unnamed in the order)” under decisions 20 and 28. Replace the quoted tool language in `error_description` with this paraphrase.
+
+> According to the court, Hulvat acknowledged that using generative AI to draft his initial brief caused the citation errors. He said he relied on a legal research tool in good faith.
+
+[Hulvat v. Gumina, 2026 IL App (3d) 240628-U, paragraphs 1 and 3](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/63539016-cb02-4575-b3da-0dd0632244c1/Hulvat%20v.%20Gumina%202026%20IL%20App%20%283d%29%20240628-U.pdf#page=1) describe the court’s finding of AI misuse and its show-cause inquiry. [Paragraph 30](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/63539016-cb02-4575-b3da-0dd0632244c1/Hulvat%20v.%20Gumina%202026%20IL%20App%20%283d%29%20240628-U.pdf#page=10) summarizes Hulvat’s response. Attribute the good-faith assertion to Hulvat. The order does not present the tool description as his verbatim words.
+
+Preserve the court’s findings concerning AI policy and appellate rules alongside the [approved citation description](#aiel-2026-030-citation-description-correction-approved). Owner source admission, implementation and verification remain pending.
+
+### AIEL-2026-030 verification scope correction approved
+
+On 2026-12-24 Sam Rogers approved replacing “No verification of AI-generated authorities before filing.” in AI Incident Law `mitigation_gap` under decisions 20 and 28.
+
+> Hulvat failed to ensure the accuracy of AI-generated citations before filing his initial appellate brief.
+
+[Hulvat v. Gumina, 2026 IL App (3d) 240628-U, paragraphs 29–30](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/63539016-cb02-4575-b3da-0dd0632244c1/Hulvat%20v.%20Gumina%202026%20IL%20App%20%283d%29%20240628-U.pdf#page=9) describe the errors and Hulvat’s explanation. [Paragraph 32](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/63539016-cb02-4575-b3da-0dd0632244c1/Hulvat%20v.%20Gumina%202026%20IL%20App%20%283d%29%20240628-U.pdf#page=11) discusses intentional failure to review in another case. Paragraph 34 addresses the duty of accuracy. [Paragraph 37](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/63539016-cb02-4575-b3da-0dd0632244c1/Hulvat%20v.%20Gumina%202026%20IL%20App%20%283d%29%20240628-U.pdf#page=13) finds Hulvat’s Rule 375(a) violation willful. These passages do not establish that he checked no citations.
+
+Preserve the [tool attribution correction](#aiel-2026-030-tool-attribution-correction-approved), identifier and dates as separately reviewed. Owner source admission, implementation and verification remain pending.
+
+### AIEL-2026-052 verification plan correction approved
+
+On 2026-12-24 Sam Rogers approved replacing AI Incident Law `mitigation_gap` under decisions 20, 28 and 33 with the following wording.
+
+> Floyd said he asked his paralegal to check the quotations he added. She said she had checked an earlier draft and believed Floyd had verified the additions. The court concluded that Floyd had planned no review of the added case law by a lawyer.
+
+[Del Biaggio v. Bansen, A174647, July 10, 2026, section III, pages 17–18](https://law.justia.com/cases/california/court-of-appeal/2026/a174647.html) distinguishes the two declarations from the court’s assessment of Floyd’s plan. The paralegal’s account of checking an earlier draft does not establish that she checked Floyd’s later additions. The court found that the planned paralegal check would itself have been inadequate.
+
+The reviewed opinion is a third-party copy. Owner source admission, implementation and verification remain pending.
+
+### AIEL-2026-052 citation classification correction approved
+
+On 2026-12-24 Sam Rogers approved changing AI Incident Law `error_type` from `hallucinated authority` to `fabricated quotations and misrepresented holdings`. Replace the `hallucinated-citations` tag with `fabricated-quotations` and `misrepresented-holdings`. Preserve unrelated tags. This follows the [AIEL-2026-049 precedent](#aiel-2026-049-citation-classification-correction-approved) and uses the existing category and tags from AIEL-2026-070.
+
+[Del Biaggio v. Bansen, A174647, July 10, 2026, section III, pages 16–18](https://law.justia.com/cases/california/court-of-appeal/2026/a174647.html) identifies fictitious quotations attributed to PLCM and Gorman and explains that PLCM did not address paralegal fees. The court also identifies a misdescription of the fee provision involved in Guinn. Preserve footnote 6’s qualification about the extent of AI attribution. Classifying the defects does not establish that AI caused every citation error.
+
+Owner source admission, implementation and verification remain pending.
+
+### AIEL-2026-054 AI attribution correction approved
+
+On 2026-12-24 Sam Rogers approved replacing the first sentence of AI Incident Law `error_description` under decisions 20, 28 and 33 with this wording.
+
+> Assistant District Attorney Deborah Leslie acknowledged using AI-assisted legal research to prepare the State’s briefs opposing a new trial and its proposed order denying that motion. She included some AI-generated citations without independently verifying them.
+
+[Payne v. The State, S26A0459, section 1, pages 2–3](https://cases.justia.com/georgia/supreme-court/2026-s26a0459.pdf?ts=1777982645#page=2) and the [March 27 supplemental brief, pages 2–3, and Leslie’s affidavit, pages 11–17](https://scribd.com/document/1019703272/S26A0459-APPELLEE-Supplemental-Brief) support the trial-stage attribution. Separately retain the withdrawal of reliance on nine authorities cited in the State’s December 16, 2025 appellate brief. The withdrawal establishes neither use nor non-use of AI to draft that brief.
+
+Preserve the [approved error year](#aiel-2026-054-error-year-correction-approved). The reviewed sources are a slip opinion and a third-party copy of the filing. Owner source admission, implementation and verification remain pending.
+
+### AIEL-2026-054 trial court attribution correction approved
+
+On 2026-12-25 Sam Rogers approved two linked edits under decisions 20, 28 and 33. Replace the original second sentence of AI Incident Law `error_description` about signing the proposed order. Keep the [approved opening sentences](#aiel-2026-054-ai-attribution-correction-approved).
+
+> Leslie said the trial court revised her draft. The Supreme Court of Georgia found that the order denying a new trial was largely prepared by Leslie and contained fictitious or misattributed citations.
+
+Replace `mitigation_gap` with the following wording.
+
+> Leslie did not independently verify some AI-generated citations. Citation errors remained in the trial court’s final order.
+
+[Leslie’s affidavit, page 18 of the March 27 filing](https://scribd.com/document/1019703272/S26A0459-APPELLEE-Supplemental-Brief) describes revisions. [Payne v. The State, S26A0459, pages 1–2 and 5](https://cases.justia.com/georgia/supreme-court/2026-s26a0459.pdf?ts=1777982645#page=1) identifies who largely prepared the order, the citation defects and the remand instructions. These passages do not establish how extensively the judge checked citations or that the judge used AI. Owner source admission, implementation and verification remain pending.
+
+### AIEL-2026-054 citation count clarification approved
+
+On 2026-12-25 Sam Rogers approved replacing the original final sentence of AI Incident Law `error_description` under decisions 20, 28 and 33. Preserve the [AI attribution](#aiel-2026-054-ai-attribution-correction-approved) and [trial court attribution](#aiel-2026-054-trial-court-attribution-correction-approved) edits.
+
+> The Supreme Court of Georgia initially flagged nine citations in the trial court’s order. Leslie listed twelve problematic citations across the State’s trial-court briefs, including a repeated citation. Some authorities appeared in both the briefs and the order. Leslie separately withdrew reliance on nine authorities cited in the State’s appellate brief.
+
+[Payne v. The State, S26A0459, section 1 and footnote 2](https://cases.justia.com/georgia/supreme-court/2026-s26a0459.pdf?ts=1777982645#page=2) distinguishes the initial inquiry from the appellate withdrawal. Footnote 2 identifies Bryant and Hamm in both the trial briefing and the order. The court identified Hamm separately from Leslie’s list. [Leslie’s affidavit, page 15 of the March 27 filing](https://scribd.com/document/1019703272/S26A0459-APPELLEE-Supplemental-Brief) lists four entries for May 2, seven for August 8 and one for August 19. Rumph appears in the May 2 and August 8 lists. Do not sum the counts or treat them as counts of distinct authorities.
+
+Check the slip opinion and third-party filing copy against the final opinion and original filing at owner admission. Implementation and verification remain pending.
 
 ## Decision 29 approved, calculated values
 
@@ -438,6 +586,64 @@ The [retained New York S8828 excerpt](../../fixtures/source-meaning-v1/cases.jso
 
 Sam Rogers approved this standard for v1 on 2026-12-23. Adopters MAY select which claims to extract within their declared scope. They MUST preserve every qualification that materially affects a selected claim. They SHOULD disclose coverage limits wherever readers could reasonably assume completeness. An explicit claim of completeness MUST be supported by a reproducible review for omissions across the defined scope and source version. Existing owner and conformance requirements still apply.
 
+### AIEL-2026-027 filing restriction correction approved
+
+On 2026-12-24 Sam Rogers approved replacing “barred from further filings absent leave” in AI Incident Law `notes_on_resolution` under decisions 20 and 33. Use this wording for the filing restriction.
+
+> prohibited from filing anything further in the Supreme Court of Alabama unless another attorney in good standing with the Alabama State Bar signs the filing under Rule 25A, Ala. R. App. P.
+
+In [Ibach v. Stewart, SC-2025-0106, April 24, 2026, page 36, item 3](https://publicportal-api.alappeals.gov/courts/68f021c4-6a44-4735-9a76-5360b2e8af13/cms/case/47683AFC-2F85-469D-8562-9DCA094BB680/docketentrydocuments/D95CDD15-7428-4CC9-8389-3CC27AC88089#page=36), the Supreme Court of Alabama requires another qualifying attorney’s signature for further filings in that court. The existing wording implies a requirement to obtain the court’s permission.
+
+This approval covers the filing restriction only. Preserve identifiers and dates. Owner source admission and implementation remain pending. Verify both `remedy.notes` and `notes` in the regenerated Determination and its copies.
+
+### AIEL-2026-027 monetary sanctions correction approved
+
+On 2026-12-24 Sam Rogers approved the following monetary terms for AI Incident Law `notes_on_resolution` under decisions 32 and 33.
+
+> The court ordered Hall to pay Bruce Stewart $17,200 in attorney fees and costs, including any amount already paid to Stewart. It also ordered Hall to pay double the appeal costs payable to the court.
+
+The [April 24 opinion in Ibach v. Stewart, SC-2025-0106, page 36, items 1–2](https://publicportal-api.alappeals.gov/courts/68f021c4-6a44-4735-9a76-5360b2e8af13/cms/case/47683AFC-2F85-469D-8562-9DCA094BB680/docketentrydocuments/D95CDD15-7428-4CC9-8389-3CC27AC88089#page=36) distinguishes the two payees and includes prior payments to Stewart in the award. [Page 29](https://publicportal-api.alappeals.gov/courts/68f021c4-6a44-4735-9a76-5360b2e8af13/cms/case/47683AFC-2F85-469D-8562-9DCA094BB680/docketentrydocuments/D95CDD15-7428-4CC9-8389-3CC27AC88089#page=29) records Hall’s statement that he delivered a check to Stewart’s counsel. Report the order without inferring collection, satisfaction or an outstanding balance. No payment investigation is required for this claim.
+
+Preserve the [filing restriction](#aiel-2026-027-filing-restriction-correction-approved) and dismissal when assembling the resolution notes. Owner source admission and implementation remain pending. Verify both `remedy.notes` and `notes` in the regenerated Determination and its copies.
+
+### AIEL-2026-027 court referral addition approved
+
+On 2026-12-24 Sam Rogers approved adding the following sentence to AI Incident Law `notes_on_resolution` under decisions 20 and 33.
+
+> The court also referred Hall to the Alabama State Bar for possible discipline.
+
+The [April 24 opinion in Ibach v. Stewart, SC-2025-0106, page 36, item 4](https://publicportal-api.alappeals.gov/courts/68f021c4-6a44-4735-9a76-5360b2e8af13/cms/case/47683AFC-2F85-469D-8562-9DCA094BB680/docketentrydocuments/D95CDD15-7428-4CC9-8389-3CC27AC88089#page=36) records the court’s referral. Hall’s statement that he had reported himself on [page 29](https://publicportal-api.alappeals.gov/courts/68f021c4-6a44-4735-9a76-5360b2e8af13/cms/case/47683AFC-2F85-469D-8562-9DCA094BB680/docketentrydocuments/D95CDD15-7428-4CC9-8389-3CC27AC88089#page=29) describes a separate event. The referral establishes no subsequent disciplinary outcome.
+
+Preserve the [monetary terms](#aiel-2026-027-monetary-sanctions-correction-approved), [filing restriction](#aiel-2026-027-filing-restriction-correction-approved) and dismissal. Owner source admission and implementation remain pending. Verify both `remedy.notes` and `notes` in the regenerated Determination and its copies.
+
+### AIEL-2026-030 sanction and judgment clarification approved
+
+On 2026-12-24 Sam Rogers approved the following wording for the monetary portion of AI Incident Law `notes_on_resolution` under decisions 20 and 33.
+
+> The court sanctioned Hulvat under Illinois Supreme Court Rule 375(b). Under Rule 366, it entered a $3,178 judgment against Hulvat in favor of Juli Gumina and STG Divorce Law, including $3,151 in attorney fees and $27 in costs.
+
+[Hulvat v. Gumina, 2026 IL App (3d) 240628-U, paragraphs 42–43](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/63539016-cb02-4575-b3da-0dd0632244c1/Hulvat%20v.%20Gumina%202026%20IL%20App%20%283d%29%20240628-U.pdf#page=16) specify the amounts, parties and rule for entering judgment. [Paragraph 55](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/63539016-cb02-4575-b3da-0dd0632244c1/Hulvat%20v.%20Gumina%202026%20IL%20App%20%283d%29%20240628-U.pdf#page=22) identifies the basis for the fee sanction and separately affirms the circuit court judgment. Preserve the statement that the dismissal of the complaint was affirmed. Do not infer payment.
+
+Owner source admission and implementation remain pending. Verify both `remedy.notes` and `notes` in the regenerated Determination and its copies.
+
+### AIEL-2026-030 harm attribution correction approved
+
+On 2026-12-24 Sam Rogers approved replacing AI Incident Law `reliance_or_harm` under decisions 20 and 33 with the following wording.
+
+> Counsel for Juli Gumina and STG Divorce Law spent additional time identifying and addressing Hulvat’s citation errors. The court excluded fees for work the appeal would have required anyway.
+
+[Hulvat v. Gumina, 2026 IL App (3d) 240628-U, paragraphs 41–42](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/63539016-cb02-4575-b3da-0dd0632244c1/Hulvat%20v.%20Gumina%202026%20IL%20App%20%283d%29%20240628-U.pdf#page=16) distinguish the additional work from ordinary appellate tasks. [Paragraph 37](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/63539016-cb02-4575-b3da-0dd0632244c1/Hulvat%20v.%20Gumina%202026%20IL%20App%20%283d%29%20240628-U.pdf#page=13) declines to dismiss the appeal as a sanction. Keep the separate affirmance of the complaint’s dismissal in the [resolution notes](#aiel-2026-030-sanction-and-judgment-clarification-approved). Do not attribute that outcome to the citation errors.
+
+Owner source admission, implementation and verification remain pending.
+
+### AIEL-2026-054 reinstatement conditions clarification approved
+
+On 2026-12-25 Sam Rogers approved the following replacement for the suspension and reinstatement portion of AI Incident Law `reliance_or_harm` under decisions 20 and 33.
+
+> The Supreme Court of Georgia suspended Leslie’s privilege to practice before it for six months. The court required her to complete and certify 12 hours of continuing legal education beyond the usual requirements, covering ethics, brief writing and proper use of AI software in the legal system. Once the suspension expired and she completed the coursework, she was required to demonstrate compliance in a petition for reinstatement.
+
+[Payne v. The State, S26A0459, section 3, pages 4–5](https://cases.justia.com/georgia/supreme-court/2026-s26a0459.pdf?ts=1777982645#page=4) specifies the scope of the suspension, certification of the additional education and a petition demonstrating compliance. Preserve the separate admonishments of Leslie and the Clayton County District Attorney’s Office. Do not infer a statewide suspension, completion of the requirements or reinstatement. Owner source admission, implementation and verification remain pending.
+
 ## Decision 34 approved, assisted evidence review
 
 In the same [New York excerpt](../../fixtures/source-meaning-v1/cases.json), section 1428(6) directs publication of a list of filers with specified contact information excluded. A tool looking for publication duties could correctly select this passage for review. As [case SM-010](../../fixtures/source-meaning-v1/labels.json) illustrates, the passage leaves open whether the filings themselves must be published.
@@ -449,6 +655,36 @@ Sam Rogers approved this standard for v1 on 2026-12-23. Reviewers MAY use a tool
 The [header in case SM-014](../../fixtures/source-meaning-v1/cases.json) identifies February 14, 2024 as the date the tribunal issued its decision. It supports the [Determination](../../../schema/determination.schema.json) field `issued_date`. The [reviewed label](../../fixtures/source-meaning-v1/labels.json) leaves the [Proceeding](../../../schema/proceeding.schema.json) field `filed_date` unresolved on that evidence. Decision 23 addresses which source version to use. A single version can describe several events.
 
 Sam Rogers approved this standard for v1 on 2026-12-23. A supplied date MUST be supported for the specific event, procedural stage and precision asserted. When the source establishes only a month, year or range, reviewers SHOULD preserve that precision in the evidence. Omit an optional exact date if the day is unknown. Never substitute a nearby event date or invent a day to fit the field. Correcting an unsupported date requires no search for a replacement unless an applicable requirement calls for one.
+
+### AIEL-2026-030 error date correction approved
+
+On 2026-12-24 Sam Rogers approved changing AI Incident Law `error_date` from `2026` to `2025-03-04` under decision 35. [Hulvat v. Gumina, 2026 IL App (3d) 240628-U, paragraph 23](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/63539016-cb02-4575-b3da-0dd0632244c1/Hulvat%20v.%20Gumina%202026%20IL%20App%20%283d%29%20240628-U.pdf#page=7) dates the filing of Hulvat’s initial appellate brief. [Paragraph 29](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/63539016-cb02-4575-b3da-0dd0632244c1/Hulvat%20v.%20Gumina%202026%20IL%20App%20%283d%29%20240628-U.pdf#page=9) identifies the citation defects in that brief.
+
+Preserve `filing_date` as `2026-04-09` for the [sanctions order](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/63539016-cb02-4575-b3da-0dd0632244c1/Hulvat%20v.%20Gumina%202026%20IL%20App%20%283d%29%20240628-U.pdf#page=1), the identifier AIEL-2026-030 and the existing verification date. Neither the brief date nor the order date establishes when the appeal began. Review the v1 Proceeding date separately. Owner source admission, implementation and verification remain pending.
+
+### AIEL-2026-052 correction timing clarification approved
+
+On 2026-12-24 Sam Rogers approved replacing the final sentence of AI Incident Law `error_description` under decisions 28, 33 and 35.
+
+> On July 2, 2026, Floyd filed a letter identifying and withdrawing the misstatements. The court said he did so more than three months after learning that the quotations and citations had not been properly verified.
+
+The California Court of Appeal, First District, Division Four, docket for A174647 records the July 2 letter as filed under “Errata” and lists oral argument on July 7. The supplemental response and declaration received on July 2 were separate documents. The court declined to accept those for filing.
+
+[Del Biaggio v. Bansen, July 10, 2026, section III, page 19](https://law.justia.com/cases/california/court-of-appeal/2026/a174647.html) supplies the court’s assessment of the delay. Preserve that attribution without assigning an exact date to Floyd’s realization. Owner source admission, implementation and verification remain pending.
+
+### AIEL-2026-052 deadline trigger clarification approved
+
+On 2026-12-24 Sam Rogers approved clarifying the three remittitur provisions in AI Incident Law `reliance_or_harm` under decisions 33 and 35. Preserve the opinion’s certification for publication and use this wording for the ordered actions.
+
+> The court ordered Floyd to pay $1,500 to the appellate court clerk within 30 days after the remittitur was filed. Upon issuance of the remittitur, the clerk was to forward the opinion to the State Bar under Business and Professions Code § 6086.7(a)(3). Within 15 days of issuance, Floyd was to give his client a copy and file a certification with the court confirming he had done so.
+
+The [disposition in Del Biaggio v. Bansen, A174647](https://law.justia.com/cases/california/court-of-appeal/2026/a174647.html) and the July 10, 2026 First District docket entry distinguish filing from issuance. Preserve both triggers without calculating due dates, inferring compliance or asserting a disciplinary outcome. Reporting the orders requires no investigation of later compliance. Owner source admission, implementation and verification remain pending.
+
+### AIEL-2026-054 error year correction approved
+
+On 2026-12-24 Sam Rogers approved changing AI Incident Law `error_date` from `2026` to `2025` under decision 35. [Payne v. The State, S26A0459, section 1, pages 2–3](https://cases.justia.com/georgia/supreme-court/2026-s26a0459.pdf?ts=1777982645#page=2) identifies the September 12, 2025 trial court order denying a new trial and the State’s December 16, 2025 appellate brief. Retain year precision because the citation errors span multiple documents.
+
+Preserve `filing_date` as `2026-05-05` for the Supreme Court of Georgia’s opinion, the identifier AIEL-2026-054 and the existing verification date. These dates do not establish when the appeal began. The reviewed copy is a slip opinion. Owner source admission, implementation and verification remain pending.
 
 ## Decision 36 approved, evaluating decision models
 
@@ -466,8 +702,80 @@ For example, a notice gives an issue date and says the response is due 20 days a
 
 Meeting this threshold qualifies the tested configuration for further evaluation on unfamiliar material. The test measures judgments over supplied alternatives. It establishes neither open-ended discovery nor authority to accept evidence. Decision 34 and existing conformance requirements remain unchanged.
 
+## December 25 decision set closeout
+
+Sam Rogers authorized application of decisions 1–36 to the remaining four records on 2026-12-25. The eight-record review is closed. The entries below distinguish prior individual approvals from agent applications under that delegation. No new rule was needed. All eight incidents stay in scope. Six Allegations have a supportable summary and two mappings are held. These are review dispositions, with source admission and implementation still pending at AI Incident Law.
+
+| Record | Basis | Scope of Allegation |
+|---|---|---|
+| [AIEL-2026-023](#aiel-2026-023-allegation-mapping-hold-approved) | Individual approval | Hold Farris. Keep the [verification correction](#aiel-2026-023-verification-wording-approved). |
+| [AIEL-2026-027](#aiel-2026-027-allegation-mapping-approved) | Individual approval | Bruce Stewart’s opening brief objections only. |
+| [AIEL-2026-030](#aiel-2026-030-allegation-mapping-approved) | Individual approval | Juli Gumina and STG Divorce Law’s sanctions argument. |
+| [AIEL-2026-052](#aiel-2026-052-allegation-mapping-approved) | Individual approval | Pete and Mary Ann Bansen’s PLCM claim only. |
+| [AIEL-2026-054](#aiel-2026-054-payne) | Five individual approvals, then delegated review | Hold Payne. Clarify the remand. |
+| [AIEL-2026-060](#aiel-2026-060-scott) | Delegated review | Respondents’ objection to two sources being misquoted. |
+| [AIEL-2026-063](#aiel-2026-063-tov-realty-and-kosel-equity) | Delegated review | Amici’s alert about apparent citation errors in the briefs. |
+| [AIEL-2026-067](#aiel-2026-067-capital-standard) | Delegated review | U.S. Bank’s two objections in its answer brief. |
+
+At AI Incident Law `5f0deac` each Proceeding has one `hasAllegation` link and each Determination points to that same Allegation through `decides`. Each `confirmed` disposition comes from filing status. For holds, withhold acceptance of both links. For retained mappings, check both links and the exact scope of the disposition against the corrected summary. Preserve the decision, the request for relief and its result separately. Use the court’s account as the source of each paraphrase under decisions 8–10. Preserve collective descriptions where individual attribution remains unresolved under decisions 10–12. Never assign a speaker from the deployer field.
+
+For all eight, preserve identifiers, historical exports, verification dates and review status. Recheck the legacy Proceeding `filed_date` separately under decision 35. Each repeats the native `filing_date`. A ruling date alone does not support that projection. At implementation compare corrected native fields, notes, actor roles, per-record and aggregate projections and dependent links. No payment or subsequent discipline inquiry is needed for a claim limited to what the court ordered.
+
+### AIEL-2026-054 Payne
+
+Apply decisions 20 and 33 to the remand portion of `reliance_or_harm` alongside the approved [reinstatement conditions](#aiel-2026-054-reinstatement-conditions-clarification-approved).
+
+> The Supreme Court of Georgia vacated the order denying Payne’s motion for a new trial. It directed the trial court to prepare and issue a new order on that motion without fictitious or misattributed citations. Neither party’s counsel could prepare the new order.
+
+[Payne v. The State, S26A0459, May 5, 2026, section 4, page 5](https://cases.justia.com/georgia/supreme-court/2026-s26a0459.pdf?ts=1777982645#page=5) limits that instruction to this case. The court did not grant a new trial. Its broader advice on proposed orders is separate. Align the title and notes with the approved [AI attribution](#aiel-2026-054-ai-attribution-correction-approved), [trial court attribution](#aiel-2026-054-trial-court-attribution-correction-approved), [citation counts](#aiel-2026-054-citation-count-clarification-approved) and [error year](#aiel-2026-054-error-year-correction-approved). A suitable title is “Georgia Supreme Court sanctions prosecutor after citation errors in AI-assisted filings reached a trial court order.”
+
+Hold the Allegation mapping under [decision 9](#decision-9-approved-claim-versus-finding), as in [Farris](#aiel-2026-023-allegation-mapping-hold-approved). [Section 1, pages 2–3](https://cases.justia.com/georgia/supreme-court/2026-s26a0459.pdf?ts=1777982645#page=2) describes the court identifying citation defects, asking how they arose and receiving Leslie’s explanation. Section 5 addresses Payne’s request to clarify production of communications. These passages do not establish a distinct misconduct claim by Payne or another speaker. Revisit with a filing or order documenting an independent assertion. Preserve the findings and sanctions.
+
+Use the short caption and docket for this review. The slip caption differs from the indexed middle name and section 1 gives inconsistent years for the March 20 order. Leave those details unresolved pending a version check under decisions 23 and 25. Neither affects the documented 2025 filings.
+
+### AIEL-2026-060 Scott
+
+Retain the mapping under decisions 8–10, 12 and 33. [Scott v. Illinois Human Rights Commission, 2026 IL App (1st) 251462, paragraphs 18, 23 and 33](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/23d7df84-ed51-48df-8477-3a6872db40d5/Scott%20v.%20IL%20Human%20Rights%20Commn%202026%20IL%20App%20%281st%29%20251462.pdf#page=4) attributes the request to respondents collectively. Use this summary.
+
+> The respondents argued that Kimberly Scott’s opening brief misquoted the Illinois Human Rights Act and the Illinois Administrative Code in violation of Illinois Supreme Court Rule 341(h).
+
+The court declined to strike the brief or dismiss the appeal. Preserve the court’s separate AI attribution and findings. Do not assign every error to the respondents’ objection or expand the group into individual speakers from the caption alone.
+
+1. **Attribution and verification.** In `error_description` and `mitigation_gap`, report that Mason Cole said he used ChatGPT to synthesize material in this case, claimed to have checked every citation in LexisNexis, conceded errors and attributed his failure to appellate inexperience. Separately, the court described drafting with ChatGPT without verification and identified further errors in his July 2 response. Preserve both accounts with attribution under decisions 20, 25 and 28. See [paragraphs 37–41](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/23d7df84-ed51-48df-8477-3a6872db40d5/Scott%20v.%20IL%20Human%20Rights%20Commn%202026%20IL%20App%20%281st%29%20251462.pdf#page=7) and [61](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/23d7df84-ed51-48df-8477-3a6872db40d5/Scott%20v.%20IL%20Human%20Rights%20Commn%202026%20IL%20App%20%281st%29%20251462.pdf#page=12).
+2. **Classification and sanction.** Correct `canonical_source_conflicted`, `public_matter_type`, harm and notes under decisions 20 and 33. The court found a willful Rule 341(h)(5) violation supporting Rule 375(a) sanctions and frivolous arguments under Rule 375(b). The ten items in the briefs comprise four false statutory quotations, one nonexistent case and five existing cases cited for unsupported propositions or language. Exclude response errors from that count. Use the court’s $1,500 per item and omit the generalized Illinois comparison. See [paragraphs 43–44, 47 and 56–57](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/23d7df84-ed51-48df-8477-3a6872db40d5/Scott%20v.%20IL%20Human%20Rights%20Commn%202026%20IL%20App%20%281st%29%20251462.pdf#page=8).
+3. **Outcome and dates.** Cole owed the First District appellate clerk $15,000 within 30 days of the July 28, 2026 opinion. The clerk was directed to send the opinion to the Illinois Attorney Registration and Disciplinary Commission. The court affirmed the jurisdictional dismissal. [Paragraphs 81–82](https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/23d7df84-ed51-48df-8477-3a6872db40d5/Scott%20v.%20IL%20Human%20Rights%20Commn%202026%20IL%20App%20%281st%29%20251462.pdf#page=16) establish those outcomes. Paragraph 14 dates the request for judicial review to July 29, 2025. Neither that date nor the 2026 response establishes when the defective opening brief was filed. Hold the native `error_date` year for that event under decision 35.
+
+### AIEL-2026-063 TOV Realty and Kosel Equity
+
+Retain the mapping under decisions 8–10, 12 and 33. The [July 31, 2026 order, SC 21183 and SC 21184, 355 Conn. 902, 903](https://websitedc.s3.amazonaws.com/documents/Conn_Supreme_Court_AI_sanction_20260731.pdf#page=3) identifies the amici by their shared representation. Use this summary.
+
+> Several amici represented by the Jerome N. Frank Legal Services Organization alerted the court and counsel that the briefs appeared to contain hallucinated case citations.
+
+Keep the qualification and limit the alert to briefs. The legal services organization represented the speakers. The report does not individually identify which amici spoke. Gottlieb corrected both briefs by errata before the court requested an explanation. The [PDF copy](https://websitedc.s3.amazonaws.com/documents/Conn_Supreme_Court_AI_sanction_20260731.pdf) and [Justia reproduction](https://law.justia.com/cases/connecticut/supreme-court/2026/sc21183-0.html) agree on the tool and the sequence. They reproduce one order. The issuer copy was unavailable for direct comparison. Verify the admitted version under decisions 23 and 26.
+
+1. **Event year.** Change `error_date` from 2026 to 2025 for the first affected filings. Page 902 includes the applications themselves. [TOV Realty, procedural history and note 6](https://law.justia.com/cases/connecticut/supreme-court/2026/sc21183.html) places its application after the November 6 ruling and by the November 26, 2025 grant. [Kosel Equity, procedural history](https://law.justia.com/cases/connecticut/supreme-court/2026/sc21184.html) dates its application to November 24, 2025. Keep the later briefs distinct and retain July 31, 2026 for the sanctions order under decision 35.
+2. **Tool and roles.** Name ChatGPT in `ai_system_name`, notes and tags. Keep `admitted-ai`, replace `unnamed-ai` with `named-ai` and `chatgpt`. Remove the unsupported tracker comparison. Limit any first-case description to this court. Pages 902–904 and 906 note 3 distinguish Ian G. Gottlieb’s use from GLG Law, LLC’s shared responsibility. Both filed applications. Gottlieb submitted the briefs. He checked early drafts with Shepard’s on LexisNexis, then used ChatGPT for editing. It added or changed citations while the propositions remained correct. Neither he nor reviewing colleagues repeated the checks. The firm lacked safeguards. Hold a combined deployer attribution that implies both operated the tool under decision 12.
+3. **Finding.** At the July 7 hearing Gottlieb admitted through counsel to seven erroneous, unverified citations in total. Page 902 gives an approximation. Page 904 gives the specific admission. Limit the violation to competence under Rule 1.1. Page 904 note 1 leaves other rules undecided, including candor. Page 907 describes negligence. Keep this distinct from intentional deception under decisions 20 and 28.
+4. **Remedies.** [Pages 907–908](https://websitedc.s3.amazonaws.com/documents/Conn_Supreme_Court_AI_sanction_20260731.pdf#page=7) require Gottlieb to complete six extra hours in ethics and law office management beyond his annual twelve, including three on generative AI. He and the firm must each donate $1,000 to CT Bar Institute, Inc. They must report whether they complied under both dockets through the Appellate Clerk within six months of issuance, copying the Statewide Grievance Committee. Preserve Gottlieb’s reciprocal discipline obligations elsewhere. The court expressly distinguished its courtesy copy from a further disciplinary referral. Keep these distinctions in `reliance_or_harm` and remedy notes under decision 33.
+
+### AIEL-2026-067 Capital Standard
+
+Retain the mapping under decisions 8–10 and 33. [Capital Standard v. U.S. Bank, 2D2024-1392, August 21, 2026, pages 4–5](https://flcourts-media.flcourts.gov/content/download/2494161/opinion/Opinion_2024-1392.pdf#page=5) describes the answer brief. Identify U.S. Bank National Association in its trustee capacity as the asserting party.
+
+> U.S. Bank argued that Gonzalez did not address a noteholder’s rights and that Maciejewski did not discuss ratification.
+
+Keep Keefe’s AI use, the later reply, the court’s count and its own sanctions proceeding outside the bank’s assertion.
+
+1. **Scope and count.** Describe an appeal from a declaratory judgment. Use 46 documented instances across two briefs in the title, description and citation classification. Pages 4–6 describe at least 31 instances involving existing authorities in the amended initial brief and 15 more in the reply, including the fictitious Board of Regents v. Wilson. The January 8, 2026 order documented 31 and 15. Authorities recur. Exclude the earlier initial brief from that count under decisions 20 and 33.
+2. **Verification and rule.** [Pages 6–9 and note 4](https://flcourts-media.flcourts.gov/content/download/2494161/opinion/Opinion_2024-1392.pdf#page=7) describe Kenneth Keefe’s February 23 account of supplemental AI research and his inadequate understanding of citation risk. The court regarded the unnamed tool as his primary or sole research tool. Remove the categorical assertion that he checked no authorities and the claim that he admitted as much. Paraphrase these separate accounts in `error_description`, `mitigation_gap` and notes. Describe appellate sanctions under Rule 9.410(a) and the existing signature duties under Rules 9.045(d) and 2.515(d)(2). The June 15, 2026 amendment postdated the filings. Preserve the opinion’s revision notice. The January order establishes a latest bound for the briefs, insufficient to assign 2026 as their `error_date` under decisions 23, 28 and 35.
+3. **Relief.** On February 20 the court struck the amended initial and reply briefs and permitted rebriefing. It affirmed on corrected briefs. [Pages 10, 14–16](https://flcourts-media.flcourts.gov/content/download/2494161/opinion/Opinion_2024-1392.pdf#page=10) impose $500 for the late response and $1,000 for AI misuse, payable to the appellate clerk within 14 days. Limit fees to U.S. Bank’s work researching and answering the amended initial brief. The trial court was to determine the reasonable amount. Keefe alone must pay both amounts without passing them to clients. Preserve the Florida Bar referral separately from any later discipline under decisions 20, 32 and 33.
+
 ## Remaining review
 
 As of 2026-12-23, decisions 1–36 are approved. No further evidence-sufficiency rule is queued. The [review ledger](../g2-g4-86597c5/README.md#review-ledger) maps to existing decisions. Apply decisions 4–5 to operator evidence (R01), 6 to categories (R02), 2–3 to authority and jurisdiction (R07 and R21), and 7–9 and 20 to wording and scope (R08).
 
-MR-SOURCE remains pending. Verify the approved EveryAILaw, PubLedge, [AIEL-2024-001](#aiel-2024-001-claim-wording-correction-approved), [AIEL-2025-006](#aiel-2025-006-claim-wording-correction-approved), [AIEL-2026-034](#aiel-2026-034-quotation-correction-approved) and [AIEL-2026-071](#aiel-2026-071-drafting-correction-approved) corrections after owner implementation. For AIEL-2026-049 verify the [opening brief sequence](#aiel-2026-049-opening-brief-verification-correction-approved), [citation classification](#aiel-2026-049-citation-classification-correction-approved) and [co-counsel characterization](#aiel-2026-049-co-counsel-characterization-correction-approved) together. For AIEL-2026-040 verify the [referral](#aiel-2026-040-referral-correction-approved), [monetary sanction](#aiel-2026-040-monetary-sanction-correction-approved) and [later filing attribution](#aiel-2026-040-later-filing-attribution-correction-approved) together. Preserve the [AIEL-2026-069 mapping hold](#aiel-2026-069-allegation-mapping-hold-approved) and review remaining AI Incident Law mappings. Reassess the complete candidate inventory, including historical notices, before any supported outcome. Bring a new policy question to the steward only when a concrete case exposes a gap. Record migration and identifier changes require separate decisions.
+MR-SOURCE remains pending. Use the [eight-record closeout](#december-25-decision-set-closeout) for the December 24–25 decisions, including the Payne remand and the corrections to Scott, TOV Realty and Kosel Equity, and Capital Standard. Verify the approved EveryAILaw, PubLedge, [AIEL-2024-001](#aiel-2024-001-claim-wording-correction-approved), [AIEL-2025-006](#aiel-2025-006-claim-wording-correction-approved), [AIEL-2026-023](#aiel-2026-023-verification-wording-approved), [AIEL-2026-034](#aiel-2026-034-quotation-correction-approved) and [AIEL-2026-071](#aiel-2026-071-drafting-correction-approved) corrections after owner implementation. For AIEL-2026-054 verify the [error year](#aiel-2026-054-error-year-correction-approved), [AI attribution](#aiel-2026-054-ai-attribution-correction-approved), [trial court attribution](#aiel-2026-054-trial-court-attribution-correction-approved), [citation counts](#aiel-2026-054-citation-count-clarification-approved) and [reinstatement conditions](#aiel-2026-054-reinstatement-conditions-clarification-approved) together. For AIEL-2026-052 verify the [Allegation mapping](#aiel-2026-052-allegation-mapping-approved), [verification plan](#aiel-2026-052-verification-plan-correction-approved), [citation classification](#aiel-2026-052-citation-classification-correction-approved), [correction timing](#aiel-2026-052-correction-timing-clarification-approved) and [deadline triggers](#aiel-2026-052-deadline-trigger-clarification-approved) together. For AIEL-2026-030 verify the [Allegation mapping](#aiel-2026-030-allegation-mapping-approved), [error date](#aiel-2026-030-error-date-correction-approved), [citation description](#aiel-2026-030-citation-description-correction-approved), [tool attribution](#aiel-2026-030-tool-attribution-correction-approved), [verification scope](#aiel-2026-030-verification-scope-correction-approved), [sanction and judgment](#aiel-2026-030-sanction-and-judgment-clarification-approved) and [harm attribution](#aiel-2026-030-harm-attribution-correction-approved) together. For AIEL-2026-027 verify the [Allegation mapping](#aiel-2026-027-allegation-mapping-approved), [attribution](#aiel-2026-027-attribution-correction-approved), [verification scope](#aiel-2026-027-verification-scope-correction-approved), [filing restriction](#aiel-2026-027-filing-restriction-correction-approved), [monetary sanctions](#aiel-2026-027-monetary-sanctions-correction-approved) and [court referral](#aiel-2026-027-court-referral-addition-approved) together. For AIEL-2026-049 verify the [opening brief sequence](#aiel-2026-049-opening-brief-verification-correction-approved), [citation classification](#aiel-2026-049-citation-classification-correction-approved) and [co-counsel characterization](#aiel-2026-049-co-counsel-characterization-correction-approved) together. For AIEL-2026-040 verify the [referral](#aiel-2026-040-referral-correction-approved), [monetary sanction](#aiel-2026-040-monetary-sanction-correction-approved) and [later filing attribution](#aiel-2026-040-later-filing-attribution-correction-approved) together. Preserve the mapping holds for [AIEL-2026-023](#aiel-2026-023-allegation-mapping-hold-approved), [AIEL-2026-054](#aiel-2026-054-payne) and [AIEL-2026-069](#aiel-2026-069-allegation-mapping-hold-approved) and retain all three incidents.
+
+Of the 71 active AI Incident Law records in the December 23 wording review, 15 now have individual review entries. The ten originally unresolved records all have entries. The other 56 still need individual review, comprising 15 mixed and 41 paraphrase records. Original classifications describe the earlier evidence. An entry can cover a correction or a hold without resolving every mapping.
+
+Reassess the complete candidate inventory, including historical notices, before any supported outcome. Bring a new policy question to the steward only when a concrete case exposes a gap. Record migration and identifier changes require separate decisions.
