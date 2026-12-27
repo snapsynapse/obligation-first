@@ -1086,7 +1086,9 @@ The indexed Proceeding is D2026-16. The [USPTO final order, opening, paragraphs 
 
 The [March 27 State filing, pages 8–11 and 18](https://law360.com/pulse/articles/2459735/attachments/0#page=8) supplies a file-stamped copy of the previously reviewed affidavit. The [appellant’s March 27 motion, paragraphs 1–3 and 9–11](https://law360.com/pulse/articles/2459735/attachments/1#page=2) dates the communications order to March 20, 2026. Keep the [opinion’s internal year conflict](https://cases.justia.com/georgia/supreme-court/2026-s26a0459.pdf?ts=1777982645#page=2) visible pending verification of the original order. The motion reports nonservice and possibly omitted communications. Preserve the State’s certificate of mailing separately from any claim about receipt. The appellant sought production and expressly disclaimed a propriety finding. This cannot supply a citation misconduct claim by Payne.
 
-The affidavit describes the court’s request for an explanation of defects in the trial court’s order. The original March 20 directive was not recovered. Keep the [existing hold](#aiel-2026-054-payne) and earlier wording decisions in place while distinguishing defects in an order from a charge about counsel’s conduct.
+The affidavit describes the court’s request for an explanation of defects in the trial court’s order. The original March 20 directive was not recovered.
+
+On 2026-12-27 Sam Rogers confirmed the [Payne hold](#aiel-2026-054-payne) under [decision 9](#decision-9-approved-claim-versus-finding). Keep AIEL-2026-054’s Allegation mapping and its `hasAllegation` and `decides` links on hold until a source establishes a distinct assertion about counsel’s conduct. Identifying defective citations in the trial court’s order alone is insufficient. Preserve the incident, identifiers and earlier wording decisions. For the Q3 edition, later retrieval may document an assertion made by September 30, 2026, inclusive, Denver time.
 
 ## Remaining review
 
