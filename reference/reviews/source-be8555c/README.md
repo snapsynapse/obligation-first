@@ -2,7 +2,7 @@
 
 Opened 2026-12-21 against Obligation-First be8555cb5973f5f459155838bc7e6eb4a24d2fb8 and the [three reviewed owner revisions](../normative-dfe5feb/implementation.md#tested-inputs). This is a local evidence inventory with selected owner receipt traces. MR-SOURCE remains pending. No legal determination, currentness check, human verification renewal or candidate acceptance is recorded.
 
-For AI Incident Law, see the [December 27 results](#december-27-review-results), [seven new holds](#evidence-needed-to-revisit-the-seven-holds) and [record assessments](#december-27-delegated-review). The original inventory below remains pinned to its opening revisions.
+For AI Incident Law, start with the [follow-up on ten holds](#december-27-follow-up-on-ten-mapping-holds). For the first pass see the [December 27 results](#december-27-review-results), [seven new holds](#evidence-needed-to-revisit-the-seven-holds) and [record assessments](#december-27-delegated-review). The original inventory below remains pinned to its opening revisions.
 
 ## Scope and reproduction
 
@@ -1025,6 +1025,24 @@ The December 23 ledger hashes matched 126 source entries and their retained text
 ### Reuse on the next review
 
 Start with the passage that would support the claim if the outcome were hidden. For example, compare Hill’s specific two-part charge with Wise’s request to explain the drafting process. Compare Billups’s quoted notice with the mention of a motion in Hodges. Record the speaker’s actual scope before using admissions, findings or tool names. Then read the operative terms separately. Guo separates trial relief from appellate review. Rivera separates obligors. Jimenez-Fogarty shows how objections can change deadlines. Recheck these contrasts when a later version changes a claim, actor, outcome or trigger. Escalate only a conflict the existing decisions cannot resolve.
+
+## December 27 follow-up on ten mapping holds
+
+This review starts from `1ed0e6f`. The preceding counts describe the first pass. The following entries control where they change those dispositions. These are delegated applications of decisions 8–12, 16, 20–23, 25–26, 28 and 35. A lifted hold means there is evidence for a proposed Allegation summary. It does not accept the current wording, parties, filing dates or ruling links. Preserve all incidents and identifiers. Check owner admission, regeneration and migration separately. The cited district filings are public RECAP copies identified by their docket stamps. Preserve redactions and compare versions at admission.
+
+### 072 Beus Gilbert, lift the mapping hold
+
+> The District of Utah challenged apparent AI-related citation errors in BYU’s February 3, 2026 opposition and reply. It identified unsupported propositions and a nonexistent case as cited in the opposition.
+
+The [July 30 notice, Dkt. 380, pages 1–4](https://storage.courtlistener.com/recap/gov.uscourts.utd.86552/gov.uscourts.utd.86552.380.0.pdf) identifies the challenged filings and gives examples involving Oxford Health Plans and Scandinavian Reinsurance before requesting an explanation. Follow the caption for BYU’s defendant role despite the body’s inconsistent shorthand. Distinguish possible striking of Dkt. 375 and unopposed treatment of Dkt. 372 from possible sanctions against both lawyers and firms. Limit the proposed `decides` link to counsel’s citation conduct resolved in [Dkt. 385, September 9, pages 1–3](https://storage.courtlistener.com/recap/gov.uscourts.utd.86552/gov.uscourts.utd.86552.385.0.pdf). Preserve the separate penalties and training terms [already reviewed](#aiel-2026-072-beus-gilbert). Do not infer striking or penalties against BYU or the firms.
+
+[Dkt. 375, page 12](https://storage.courtlistener.com/recap/gov.uscourts.utd.86552/gov.uscourts.utd.86552.375.0.pdf#page=12) and [Dkt. 376, page 11](https://storage.courtlistener.com/recap/gov.uscourts.utd.86552/gov.uscourts.utd.86552.376.0.pdf#page=11) show Pehrson’s signature and list Clark without a separate visible signature. Replace the signing-attorney label across the deployer, Party and notes. Clark reported no prefiling review. Remove claims that his review or all four tools failed to detect particular errors. Distinguish the [May 22 errata, Dkt. 378, pages 1–2](https://storage.courtlistener.com/recap/gov.uscourts.utd.86552/gov.uscourts.utd.86552.378.0.pdf) from the later hearing accounts. Keep the notice’s lower bound of ten corrections and the ruling’s count of twelve with their respective sources.
+
+### 073 Cole, lift the mapping hold
+
+> The Central District of Illinois challenged Reyes’s citations in Cole’s January 27, 2026 default-judgment motion. The court could not locate the first authorities in paragraphs 18 and 19 and said the authorities in paragraphs 17, 25 and 26 failed to support the stated propositions.
+
+Compare [ECF 25, pages 4–7](https://storage.courtlistener.com/recap/gov.uscourts.ilcd.98203/gov.uscourts.ilcd.98203.25.0.pdf#page=4) with [ECF 27, July 24, pages 11–13](https://storage.courtlistener.com/recap/gov.uscourts.ilcd.98203/gov.uscourts.ilcd.98203.27.0.pdf#page=11). The court specified the citation conduct and initially required a response by August 7. It asked about AI use. Attribute the template explanation to Reyes. Five paragraph locations and the [September 2 order’s four errors, ECF 33, pages 1–4 and 9–11](https://storage.courtlistener.com/recap/gov.uscourts.ilcd.98203/gov.uscourts.ilcd.98203.33.0.pdf) use different units. Preserve both descriptions. Bind the ruling only to the citation charge against Reyes. The grant of injunctive relief and denial of declaratory relief concern the underlying action. Preserve the [separate sanctions directions](#aiel-2026-073-cole). Neither September ruling date establishes when the underlying case was filed.
 
 ## Remaining review
 
