@@ -10,6 +10,7 @@ import { safeMetadata } from './consumer-report.mjs';
 import { Snapshots, filesUnder, readBounded, relative, inventoryHash, gitIdentity, reserveOutput, sha256 } from './conformance-report-io.mjs';
 import { CONFORMANCE_CHECKS } from './conformance.mjs';
 import { validateConformanceContract } from './conformance-report-contract.mjs';
+import { candidateScope, scopedInputs, scopeFile, scopeKind, scopeSummary, verifyScope } from './v1-candidate-scope.mjs';
 const ownRoot = fileURLToPath(new URL('../../', import.meta.url));
 const safeCode = error => ({ ENOENT: 'REQUIRED_INPUT_ABSENT', EACCES: 'INPUT_UNAVAILABLE', EEXIST: 'OUTPUT_EXISTS', ELOOP: 'INPUT_SYMLINK' }[error?.code]) || (error instanceof SyntaxError ? 'INPUT_JSON_INVALID' : /^[A-Z][A-Z0-9_]{1,63}$/.test(error?.message) ? error.message : 'RUN_EXECUTION_ERROR');
 const label = value => typeof value === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(value);
@@ -23,7 +24,7 @@ async function validator(root, name) {
 }
 export function summarizeConformance(report) {
   const counts = Object.fromEntries(['pass','fail','pending','blocked','not-applicable','unsupported','error'].map(status => [status, report.checks.filter(check => check.result === status).length]));
-  return `Conformance engineering evidence ${report.invocation}\nStatus: ${report.status}; complete: ${report.complete}; accepted level: ${report.accepted_level ?? 'not awarded'}\nEvaluation as-of: ${report.evaluation_as_of ?? 'unavailable'}\nChecks: ${Object.entries(counts).map(([key,value]) => `${key}=${value}`).join(', ')}\nErrors: ${report.errors.join(', ') || 'none'}\nLocal engineering evidence only. Manual assertions are supplied evidence, not authenticated attestations. Hosted, deployment, browser and legal certification are not established.\n`;
+  return `Conformance engineering evidence ${report.invocation}\nStatus: ${report.status}; complete: ${report.complete}; accepted level: ${report.accepted_level ?? 'not awarded'}\nEvaluation as-of: ${report.evaluation_as_of ?? 'unavailable'}\nChecks: ${Object.entries(counts).map(([key,value]) => `${key}=${value}`).join(', ')}\n${scopeSummary(report)}Errors: ${report.errors.join(', ') || 'none'}\nLocal engineering evidence only. Manual assertions are supplied evidence, not authenticated attestations. Hosted, deployment, browser and legal certification are not established.\n`;
 }
 export function aggregateConformance(report) {
   const incomplete = report.checks.some(c => ['pending','blocked','unsupported','error'].includes(c.result));
@@ -128,6 +129,12 @@ export async function runConformanceReport({ requestPath, outputPath, signal, ti
       for (const key of ['profileManifest','companions','deprecated','tombstones']) if (invocation[key]?.notApplicable) report.scope.excluded.push({ run: run.id, surface: key, rationale: safeMetadata(invocation[key].notApplicable) });
     }
     report.scope.levels = [...new Set(report.scope.levels)];
+    // Candidate exclusions are independent inputs. Never remove records from
+    // automatic validation or let a review change the scoped source digest.
+    const candidateSpec = parse(await readBounded(path.join(workspace, 'spec/package.json')));
+    if (scopedInputs({ ...report, spec: candidateSpec })) {
+      for (const owner of config.expected_owners) await addFile(owner, scopeFile, scopeKind);
+    }
     for (const component of config.components) {
       if (!roots[component.owner] || !label(component.id) || config.components.filter(item => item.id === component.id).length !== 1) throw new Error('COMPONENT_OWNER_UNAVAILABLE');
       await addFile(component.owner, component.fixture, 'component-fixture');
@@ -155,6 +162,7 @@ export async function runConformanceReport({ requestPath, outputPath, signal, ti
     const specPackage = parse(await readBounded(path.join(workspace, 'spec/package.json'))), verifierPackage = parse(await readBounded(path.join(workspace, 'verifier/package.json')));
     if (![specPackage.version, verifierPackage.version].every(value => typeof value === 'string' && /^\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?$/.test(value)) || specPackage.name !== 'obligation-first' || verifierPackage.name !== 'obligation-first') throw new Error('SOURCE_PACKAGE_IDENTITY');
     report.spec = { version: specPackage.version, profile: config.semantics_profile, identity: originalIdentities.spec, context_schema_inputs: report.inputs.filter(item => item.owner === 'spec' && item.kind === 'schema-context').map(item => item.id) };
+    report.scope.excluded.push(...candidateScope(report));
     report.verifier = { version: verifierPackage.version, identity: originalIdentities.verifier, lock_sha256: sha256(await readBounded(path.join(workspace, 'verifier/package-lock.json'))), dependency_inventory_sha256: inventoryHash(report.inputs.slice(depInputsBefore)), dependencies: dependencyVersions };
     // Manual evidence is read after data identities are frozen, avoiding a
     // circular review digest. It remains individually bound in the full inputs.
@@ -315,6 +323,7 @@ export async function validateConformanceReport(report, { schemaRoot = ownRoot }
   const validate = await validator(schemaRoot, 'conformance-report-v1.schema.json');
   if (!validate(report)) return { valid: false, errors: ['REPORT_SCHEMA_INVALID'] };
   const errors = [], ids = report.checks.map(c => c.id), inputIds = new Set(report.inputs.map(i => i.id));
+  try { verifyScope(report); } catch { errors.push('REPORT_CANDIDATE_SCOPE'); }
   if (new Set(ids).size !== ids.length || inputIds.size !== report.inputs.length) errors.push('REPORT_DUPLICATE_IDS');
   if (ids.some(key => !report.scope.required_checks.includes(key)) || (report.complete && !isDeepStrictEqual([...ids].sort(), [...report.scope.required_checks].sort()))) errors.push('REPORT_CHECK_COVERAGE');
   if (report.checks.some(c => [...c.input_refs,...c.applicability.evidence_refs].some(key => !inputIds.has(key)))) errors.push('REPORT_INPUT_REFERENCE');
