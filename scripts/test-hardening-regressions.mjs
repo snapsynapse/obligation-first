@@ -790,6 +790,7 @@ await import("./test-eal-category-retirement.mjs");
 await import("./test-eal-source-category-withdrawal.mjs");
 await import("./test-eal-source-role-correction.mjs");
 await import("./test-eal-authority-retirement.mjs");
+await import("./test-eal-instrument-enforcer-withdrawal.mjs");
 await import("./test-admission-base.mjs");
 await import("./test-source-meaning-scoring.mjs");
 await import("./test-term-boundaries.mjs");

@@ -8,6 +8,7 @@ import { checkSwansonState, checkSwansonWithdrawal } from './ail-swanson-retirem
 import { runAdopterAdmission } from './adopter-admission.mjs';
 import { loadRecordDir } from './adopter-kit.mjs';
 import { validateEveryAiLawMaltaAssessmentWithdrawal, EVERY_AI_LAW_MALTA_ASSESSMENT_WITHDRAWAL } from './eal-category-retirement.mjs';
+import { EAL_ENFORCER_WITHDRAWAL, enforcerWithdrawalOwners } from './eal-instrument-enforcer-withdrawal.mjs';
 import { validateEveryAiLawItalyAgidEnforcerWithdrawal, EVERY_AI_LAW_ITALY_AGID_ENFORCER_WITHDRAWAL } from './eal-authority-retirement.mjs';
 import { validateEveryAiLawSourceCategoryWithdrawal, EVERY_AI_LAW_SOURCE_CATEGORY_WITHDRAWAL } from './eal-source-category-withdrawal.mjs';
 import { validateEveryAiLawSourceRoleCorrection, EVERY_AI_LAW_SOURCE_ROLE_CORRECTION } from './eal-source-role-correction.mjs';
@@ -75,7 +76,7 @@ async function readAdmissionReference(root, ref) {
   return admitted;
 }
 
-export async function validateMigrationReceipts({ root, changes, receipts, records = [] }) {
+export async function validateMigrationReceipts({ root, changes, receipts, records = [], before, actual }) {
   assert.equal(receipts?.schema_version, 1, 'Migration receipt schema missing');
   assert.ok(Array.isArray(receipts.entries), 'Migration entries missing');
   const matchedEntries = changes.map(change => {
@@ -84,11 +85,12 @@ export async function validateMigrationReceipts({ root, changes, receipts, recor
     return matches[0];
   });
   const adapterEntries = matchedEntries.filter(entry => entry.source_admission?.adapter);
+  let enforcerOwners;
   if (adapterEntries.length > 0) {
     const groups = new Map();
     for (const entry of adapterEntries) {
       const name = entry.source_admission.adapter.name;
-      assert.ok([EVERY_AI_LAW_MALTA_ASSESSMENT_WITHDRAWAL, EVERY_AI_LAW_ITALY_AGID_ENFORCER_WITHDRAWAL, EVERY_AI_LAW_SOURCE_CATEGORY_WITHDRAWAL, EVERY_AI_LAW_SOURCE_ROLE_CORRECTION, PUBLEDGE_PROPOSAL_ISSUER_WITHDRAWAL].includes(name), `Unknown derived migration adapter: ${name}`);
+      assert.ok([EAL_ENFORCER_WITHDRAWAL, EVERY_AI_LAW_MALTA_ASSESSMENT_WITHDRAWAL, EVERY_AI_LAW_ITALY_AGID_ENFORCER_WITHDRAWAL, EVERY_AI_LAW_SOURCE_CATEGORY_WITHDRAWAL, EVERY_AI_LAW_SOURCE_ROLE_CORRECTION, PUBLEDGE_PROPOSAL_ISSUER_WITHDRAWAL].includes(name), `Unknown derived migration adapter: ${name}`);
       if (!groups.has(name)) groups.set(name, []);
       groups.get(name).push(entry);
     }
@@ -100,7 +102,8 @@ export async function validateMigrationReceipts({ root, changes, receipts, recor
         entries,
         readAdmission: ref => readAdmissionReference(root, ref),
       };
-      if (name === EVERY_AI_LAW_MALTA_ASSESSMENT_WITHDRAWAL) await validateEveryAiLawMaltaAssessmentWithdrawal(params);
+      if (name === EAL_ENFORCER_WITHDRAWAL) enforcerOwners = enforcerWithdrawalOwners({ entries: matchedEntries, records, before, actual });
+      else if (name === EVERY_AI_LAW_MALTA_ASSESSMENT_WITHDRAWAL) await validateEveryAiLawMaltaAssessmentWithdrawal(params);
       else if (name === EVERY_AI_LAW_ITALY_AGID_ENFORCER_WITHDRAWAL) await validateEveryAiLawItalyAgidEnforcerWithdrawal(params);
       else if (name === EVERY_AI_LAW_SOURCE_CATEGORY_WITHDRAWAL) await validateEveryAiLawSourceCategoryWithdrawal(params);
       else if (name === PUBLEDGE_PROPOSAL_ISSUER_WITHDRAWAL) await validatePubledgeProposalIssuerWithdrawal(params);
@@ -122,7 +125,8 @@ export async function validateMigrationReceipts({ root, changes, receipts, recor
     const subject = records.find(record => record['@id'] === change.subject);
     assert.ok(subject, 'Migration subject must remain resolvable in the current projection');
     let nativeKey;
-    if (subject.ai_incident_law_record_id) nativeKey = `included/${subject.ai_incident_law_record_id}`;
+    if (ref.adapter?.name === EAL_ENFORCER_WITHDRAWAL) nativeKey = enforcerOwners.get(change.subject);
+    else if (subject.ai_incident_law_record_id) nativeKey = `included/${subject.ai_incident_law_record_id}`;
     else if (subject['eal:source_file']) nativeKey = subject['eal:source_file'];
     else if (subject['@type'] === 'of:Instrument' && subject['eal:id']) nativeKey = `data/instruments/${subject['eal:id']}.md`;
     else if (ref.adapter?.name === EVERY_AI_LAW_SOURCE_ROLE_CORRECTION) nativeKey = ref.adapter.native_identity.source_file;
@@ -215,7 +219,7 @@ export async function checkRelationshipMigrations({ expectedPath, actual, prior,
     if (!changes.length) return { changes: 0 };
     const migrationPath = path.join(directory, 'of-relationship-migrations.json');
     const receipts = JSON.parse(await readFile(migrationPath, 'utf8'));
-    await validateMigrationReceipts({ root, changes, receipts, records });
+    await validateMigrationReceipts({ root, changes, receipts, records, before, actual });
   }
   const admission = runAdopterAdmission({ root });
   assert.ok(admission.passed, `Migration source admission failed: ${admission.errors.join('; ')}`);
