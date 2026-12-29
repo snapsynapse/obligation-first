@@ -134,3 +134,16 @@ try {
 console.log(`Relationship migration checks passed (${cases} cases; committed baseline, exact transition, receipt and owner admission).`);
 await import('./test-publedge-proposal-issuer-withdrawal.mjs');
 await import('./test-ail-swanson-retirement.mjs');
+
+// An editorial retirement must never authorize arbitrary PubLedge deletions.
+{
+  const { checkPubledgeRetirement, isPubledgeRetirement } = await import('./lib/publedge-example-retirement.mjs');
+  const before = {adopter: 'https://publedge.org/', provenance_dates: {'old|verified': '2026-04-19'}};
+  const notices = [{'@type': 'of:Tombstone', '@id': 'old'}];
+  assert.equal(isPubledgeRetirement(before, notices), true);
+  assert.equal(isPubledgeRetirement(before, []), false);
+  assert.equal(isPubledgeRetirement({...before, adopter:'https://example.org/'}, notices), false);
+  assert.equal(isPubledgeRetirement({...before, provenance_dates:{}}, notices), false);
+  await assert.rejects(checkPubledgeRetirement({}), /committed comparison/);
+  await assert.rejects(checkPubledgeRetirement({base:'example', git: () => ({status:0, stdout:'unexpected'})}), /prior PubLedge tree/);
+}

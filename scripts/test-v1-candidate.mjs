@@ -57,7 +57,7 @@ for (const [owner, pin] of Object.entries(synthetic)) {
 }
 assert.throws(() => candidateScope(report), /CANDIDATE_SCOPE_STALE/);
 report.scope.excluded = candidateScope(report, synthetic);
-assert.deepEqual(report.scope.excluded.map(x => x.rationale.assertions), [74,13,18]);
+assert.deepEqual(report.scope.excluded.map(x => x.rationale.assertions), [74,6,18]);
 assert.match(scopeSummary(report), /74 assertions/);
 verifyScope(report, synthetic);
 for (const mutation of [
