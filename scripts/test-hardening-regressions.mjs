@@ -806,3 +806,4 @@ await import("./test-colorado-evolution-companion.mjs");
 await import("./test-delayed-replacement-boundaries.mjs");
 await import("./test-publication-hygiene.mjs");
 await import("./test-ruml-example.mjs");
+await import("./test-v1-candidate.mjs");

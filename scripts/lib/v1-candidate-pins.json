@@ -1,0 +1,42 @@
+{
+  "every-ai-law": {
+    "config": "eebad742814abc598fe11a343a336dc232f875fe57a82588838eaa28340124f0",
+    "declaration": "10e79fb1ded6508fe0955e74d4a3e632d7caac427187e01414c6badef5b6e15e",
+    "profile": "686fe1aba8cfc7565867ee2794550fb2701f1ecfdaaf89c109a8028d00e1c4ad",
+    "manifest": "0103a4e55f1d8d85bc19a53db90de7b26fb430b1e1f42f8fe02999658d7246b6",
+    "exclusions": "91235175eef6bb501af72dcc08568a8c54631542487fb1d162e02585acd48580",
+    "counts": {
+      "role-evidence": 17,
+      "category-fit": 52,
+      "unresolved-topic": 5
+    },
+    "source": "1334e8d669bcb357cc067490f32b1d96c68530f26803204f8bb125fa71c78c52",
+    "candidate": "3d385f096220e3adf72e88549dce6f675b7825468f688d3f0bf25fea3ec84ad4"
+  },
+  "publedge": {
+    "config": "4f640473dd9b433eebe1a5843be56b11d659e5843726f601396b2226f7f9f1d5",
+    "declaration": "572e0f71da372d5b5364d0f06e33cf4c50c128adab195b382578b35653685cd2",
+    "profile": "3be0eddb956fc33401743e6db5a45f12ecfc1b1bc2e7b4de6776582562ac607e",
+    "manifest": "cfb02c58727fd743ec61b62ae59ae1002bee83f33b80b67dc875f795b89f84a9",
+    "exclusions": "96082a36fd1189d5dcf9071a681a3b55bca285ec6c5d1053f99a8cf00425ce54",
+    "counts": {
+      "legacy-source": 7,
+      "operator-evidence": 6
+    },
+    "source": "72948a8998b44f49810c0f4d135b8c2cd819276446e1d679efde44715d656803",
+    "candidate": "486d043a360b04f27465024a0eee29da5795b41756b38f3e7a383605882bda23"
+  },
+  "ai-incident-law": {
+    "config": "7ca137f31f1429024d4c1c8fb16dfb7539ae031f2cd2a1c0004a1f842d99a71a",
+    "declaration": "fd6d283a32b11e7ecab8d88f508dd99525a5f6ac70cf2c25dfab639365c47858",
+    "profile": "6e9efbedc4d98cdb0811e508bc28774724f83fa776e99c6ede1a200ac7de201b",
+    "manifest": "7930e5a48230b86f86f0504e6b8481f8a9decb748bb3beb2ef46106db08794ca",
+    "exclusions": "8c2af8b97a06ce2687181a9e6aaf5c3e116114db7dc2bea33508cb171070aefb",
+    "counts": {
+      "distinct-claim": 6,
+      "dependent-link": 12
+    },
+    "source": "c2e4f639e311a87312bbe0cedfa4dfb90a71387e12656e408fda6fc49b01825d",
+    "candidate": "1e4e53f975a3aa658aa4c7b8b32b1f9ff858b1c6d4c9d3c08bf6d67758dac8e3"
+  }
+}
