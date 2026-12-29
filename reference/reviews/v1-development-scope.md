@@ -1,12 +1,18 @@
-# First 1.0.0 development cohort
+# Obligation-First 1.0.0 development inputs
 
 This exercise covers the three reviewed adopter exports. It does not select a release, change live profiles, certify legal claims or grant a conformance level. The candidate profile versions are proposals. The source revision in each declaration identifies the reviewed export, before adding the test fixture.
 
 | Adopter | Proposed profile | Target | Records | Assertions outside source acceptance |
 |---|---|---|---:|---|
 | EveryAILaw | 2.0.2 | >=1.0.0 <1.0.1 | 753 | 52 category mismatches, five unresolved topics, 17 authority relationships |
-| PubLedge | 2.0.1 | >=1.0.0 <1.0.1 | 130 | Six historical operators, seven fields with unresolved source support |
+| PubLedge | 2.0.3 | >=1.0.0 <1.0.1 | 130 | Six historical operators |
 | AI Incident Law | 2.0.2 | >=1.0.0 <1.0.1 | 360 | Six Allegation mappings and their twelve dependent links |
+
+## PubLedge retirement, December 29, 2026
+
+The previous rehearsal at dc96bfd remains reproducible with PubLedge ec3d9dca. In the successor, three demonstration examples leave the active catalog. The 130 PubLedge identifiers now resolve to 115 active records and 15 notices. Each notice preserves its exact former type without a successor. Seven federal fields disappear with those examples. Their removal supplies no source finding. The six Utah operator holds remain unchanged.
+
+Compare the [owner inventory](https://github.com/snapsynapse/publedge/blob/36891aea99f7abeb64f2a517bba8531994a7bdd9/data/admission/sources/publedge-catalog/retirements-2026-12-29.json) with the original identifier baseline. The reviewed transition removes 25 outgoing relationships and 21 territorial claims from retired records. It omits only the former records’ 15 verification dates. The surviving records change only mapping file and review packet hashes. The owner's source gate checks the successor receipt against its predecessor. The checker binds the complete before fingerprint, prior record tree, transition, inventory, mapping, receipts and resulting fingerprint. The live 2.0.2 profile adds Tombstone to the existing 0.6 range. The 2.0.3 trial is separate. No package change or verification renewal is part of the change.
 
 ## Assemble the candidate
 

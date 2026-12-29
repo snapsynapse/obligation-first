@@ -32,7 +32,7 @@ async function reset(record = original) {
 }
 const ajv = new Ajv({ strict: false, allErrors: true }); addFormats(ajv);
 const validate = ajv.compile(await read(path.join(root, 'reference/contracts/conformance-report-v1.schema.json')));
-async function invoke({ request = config, hooks, timeoutMs, signal, output } = {}) {
+async function invoke({ request = config, hooks, timeoutMs, signal, output, retain = false } = {}) {
   await json(requestPath, request);
   const outputPath = output || path.join(temp, `run-${sequence++}`);
   const result = await runConformanceReport({ requestPath, outputPath, hooks, timeoutMs, signal });
@@ -44,6 +44,9 @@ async function invoke({ request = config, hooks, timeoutMs, signal, output } = {
     if (retained.invocation === result.report.invocation) assert.deepEqual(retained, result.report);
     else assert.equal(result.exitCode, 2, 'existing output must never be reused for a new invocation');
   }
+  // Release only scratch bundles allocated here, after the on-disk checks.
+  // Explicit paths include aliases and pre-existing output under test.
+  if (!output && !retain) await rm(outputPath, { recursive: true, force: true });
   checks++; return { ...result, outputPath };
 }
 function fulfilled(request, prior) {
@@ -63,7 +66,7 @@ try {
   const initial = await invoke();
   assert.equal(initial.report.status, 'blocked', JSON.stringify(initial.report.errors)); assert.equal(initial.report.complete, false);
   const ready = fulfilled(config, initial.report);
-  const good = await invoke({ request: ready });
+  const good = await invoke({ retain: true, request: ready });
   assert.equal(good.report.status, 'pass', JSON.stringify({ errors: good.report.errors, failed: good.report.checks.filter(c => !['pass','not-applicable'].includes(c.result)) }));
   assert.equal(good.report.complete, true); assert.equal(good.report.accepted_level, null);
   assert(good.report.inputs.some(i => i.kind === 'dependency'));
@@ -164,10 +167,10 @@ try {
   const removed = await invoke({ request: ready, hooks: { async beforeFinal() { await rm(path.join(owner, 'api/records/a.json')); } } });
   assert.deepEqual(removed.report.errors, ['INPUT_REMOVED']);
   await reset(); await writeFile(path.join(owner, 'evidence.txt'), 'Synthetic evidence\n');
-  const tampered = await invoke({ request: ready, hooks: { async beforeWrite({ output }) { await rm(path.join(output, 'report.json')); await symlink(path.join(owner, 'baseline.json'), path.join(output, 'report.json')); } } });
+  const tampered = await invoke({ retain: true, request: ready, hooks: { async beforeWrite({ output }) { await rm(path.join(output, 'report.json')); await symlink(path.join(owner, 'baseline.json'), path.join(output, 'report.json')); } } });
   assert.equal(tampered.report.status, 'error'); assert.equal(tampered.report.complete, false);
   assert.equal(await access(path.join(tampered.outputPath, 'report.json')).then(() => true, () => false), false, 'aliased output remained as a receipt');
-  const writeFailed = await invoke({ request: ready, hooks: { async beforeWrite({ output }) { await writeFile(path.join(output, 'summary.txt'), 'stale pass'); } } });
+  const writeFailed = await invoke({ retain: true, request: ready, hooks: { async beforeWrite({ output }) { await writeFile(path.join(output, 'summary.txt'), 'stale pass'); } } });
   assert.equal(writeFailed.report.status, 'error');
   assert.equal(await access(path.join(writeFailed.outputPath, 'summary.txt')).then(() => true, () => false), false);
   const oldBytes = await readFile(path.join(good.outputPath, 'report.json'));
@@ -259,7 +262,7 @@ try {
   mapped.layout = { individual: 'kind-stem' };
   await json(invocationFile, mapped);
   await rename(path.join(owner, 'api/records/a.json'), path.join(owner, 'api/records/authorities-a.json'));
-  const mappedRun = await invoke();
+  const mappedRun = await invoke({ retain: true });
   assert.equal(mappedRun.report.checks.find(c => c.id === 'owner-local/export-parity').result, 'pass');
   assert.equal((await verifyConformanceBundle(mappedRun.outputPath)).valid, true);
   const retained = mappedRun.report.inputs.find(item => item.kind === 'invocation');

@@ -14,17 +14,16 @@
     "candidate": "3d385f096220e3adf72e88549dce6f675b7825468f688d3f0bf25fea3ec84ad4"
   },
   "publedge": {
-    "config": "4f640473dd9b433eebe1a5843be56b11d659e5843726f601396b2226f7f9f1d5",
-    "declaration": "572e0f71da372d5b5364d0f06e33cf4c50c128adab195b382578b35653685cd2",
-    "profile": "3be0eddb956fc33401743e6db5a45f12ecfc1b1bc2e7b4de6776582562ac607e",
-    "manifest": "cfb02c58727fd743ec61b62ae59ae1002bee83f33b80b67dc875f795b89f84a9",
-    "exclusions": "96082a36fd1189d5dcf9071a681a3b55bca285ec6c5d1053f99a8cf00425ce54",
+    "config": "20099d735622949b96f5be837f8d931bcc25c0e4950b66bd0f899f8d44db9bf1",
+    "declaration": "fb5654dcf7f8fa6a6403a66bd92502d2718b0212aba741bb550e07b40ae3e558",
+    "profile": "2ced8acf29c2ef8312df778a855ea866f9ebe1dff35cf0c440e62383996ac801",
+    "manifest": "be6dd1b4bb13b7ff2bb4d1ba4944da958af8c0b8a2c2af96a53ba2a31430dd1c",
+    "exclusions": "4ebcdd95672e0d79cdc573614f54005513ee1b44b0ffd03dc3bec0183faeefc2",
     "counts": {
-      "legacy-source": 7,
       "operator-evidence": 6
     },
-    "source": "72948a8998b44f49810c0f4d135b8c2cd819276446e1d679efde44715d656803",
-    "candidate": "486d043a360b04f27465024a0eee29da5795b41756b38f3e7a383605882bda23"
+    "source": "1996eea18308e8d9b914574c27d654c733fc2622cae4ba23ac243e1e74e680e4",
+    "candidate": "6839f056e03f4f6a132949f1c06e69fcec36617f9bec0d32e38a3d9cf1df2e25"
   },
   "ai-incident-law": {
     "config": "7ca137f31f1429024d4c1c8fb16dfb7539ae031f2cd2a1c0004a1f842d99a71a",

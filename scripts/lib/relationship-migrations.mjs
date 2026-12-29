@@ -4,6 +4,7 @@ import { readFile, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { validatePubledgeProposalIssuerWithdrawal, PUBLEDGE_PROPOSAL_ISSUER_WITHDRAWAL, PUBLEDGE_PROPOSAL_SOURCE } from './publedge-proposal-issuer-withdrawal.mjs';
+import { checkPubledgeRetirement, isPubledgeRetirement } from './publedge-example-retirement.mjs';
 import { checkSwansonState, checkSwansonWithdrawal } from './ail-swanson-retirement.mjs';
 import { runAdopterAdmission } from './adopter-admission.mjs';
 import { loadRecordDir } from './adopter-kit.mjs';
@@ -208,7 +209,16 @@ export async function checkRelationshipMigrations({ expectedPath, actual, prior,
   if (!changes.length && !ail) return { changes: 0 };
   const entries = await loadRecordDir(recordsDir, { root: recordsDir });
   const records = entries.map(entry => entry.record);
-  if (checkSwansonState(before, records)) {
+  if (isPubledgeRetirement(before, records)) {
+    assert.equal(path.relative(root, await realpath(expectedPath)), path.join('tests', 'fixtures', 'of-contract-fingerprint.json'),
+      'PubLedge retirement requires the canonical fingerprint');
+    assert.equal(path.relative(root, await realpath(recordsDir)), path.join('docs', 'api', 'v1', 'of', 'records'),
+      'PubLedge retirement requires the canonical records');
+    await checkPubledgeRetirement({
+      before, actual, changes, entries, base: committedBase, git, digest,
+      readOwner: async file => readFile(await ownedFile(root, file))
+    });
+  } else if (checkSwansonState(before, records)) {
     assert.equal(path.relative(root, await realpath(expectedPath)), path.join('tests', 'fixtures', 'of-contract-fingerprint.json'),
       'Swanson withdrawal requires the canonical AIL fingerprint');
     await checkSwansonWithdrawal({
