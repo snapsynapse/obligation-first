@@ -3,7 +3,7 @@
   "@type": "of:Allegation",
   "@id": "https://obligationfirst.org/v1/examples/air-canada/allegation/moffatt-misrep",
   "asserted_by_party": ["https://obligationfirst.org/v1/examples/air-canada/party/moffatt"],
-  "text": "Air Canada's chatbot told the claimant he could request a bereavement discount retroactively within 90 days after travel. The answer conflicted with Air Canada's published bereavement-fare terms, which required approval before travel.",
+  "text": "Moffatt said they relied on Air Canada’s chatbot, which advised that passengers could request a reduced bereavement fare within 90 days of ticket issuance, even after travel. The linked policy excluded requests once travel was complete.",
   "related_to": "https://obligationfirst.org/v1/examples/air-canada/system/air-canada-virtual-assistant",
   "related_to_party": ["https://obligationfirst.org/v1/examples/air-canada/party/air-canada"],
   "allegedly_violates": ["https://obligationfirst.org/v1/examples/air-canada/obligation/reasonable-care-customer-representations"],
