@@ -3,9 +3,9 @@
   "reviewed_on": null,
   "scope": "Public identifiers and declared graph boundaries only; no restricted source text. Exact target sets are reviewed continuity fixtures, not applicability conclusions.",
   "answer_tuple": {
-    "every-ai-law": "3f22a8320520681cd255b34a19b731ed81ae36c8",
-    "ai-incident-law": "3afb2831a038edcd97d0cf6a9ac2a216c25fda88",
-    "publedge": "8c1eba887aa2caaeb6546beff41ded17846a9b66"
+    "every-ai-law": "2c509f5cb51feb0386cd78cb67b7fc5773ba1e33",
+    "ai-incident-law": "8311068d7bfa88014b8d84d46a78e265665a0347",
+    "publedge": "cb39b27d23211c403081e18137e92bfb9f6c7895"
   },
   "cases": [
     {
@@ -802,7 +802,7 @@
             },
             {
               "id": "https://everyailaw.com/obligation/utah-sb149-chatbot-safety-policy-human-oversight.json",
-              "deontic": "of:Permission",
+              "deontic": "unclassified",
               "duty_holders": "unknown",
               "duty_holder_roles": [
                 "https://everyailaw.com/ont/role/provider"
@@ -1293,19 +1293,19 @@
   ],
   "prior_fixture": {
     "path": "reference/fixtures/consumer-traversals-2026-09-24.json",
-    "base": "e710c89797f66edf29c9dff7c2bfc9d9fd9bc800",
-    "sha256": "58fc33cecb9d64de705adc8ce13ec33554471c0e486c35cb2c704c3252621ba8",
-    "reviewed_on": null,
+    "base": "e0b1d51be6ce56e358ad57ccd9044ff38db56bd5",
+    "sha256": "bcce4c4eb2428320f1fe86bee1a8bc3a597cc3da2d413f892f44aa004acff103",
+    "reviewed_on": "2026-12-29",
     "review_kind": "Prior technical expected-answer review. Human approval is not inherited.",
-    "review_record": "reference/reviews/consumer-platform-work-commencement-2026-12-10.md"
+    "review_record": "reference/reviews/consumer-mata-admission-2026-12-29.md"
   },
   "technical_review": {
     "actor_type": "agent",
     "reviewed_on": "2026-12-29",
     "reviewer": "Codex",
-    "scope": "Record the Mata changed-unit receipt and its qualification. The 45 category associations, absence of direct duty relations and both other journeys remain unchanged. This is a technical comparison only.",
+    "scope": "Reclassify the Utah chatbot safety policy human-oversight association as unclassified. Preserve all 45 category associations, zero direct duties and the admission qualification.",
     "human_approved": false,
-    "expected_cases_sha256": "5401645a8d40c63ef315d46a17dcc1269c4368ece44ed094f6dd7d57e4c1b33b",
-    "review_record": "reference/reviews/consumer-mata-admission-2026-12-29.md"
+    "expected_cases_sha256": "5394cd529bc98c181ca0ffcfa633dd68d6900e2b2aa418f65dfb39420b8f9cc8",
+    "review_record": "reference/reviews/consumer-utah-operator-2026-12-29.md"
   }
 }
