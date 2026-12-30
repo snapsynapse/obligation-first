@@ -14,6 +14,12 @@ The previous rehearsal at dc96bfd remains reproducible with PubLedge ec3d9dca. I
 
 Compare the [owner inventory](https://github.com/snapsynapse/publedge/blob/36891aea99f7abeb64f2a517bba8531994a7bdd9/data/admission/sources/publedge-catalog/retirements-2026-12-29.json) with the original identifier baseline. The reviewed transition removes 25 outgoing relationships and 21 territorial claims from retired records. It omits only the former records’ 15 verification dates. The surviving records change only mapping file and review packet hashes. The owner's source gate checks the successor receipt against its predecessor. The checker binds the complete before fingerprint, prior record tree, transition, inventory, mapping, receipts and resulting fingerprint. The live 2.0.2 profile adds Tombstone to the existing 0.6 range. The 2.0.3 trial is separate. No package change or verification renewal is part of the change.
 
+## New York source corrections, December 29, 2026
+
+The preceding retirement rehearsal remains reproducible at d524aa21 with its original owner inputs. The successor binds the EveryAILaw declaration to the reviewed New York export. It distinguishes New York City statutory effect from enforcement and corrects the state companion law citation and notice timing. Ten existing identifiers, their ten copies, three aggregates and the DCWP page changed. The previous and current exports have identical identifiers, relationships and human verification dates.
+
+The three updated hashes cover the declaration, source inventory and development inventory. All profiles and 98 existing exclusions remain unchanged. The corrected fields do not confer source acceptance on the remaining claims.
+
 ## Assemble the candidate
 
 Use the three owner repositories as siblings of this checkout, with the reviewed files under tests/fixtures/of-v1-candidate. The second argument must be a new private directory outside the repositories. Run from the checker checkout. The combined output contains adopter data and must stay private.
