@@ -20,6 +20,12 @@ The preceding retirement rehearsal remains reproducible at d524aa21 with its ori
 
 The three updated hashes cover the declaration, source inventory and development inventory. All profiles and 98 existing exclusions remain unchanged. The corrected fields do not confer source acceptance on the remaining claims.
 
+## Uzbekistan wording, December 29, 2026
+
+The successor updates five existing records, their five copies and three aggregates. The personal data summary preserves uncertainty about the trigger for the sanction. The other changes carry the review evidence for that correction.
+
+Only the declaration, source inventory and development inventory hashes change. Identifiers, relationships, human verification dates, profiles and the 98 exclusions remain unchanged. This comparison covers the edited wording only.
+
 ## Assemble the candidate
 
 Use the three owner repositories as siblings of this checkout, with the reviewed files under tests/fixtures/of-v1-candidate. The second argument must be a new private directory outside the repositories. Run from the checker checkout. The combined output contains adopter data and must stay private.

@@ -1,7 +1,7 @@
 {
   "every-ai-law": {
     "config": "eebad742814abc598fe11a343a336dc232f875fe57a82588838eaa28340124f0",
-    "declaration": "972572e75c8b65f58ee48e22955968cd25eff7a372dfc5eeac1a5cf11eb76b74",
+    "declaration": "f80c6ada642d38116c34ba94466380b3e307f93c4a8735dd1b64b94be2d280d4",
     "profile": "686fe1aba8cfc7565867ee2794550fb2701f1ecfdaaf89c109a8028d00e1c4ad",
     "manifest": "0103a4e55f1d8d85bc19a53db90de7b26fb430b1e1f42f8fe02999658d7246b6",
     "exclusions": "91235175eef6bb501af72dcc08568a8c54631542487fb1d162e02585acd48580",
@@ -10,8 +10,8 @@
       "category-fit": 52,
       "unresolved-topic": 5
     },
-    "source": "53174fe98ff69a9947ad97c532a3e592deeebcc9c2f161ab2a069eb6f0b18d9b",
-    "candidate": "5fcbce152c529f577226d5e3d13ae7aae751c8ad2860af880c6599d97a618ede"
+    "source": "2f74659e9d3ef038e7b88b8de27695c21d7bb23bbf38445c7e21634ba7f7bf5c",
+    "candidate": "298ed386892032fc636ee9a31b9eac4a698309b9825fcbc8a15fa62362c925b3"
   },
   "publedge": {
     "config": "20099d735622949b96f5be837f8d931bcc25c0e4950b66bd0f899f8d44db9bf1",
