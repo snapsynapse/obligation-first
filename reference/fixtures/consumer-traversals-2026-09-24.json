@@ -3,9 +3,9 @@
   "reviewed_on": null,
   "scope": "Public identifiers and declared graph boundaries only; no restricted source text. Exact target sets are reviewed continuity fixtures, not applicability conclusions.",
   "answer_tuple": {
-    "every-ai-law": "2c509f5cb51feb0386cd78cb67b7fc5773ba1e33",
-    "ai-incident-law": "8311068d7bfa88014b8d84d46a78e265665a0347",
-    "publedge": "cb39b27d23211c403081e18137e92bfb9f6c7895"
+    "every-ai-law": "566010ad244c16c14ac3f3db1a5cae5534bd3161",
+    "ai-incident-law": "7458d39c66972f260293e4116045eb6ae4f76c62",
+    "publedge": "534b468626434aa6a4d8372b8b72366ea9c92922"
   },
   "cases": [
     {
@@ -834,7 +834,7 @@
               "source": "https://lex.uz/docs/8011930",
               "source_locator": "Art. 1(4) of LRU-1115, inserting Art. 7-1 into Law No. 560-II \"On Informatization\"",
               "source_version": "unknown",
-              "admission_status": "legacy-unreviewed"
+              "admission_status": "source-consistency-reviewed-changes"
             },
             {
               "id": "https://everyailaw.com/obligation/uz-ai-ethics-order-human-decisions-human-oversight.json",
@@ -1039,6 +1039,10 @@
             "https://everyailaw.com/obligation/utah-sb149-chatbot-safety-policy-human-oversight.json": {
               "count": 7,
               "sha256": "47ad5c7f7b3b7574cfd109e343d8d65c22e65624746d0b73b9e2410eb6d7c60f"
+            },
+            "https://everyailaw.com/obligation/uz-ai-amendments-human-oversight.json": {
+              "count": 2,
+              "sha256": "2d7d462915d21ae1d1fd304a3a12a6ecc203666e578af3f9b033964f92960a6c"
             },
             "https://everyailaw.com/obligation/uz-ai-ethics-order-human-decisions-human-oversight.json": {
               "count": 2,
@@ -1293,19 +1297,19 @@
   ],
   "prior_fixture": {
     "path": "reference/fixtures/consumer-traversals-2026-09-24.json",
-    "base": "e0b1d51be6ce56e358ad57ccd9044ff38db56bd5",
-    "sha256": "bcce4c4eb2428320f1fe86bee1a8bc3a597cc3da2d413f892f44aa004acff103",
+    "base": "0e53fa6320a489c8b8c443a724fa51c06b5fcaf9",
+    "sha256": "0da98e181232ffc5b222436437c9d7b342971cedb1430ed09d8ee6a15f3345d6",
     "reviewed_on": "2026-12-29",
     "review_kind": "Prior technical expected-answer review. Human approval is not inherited.",
-    "review_record": "reference/reviews/consumer-mata-admission-2026-12-29.md"
+    "review_record": "reference/reviews/consumer-utah-operator-2026-12-29.md"
   },
   "technical_review": {
     "actor_type": "agent",
     "reviewed_on": "2026-12-29",
     "reviewer": "Codex",
-    "scope": "Reclassify the Utah chatbot safety policy human-oversight association as unclassified. Preserve all 45 category associations, zero direct duties and the admission qualification.",
+    "scope": "Preserve the review label and unresolved count and digest for one existing category association. No new duty or applicability determination.",
     "human_approved": false,
-    "expected_cases_sha256": "5394cd529bc98c181ca0ffcfa633dd68d6900e2b2aa418f65dfb39420b8f9cc8",
-    "review_record": "reference/reviews/consumer-utah-operator-2026-12-29.md"
+    "expected_cases_sha256": "418b4e7b1f511fb70e3b0eeb37e8f6b2b8584341a568e8e860593ff478b5ac45",
+    "review_record": "reference/reviews/consumer-uzbekistan-2026-12-29.md"
   }
 }
