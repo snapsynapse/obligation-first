@@ -95,6 +95,14 @@ function deriveCompatibility(prior, priorVersion, version) {
       : value;
   }
   compat[`v${version.replaceAll(".", "_")}_adopter_records`] = `native ${targetMinor} conformance after schema-and-graph validation`;
+  if (target[0] === 1) {
+    for (const key of Object.keys(compat)) {
+      if (key.startsWith("v0_") && key.endsWith("_adopter_records")) {
+        compat[key] = "Historical 0.x profile. Check source wording and migrate the profile, records and sidecar before v1 conformance review.";
+      }
+    }
+    compat[`v${version.replaceAll(".", "_")}_adopter_records`] = "Requires the applicable automated checks and manual reviews for the declared level.";
+  }
   return compat;
 }
 

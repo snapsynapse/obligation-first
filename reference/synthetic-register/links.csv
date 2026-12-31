@@ -1,0 +1,5 @@
+id,type,follow
+https://example.org/notice,of:Requirement,https://example.org/clause
+https://example.org/clause,of:Term,https://example.org/rule
+https://example.org/rule,of:Instrument,https://example.org/board
+https://example.org/board,of:Authority,

@@ -20,12 +20,11 @@ import { createHash } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
+import { profileRange } from "./lib/version-range.mjs";
 import { parseKeyValueManifest } from "./lib/manifest.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
-const schemaPath = path.join(repoRoot, "schema/naming-profile.schema.json");
-const commonSchemaPath = path.join(repoRoot, "schema/common.schema.json");
 const profilesDir = path.join(repoRoot, "examples/naming-profiles");
 
 export const REQUIRED_MANIFEST_KEYS = [
@@ -109,7 +108,7 @@ export function hasCanonicalProfileLocation(manifest, adopter) {
   }
 }
 
-async function checkManifest(profileFile, profileBytes, adopter, failures) {
+async function checkManifest(profileFile, profileBytes, profile, failures) {
   const manifestFile = profileFile.replace(/\.jsonld$/, "-manifest.txt");
   const manifestPath = path.join(profilesDir, manifestFile);
   let raw;
@@ -129,6 +128,15 @@ async function checkManifest(profileFile, profileBytes, adopter, failures) {
   for (const key of REQUIRED_MANIFEST_KEYS) {
     if (!(key in manifest)) failures.push(`${manifestFile}: missing required field ${key}`);
   }
+  const { adopter } = profile;
+  if (raw.split(/\r?\n/).filter(line => line.trim()).length !== Object.keys(manifest).length)
+    failures.push(manifestFile + ": duplicate manifest key");
+  if (manifest.adopter !== adopter || manifest.spec !== "obligation-first" || manifest["profile-version"] !== profile.profileVersion)
+    failures.push(manifestFile + ": profile identity mismatch");
+  const declaration = profile.appliesTo?.match(/^obligation-first\s+(.+)$/i);
+  const expected = declaration && profileRange(declaration[1]);
+  if (!expected || profileRange(manifest["spec-version-range"])?.display !== expected.display)
+    failures.push(manifestFile + ": profile version range mismatch");
   if (!hasCanonicalProfileLocation(manifest, adopter)) {
     failures.push(`${manifestFile}: noncanonical profile path or URL`);
   }
@@ -143,6 +151,14 @@ async function checkManifest(profileFile, profileBytes, adopter, failures) {
 
 // Reuse the worked-profile rules for adopter-supplied profiles without copying
 // files into this repository's examples directory.
+function profileFailure(file, error) {
+  const field = error.keyword === 'required' && error.params.missingProperty;
+  const entity = error.instancePath.match(/^\/entities\/([^/]+)$/)?.[1];
+  if (entity && field === 'uriTemplate') return `${file}: ${entity}: missing uriTemplate`;
+  if (entity && field === 'crosswalks') return `${file}: ${entity}: crosswalks must be declared, even when empty`;
+  return `${file}: ${error.instancePath || "/"} ${error.message}`;
+}
+
 export async function validateNamingProfileDocument(profile, file = "profile", { schemaRoot = repoRoot } = {}) {
   const ajv = new Ajv2020({ strict: false, allErrors: true });
   addFormats(ajv);
@@ -151,7 +167,7 @@ export async function validateNamingProfileDocument(profile, file = "profile", {
   const validate = ajv.compile(JSON.parse(await readFile(path.join(schemaRoot, "schema/naming-profile.schema.json"), "utf8")));
   const failures = [];
   if (!validate(profile)) {
-    for (const error of validate.errors) failures.push(`${file}: ${error.instancePath || "/"} ${error.message}`);
+    for (const error of validate.errors) failures.push(profileFailure(file, error));
   } else {
     checkEntityPatterns(profile, file, failures);
     for (const [entity, rule] of Object.entries(profile.entities)) {
@@ -168,20 +184,6 @@ export async function validateNamingProfileDocument(profile, file = "profile", {
 
 export async function validateNamingProfiles() {
   const failures = [];
-  const ajv = new Ajv2020({ strict: false, allErrors: true });
-  addFormats(ajv);
-
-  const commonSchema = JSON.parse(await readFile(commonSchemaPath, "utf8"));
-  ajv.addSchema(commonSchema, commonSchema.$id);
-  const schema = JSON.parse(await readFile(schemaPath, "utf8"));
-  let validate;
-  try {
-    validate = ajv.compile(schema);
-  } catch (err) {
-    failures.push(`schema/naming-profile.schema.json: does not compile (${err.message})`);
-    return failures;
-  }
-
   const profiles = await listProfiles();
   if (profiles.length === 0) {
     failures.push("examples/naming-profiles: no *.jsonld worked profile found");
@@ -198,14 +200,12 @@ export async function validateNamingProfiles() {
       failures.push(`${file}: invalid JSON (${err.message})`);
       continue;
     }
-    if (!validate(profile)) {
-      for (const e of validate.errors) {
-        failures.push(`${file}: ${e.instancePath || "/"} ${e.message}`);
-      }
+    const errors = await validateNamingProfileDocument(profile, file);
+    if (errors.length) {
+      failures.push(...errors);
       continue;
     }
-    checkEntityPatterns(profile, file, failures);
-    await checkManifest(file, bytes, profile.adopter, failures);
+    await checkManifest(file, bytes, profile, failures);
   }
 
   return failures;

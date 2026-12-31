@@ -1,7 +1,7 @@
 ---
 title: "Obligation-First INTENT"
 # of-version: intent-frontmatter
-version: "0.6.9"
+version: "1.0.0"
 last_updated: 2026-12-14
 status: working-hypothesis
 description: "Standards-level strategy for the Obligation-First upper schema. Defines scope, design constraints, adoption order, and governance posture."

@@ -30,7 +30,7 @@
       ]
     },
     "jurisdiction": {
-      "description": "A legal-competence scope. v0.6 uses of:Jurisdiction and separates territorial and institutional scope. The legacy gist:Jurisdiction plus ref shape remains accepted for v0.5 migration compatibility.",
+      "description": "A jurisdiction identifies the territorial or institutional legal scope attributed to the subject of a record on the available evidence. Its presence alone establishes neither the lawfulness of an action nor the extent of a body's powers. v0.6 uses of:Jurisdiction and separates territorial and institutional scope. The legacy gist:Jurisdiction plus ref shape remains accepted for v0.5 migration compatibility.",
       "anyOf": [
         { "$ref": "#/$defs/iri" },
         {

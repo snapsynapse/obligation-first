@@ -1,9 +1,11 @@
 # Obligation-First
 
+This v1.0.0 candidate is unpublished. Compatibility requires matching adopter profiles. No level has been awarded. A summary-only Allegation requires a 1.0.0 floor. Preserve the speaker and source limitations. Use text only for quotations and keep findings and relief separate. At Level 2 declare crosswalks even when empty and supply a template for every minting type. Tombstones preserve their original identifiers. Check each authority function separately against the source.
+
 > An open upper schema for normative content (laws, cases, joint interpretations) bound to Semantic Arts gist.
 
 <!-- of-version: llms-current -->
-Obligation-First is a small upper schema and JSON-LD context for normative content. It defines the Authority / Instrument / Term / Obligation spine, the Proceeding / Allegation / Determination strand, ObligationCategory concepts, and Party / Jurisdiction / Tombstone support. v0.6.9 is a draft reference specification; publication and delivery evidence are separate. Its v0.6 semantic contract is implemented across EveryAILaw, PubLedge, and AI Incident Law. It separates issuer, administrator, enforcer, and hearing forum; separates normative force, lifecycle, operative effect, and enforcement; reserves Term.text for exact source text; and adds shared provenance plus graph-level validation. Legacy v0.5 shapes remain schema-valid. Migrated projections declare `obligation-first >=0.6.0 <0.7.0`.
+Obligation-First is a small upper schema and JSON-LD context for normative content. It defines the Authority / Instrument / Term / Obligation spine, the Proceeding / Allegation / Determination strand, ObligationCategory concepts, and Party / Jurisdiction / Tombstone support. The reference candidate is v1.0.0; publication and delivery evidence are separate. The three published adopters retain their original compatibility ranges until coordinated delivery. It separates issuer, administrator, enforcer, and hearing forum; separates normative force, lifecycle, operative effect, and enforcement; reserves Term.text for exact source text; and adds shared provenance plus graph-level validation. Check legacy shapes against the selected version before migration. Published 0.6 projections declare `obligation-first >=0.6.0 <0.7.0`.
 
 ## Scope continuity evaluation
 
@@ -23,10 +25,10 @@ Run `npm run test:scope` for the deterministic shared evals. Adopter checks requ
 - **Force and lifecycle** — `normative_force`, `lifecycle_status`, `operative_status`, and `enforcement_status` are independent axes. Unknown, future, inactive, stayed, repealed, and not applicable remain distinct. Computed state carries `computed_as_of`; factual dates remain source assertions.
 - **Supersession** — `of:supersedes` (post-enactment Instrument-to-Instrument replacement) and `of:wouldSupersede` (subjunctive form for proposed Instruments). Distinct from `of:defeats`, which is Term-level. Supersedes does not auto-imply Term-level defeats.
 - **Defeasibility** — `of:defeats` expresses Term priority, an approximation of LegalRuleML rule priority (§§3.4 and 4.2.1). OF defines two refinements, `of:rebuts` (defeating Term reaches the opposite conclusion) and `of:undercuts` (defeating Term denies the rule's applicability in this context). Either entails `of:defeats`; the general predicate remains the v0.1-compatible binary case.
-- **Legacy violationOf** - Accepted for compatibility, deprecated for new authoring in this reference candidate. Use `triggers_on_violation_of` on the Reparation pointing to the primary Obligation. This introduces no inferred inverse or automatic conversion of legacy assertions; see reference/deprecations.md in the repository.
+- **Legacy violationOf** - Accepted for compatibility, deprecated for new authoring from v1.0. Use `triggers_on_violation_of` on the Reparation pointing to the primary Obligation. This introduces no inferred inverse or automatic conversion of legacy assertions; see reference/deprecations.md in the repository.
 - **Polymorphic executableEncoding** — Optional pointer from a Term to a Catala scope, Blawx ruleset, OpenFisca formula, or other rules-as-code engine.
-- **Evidence-bearing Authority basis** — `authority_basis` is optional and multi-valued. When present it cites a source of legal competence. Missing evidence is omitted, never replaced with a fabricated self-reference.
-- **Actors and legal scope** — Party identifies concrete people and organizations. Controlled role IRIs stay separate from concrete identity. Jurisdiction is legal competence with independent territorial and institutional scope.
+- **Evidence-bearing Authority basis** — `authority_basis` is optional and multi-valued. When present it cites a source of attributed legal scope. Missing evidence is omitted, never replaced with a fabricated self-reference.
+- **Actors and legal scope** — Party identifies concrete people and organizations. Controlled role IRIs stay separate from concrete identity. Jurisdiction is attributed legal scope with independent territorial and institutional scope.
 - **Identity retirement** — Tombstone records keep deprecated IRIs queryable across aggregate, companion, and per-record surfaces without pretending the old record is still a live duty or authority.
 - **Classification** — Obligations use `gist:isCategorizedBy` to join ObligationCategory concepts. `skos:exactMatch` remains concept-to-concept only.
 
@@ -54,7 +56,7 @@ Run `npm run test:scope` for the deterministic shared evals. Adopter checks requ
 - Executable encoding schema: https://obligationfirst.org/v1/schema/executable-encoding.schema.json
 - Naming profile schema: https://obligationfirst.org/v1/schema/naming-profile.schema.json
 <!-- of-version: llms-release-url -->
-- Release package: https://obligationfirst.org/releases/v0.6.9/
+- Release package: https://obligationfirst.org/releases/v1.0.0/
 - Assistant guide: https://obligationfirst.org/.well-known/assistant-guide.txt
 - Assistant guide manifest: https://obligationfirst.org/.well-known/assistant-guide-manifest.txt
 
@@ -97,7 +99,7 @@ Assistants should fetch `https://obligationfirst.org/.well-known/assistant-guide
 ## Offline evaluation and vocabulary documentation
 
 <!-- implementation-status:start -->
-The v0.6.9 reference package includes scope continuity evaluation. F14 qualified-time evaluation is released offline reference tooling: expected/fallback branches and evidence/date boundaries are tested, while the v0.6 record schema and production serialization are unchanged. These fixtures do not determine legal applicability or predecessor operative history. Machine status: https://obligationfirst.org/evaluation-status.json
+The v1.0.0 reference package tests identifier continuity and qualified time with offline fixtures. A summary is distinct from a quotation. The fixtures do not determine applicability, historical legal effect or the authority of an institution. Machine status: https://obligationfirst.org/evaluation-status.json
 <!-- implementation-status:end -->
 
 Vocabulary documentation: https://obligationfirst.org/v1/vocabulary/ . The w3id contribution is prepared but has not been submitted; permanent-IRI resolution remains pending.

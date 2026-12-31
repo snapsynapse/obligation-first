@@ -1,7 +1,9 @@
 # Obligation-First — full LLM context
 
+This v1.0.0 candidate is unpublished. Compatibility requires matching adopter profiles. No level has been awarded. A summary-only Allegation requires a 1.0.0 floor. Preserve the speaker and source limitations. Use text only for quotations and keep findings and relief separate. At Level 2 declare crosswalks even when empty and supply a template for every minting type. Tombstones preserve their original identifiers. Check each authority function separately against the source.
+
 <!-- of-version: llms-full-current -->
-> An open upper schema for normative content (laws, cases, joint interpretations) bound to Semantic Arts gist. v0.6.9 is a draft reference specification; publication and delivery evidence are separate. Record `@id` values are adopter-local, opaque, and permanent. Jurisdiction represents legal competence, with territorial and institutional scope modeled independently.
+> An open upper schema for normative content (laws, cases, joint interpretations) bound to Semantic Arts gist. The reference candidate is v1.0.0; publication and delivery evidence are separate. Record `@id` values are adopter-local, opaque, and permanent. Jurisdiction represents attributed legal scope, with territorial and institutional scope modeled independently.
 
 This file is the deeper companion to llms.txt. Where llms.txt gives a one-screen summary, this file is the full context an LLM-powered tool needs to reason about Obligation-First, generate adopter records, or answer detailed questions without scraping.
 
@@ -75,7 +77,7 @@ v0.2 closed the open gist binding for of:Reparation per Semantic Arts feedback (
 - of:defeats (Term → Term[]) — Term priority approximates LegalRuleML rule priority (§§3.4 and 4.2.1) when the corresponding rules are known. General/fallback defeasibility predicate.
 - of:rebuts (Term → Term[]) — subproperty of of:defeats. Defeating Term reaches the opposite conclusion (OF refinement). Entails of:defeats. Added in v0.2.
 - of:undercuts (Term → Term[]) — subproperty of of:defeats. Defeating Term denies the rule's applicability in this context (OF refinement). Entails of:defeats. Added in v0.2.
-- of:violationOf - Legacy key accepted for compatibility, deprecated for new authoring in this reference candidate. Use triggers_on_violation_of on the Reparation pointing to the primary Obligation. No inverse inference or automatic conversion of legacy assertions is introduced.
+- of:violationOf - Legacy key accepted for compatibility, deprecated for new authoring from v1.0. Use triggers_on_violation_of on the Reparation pointing to the primary Obligation. No inverse inference or automatic conversion of legacy assertions is introduced.
 - of:supersedes (Instrument → Instrument[]) — post-enactment whole-Instrument replacement
 - of:wouldSupersede (Instrument → Instrument[]) — subjunctive form for proposed Instruments
 - of:executableEncoding (Term | Obligation → typed reference) — pointer to a Catala / Blawx / OpenFisca / other executable encoding. Both Term and Obligation accept the field.
@@ -92,7 +94,7 @@ The axes are independent but graph validation rejects incoherent combinations su
 
 ### Authority interface
 
-Every of:Authority requires an identified organization. `authority_basis` is optional and multi-valued. When present, each basis cites an Instrument, source URL, or source citation for legal competence. A silent source produces no basis instead of a fabricated self-reference. Jurisdiction is optional when unknown and uses of:Jurisdiction for legal competence; `territorial_scope` and `institutional_scope` remain independent.
+Every of:Authority requires an identified organization. `authority_basis` is optional and multi-valued. When present, each basis cites an Instrument, source URL, or source citation for attributed legal scope. A silent source produces no basis instead of a fabricated self-reference. Jurisdiction is optional when unknown and uses of:Jurisdiction for attributed legal scope; `territorial_scope` and `institutional_scope` remain independent.
 
 ### Defeasibility semantics
 
@@ -179,7 +181,7 @@ All three projects publish v0.6 bindings: EveryAILaw publishes statutory duties 
 ## Adoption — three steps
 
 1. Reference the canonical @context: set `@context: "https://obligationfirst.org/v1/context.jsonld"` on every record.
-2. Validate record shapes and the graph contract. Publish a `.well-known` naming profile and use `obligation-first >=0.6.0 <0.7.0` when the projection emits v0.6 vocabulary.
+2. Validate record shapes and the graph contract. Publish a `.well-known` naming profile covering the tested versions. The published 0.6 profiles exclude this trial.
 3. Cite obligationfirst.org as the canonical reference.
 
 ## Assistant-assisted setup
@@ -213,7 +215,7 @@ The integrity manifest is at `https://obligationfirst.org/.well-known/assistant-
 - ExecutableEncoding schema: https://obligationfirst.org/v1/schema/executable-encoding.schema.json
 - Naming profile schema: https://obligationfirst.org/v1/schema/naming-profile.schema.json
 <!-- of-version: llms-full-release-url -->
-- Release package: https://obligationfirst.org/releases/v0.6.9/
+- Release package: https://obligationfirst.org/releases/v1.0.0/
 - Assistant guide: https://obligationfirst.org/.well-known/assistant-guide.txt
 - Assistant guide manifest: https://obligationfirst.org/.well-known/assistant-guide-manifest.txt
 - Sitemap: https://obligationfirst.org/sitemap.xml
@@ -237,7 +239,7 @@ https://github.com/snapsynapse/obligation-first
 ## Offline evaluation and vocabulary documentation
 
 <!-- implementation-status:start -->
-The v0.6.9 reference package includes scope continuity evaluation. F14 qualified-time evaluation is released offline reference tooling: expected/fallback branches and evidence/date boundaries are tested, while the v0.6 record schema and production serialization are unchanged. These fixtures do not determine legal applicability or predecessor operative history. Machine status: https://obligationfirst.org/evaluation-status.json
+The v1.0.0 reference package tests identifier continuity and qualified time with offline fixtures. A summary is distinct from a quotation. The fixtures do not determine applicability, historical legal effect or the authority of an institution. Machine status: https://obligationfirst.org/evaluation-status.json
 <!-- implementation-status:end -->
 
 Vocabulary documentation: https://obligationfirst.org/v1/vocabulary/ . The w3id contribution is prepared but has not been submitted; permanent-IRI resolution remains pending.

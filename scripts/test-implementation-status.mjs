@@ -21,7 +21,7 @@ function alterStatus(copy, change) {
   copy['reference/implementation-status.json'] = copy['docs/evaluation-status.json'] = JSON.stringify(status);
 }
 fault('public status mirror drift', f => { f['docs/evaluation-status.json'] += ' '; }, 'OF-STATUS-MIRROR:');
-fault('website makes an unsupported scope claim', f => { f['docs/index.html'] = f['docs/index.html'].replace('released offline reference tooling', 'released production serializer'); }, 'OF-STATUS-PROSE:');
+fault('website makes an unsupported scope claim', f => { f['docs/index.html'] = f['docs/index.html'].replace('with offline fixtures', 'with a released production serializer'); }, 'OF-STATUS-PROSE:');
 fault('README loses the current scope block', f => { f['README.md'] = f['README.md'].replace('implementation-status:start', 'removed'); }, 'OF-STATUS-PROSE:');
 fault('machine status becomes undiscoverable', f => { f['docs/index.html'] = f['docs/index.html'].replaceAll('https://obligationfirst.org/evaluation-status.json', '/missing.json'); }, 'OF-STATUS-DISCOVERY:');
 for (const surface of STATUS_SURFACE_INVENTORY.filter(surface => !surface.machine)) {

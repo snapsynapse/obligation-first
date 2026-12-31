@@ -2,16 +2,16 @@
 "@type": "https://w3id.org/semanticarts/ns/ontology/gist/Specification"
 title: "Obligation-First Protocol"
 # of-version: protocol-frontmatter
-version: "0.6.9"
+version: "1.0.0"
 license: "CC-BY-4.0"
 created: 2026-05-04
-modified: 2026-12-14
+modified: 2026-12-29
 ---
 
 # Obligation-First Protocol
 
 <!-- of-version: protocol-status -->
-> **Status: v0.6.9.** This release implements the shared semantic contract exercised by EveryAILaw, PubLedge, and AI Incident Law. It separates issuance from administration, enforcement, and adjudication; separates normative force from lifecycle, operative effect, and enforcement; adds Party, Jurisdiction, and Tombstone records; reserves `text` for exact source text; adds shared provenance; and replaces concept membership through `exactMatch` with `gist:isCategorizedBy`. Existing v0.5 records remain schema-valid. Adopters using the v0.6 vocabulary declare `obligation-first >=0.6.0 <0.7.0` and migrate their projections with the supplied fixture and validator.
+> **Development draft.** This v1.0.0 candidate is unpublished. Compatibility requires matching adopter profiles. No level has been awarded.
 
 ## What this protocol specifies
 
@@ -21,7 +21,7 @@ A shared upper schema for normative content, expressed as a JSON-LD `@context` a
 
 1. **Obligation-first modeling** — normative content is mapped through the Obligations it creates, interprets, or allocates, not through the text of the source document.
 2. **Bind to existing standards** — gist for upper ontology, LegalRuleML for deontic operators, Akoma Ntoso / ELI / ECLI / USLM for source-text IRIs. Reference, do not duplicate.
-3. **Permanent IRIs** — `https://w3id.org/of/v1/` is the planned permanent vocabulary prefix and will resolve to `https://obligationfirst.org/v1/` after the upstream contribution is filed, accepted and deployed. Those external actions are follow-up goals, not v1.0 prerequisites. Preserve existing vocabulary identifiers and use the canonical context locally without fetching them. Controlled canonical endpoints under `https://obligationfirst.org/v1/` and offline behavior require separate G3 evidence; a local test does not establish live resolution.
+3. **Permanent IRIs** — `https://w3id.org/of/v1/` is the planned permanent vocabulary prefix and is intended to resolve to `https://obligationfirst.org/v1/` after the upstream contribution is filed, accepted and deployed. Those external actions are follow-up goals, not v1.0 prerequisites. Preserve existing vocabulary identifiers and use the canonical context locally without fetching them. Controlled canonical endpoints under `https://obligationfirst.org/v1/` and offline behavior require separate G3 evidence; a local test does not establish live resolution.
 4. **Small core, explicit extensions** — the spine, the proceeding strand, the deontic quartet, the category layer. Everything else is a downstream extension.
 
 ## Entity model
@@ -48,7 +48,7 @@ A shared upper schema for normative content, expressed as a JSON-LD `@context` a
 | of: term | Binding | Purpose |
 |---|---|---|
 | `of:Party` | role-bearing record over `gist:Person` or `gist:Organization` | Identifies participants, duty holders, beneficiaries, and asserting parties without reducing them to strings |
-| `of:Jurisdiction` | legal competence | Keeps territorial coverage and institutional competence separate |
+| `of:Jurisdiction` | attributed legal scope | Keeps territorial and institutional scope separate |
 | `of:Tombstone` | compatibility record | Keeps a retired IRI queryable without pretending the former representation is still a live entity |
 
 ### The deontic quartet
@@ -111,7 +111,7 @@ Categories are adopter-published, like every other record. The spec defines the 
 | `of:defeats` | Term | Term | General Term-level override. An `anchors` link alone expresses interpretation without override. |
 | `of:rebuts` | Term | Term | Subproperty of `of:defeats`. Defeating Term denies the *conclusion* of the defeated Term (a counter-rule that asserts the opposite outcome). Any `of:rebuts` assertion also entails `of:defeats`. |
 | `of:undercuts` | Term | Term | Subproperty of `of:defeats`. Defeating Term denies the *applicability* of the defeated Term in this context (an exception that says the rule doesn't fire here, without contradicting it elsewhere). Any `of:undercuts` assertion also entails `of:defeats`. |
-| `of:violationOf` | Reparation (legacy declaration) | Obligation (legacy declaration) | Deprecated for new authoring in the next release candidate. Use `triggers_on_violation_of` on the Reparation, pointing to the primary Obligation. Existing schema acceptance, context mapping, vocabulary IRI and record values remain preserved. This deprecation introduces no inverse inference or automatic conversion of legacy assertions. See [deprecation record](reference/deprecations.md). |
+| `of:violationOf` | Reparation (legacy declaration) | Obligation (legacy declaration) | Deprecated for new authoring as of v1.0. Use `triggers_on_violation_of` on the Reparation, pointing to the primary Obligation. Existing schema acceptance, context mapping, vocabulary IRI and record values remain preserved. This deprecation introduces no inverse inference or automatic conversion of legacy assertions. See [deprecation record](reference/deprecations.md). |
 | `of:supersedes` | Instrument | Instrument | Enacted whole-Instrument replacement relationship. Its operative timing and effect on particular duties require separate scoped evidence; enactment alone does not establish that predecessor duties have ceased. |
 | `of:wouldSupersede` | Instrument | Instrument | Whole-Instrument replacement (pre-enactment, subjunctive) |
 | `of:repeals` | Instrument | Instrument | Ends a prior Instrument without asserting a replacement |
@@ -205,7 +205,13 @@ authority:
 
 `authority_basis` is array-capable and must cite an Instrument, source URL, or source citation. Current validation checks the declared basis structure and URI shapes; it checks an `instrument_ref` target type when that exact target is present in the loaded record set. It does not authenticate cited documents or determine whether a source establishes the claimed authority. A self-referential fragment alone does not establish that authority, and a valid fragment reference is not presumed fabricated. Evidence adequacy requires source review. The detailed adopter and JSON-LD validation paths provide a warning-only self-reference diagnostic without changing acceptance; see [the diagnostic contract](reference/record-warning-diagnostics.md). On Instruments and Determinations, `issuedBy` means issuer or promulgator only. Administration, regulation, enforcement, and hearing use their dedicated predicates; Proceeding `issuedBy` remains accepted solely as the legacy hearing-authority spelling described above.
 
-`Term.text` is exact source text. Editorial paraphrase belongs in `summary`. Shared provenance fields are `source`, `source_citation`, `source_locator`, `source_version`, `language`, `evidence_type`, `verified`, `retrieved`, and `asserted_by_adopter`. Adopter-specific metadata belongs in a named extension context rather than the shared `of:` vocabulary.
+`Term.text` is exact source text. Editorial paraphrase belongs in `summary`.
+
+An Allegation MUST identify a claim independently of its outcome. Supply a nonblank `text` for an attributable quotation or a nonblank `summary` for a supported editorial account. Both may appear when they describe the same claim and each is supported. Identify the speaker and preserve uncertainty. A quotation requires a reproducible source version and locator. Put findings and relief in the Determination. Readers must handle summary-only records. Previously copied incident narratives require owner review before migration.
+
+For each Instrument, support administration, regulation and enforcement separately. A general Authority role cannot establish a particular function on its own. Preserve scope and timing limits.
+
+Shared provenance fields are `source`, `source_citation`, `source_locator`, `source_version`, `language`, `evidence_type`, `verified`, `retrieved`, and `asserted_by_adopter`. Adopter-specific metadata belongs in a named extension context rather than the shared `of:` vocabulary.
 
 ## IRI resolution conventions
 
@@ -246,7 +252,7 @@ External standard identifiers (ELI, ECLI, Akoma Ntoso, urn:lex, Wikidata, and th
 
 Permanence preserves record identity and its history. A published `@id` must not be silently reassigned to a different record. Distinguish three cases:
 - Relocation: the same record moves to a different serving location. An adopter claiming live relocation compatibility MUST preserve the old identifier through an HTTP 301 redirect to the relocated representation. A local continuity result does not verify that redirect or its destination.
-- Retirement: the former representation is no longer an active record. Prefer an `of:Tombstone` preserving the old `@id`, former type, retirement information and any replacement relationship, rather than presenting a retired record as a live one. A Tombstone is not a relocation redirect.
+- Retirement: preserve the exact former type, including an Obligation subtype, regardless of its directory. Check every supplied replacement against the current inventory on every run, including previously retired records. A replacement must be a different active identifier. The former representation is no longer an active record. Prefer an `of:Tombstone` preserving the old `@id`, former type, retirement information and any replacement relationship, rather than presenting a retired record as a live one. A Tombstone is not a relocation redirect.
 - Reviewed removal: the existing continuity-baseline exception remains available. Record the retired identifier, review date, reason and replacement disposition explicitly. A replacement disposition of `none` has no replacement targets; `replaced` identifies different active replacement records. Passing this local exception does not establish that the old URL resolves, redirects or serves a Tombstone. Existing Tombstones remain subject to the continuity rules that prohibit their disappearance or reactivation.
 
 Local identifier continuity and live HTTP acceptance are separate claims. Record an unavailable or unverified route accurately; a reviewed-removal exception does not turn it into a successful HTTP check. These rules promise no hosting duration, uptime, support period or maintenance cadence. See [the identity decision](reference/iri-naming-and-crosswalks.md) for context.
@@ -279,8 +285,8 @@ Obligation-First does not standardize adopter slug grammar. Instead, each adopte
 A bound adopter (Level 2 and above) MUST publish a naming profile describing the IRI scheme it follows for each entity type, using existing vocabulary:
 
 - VoID `void:uriSpace` and `void:uriRegexPattern` for the namespace and pattern its `@id` values follow.
-- An RFC 6570 URI Template (`uriTemplate`) for the generative form (e.g. `https://example.org/instruments/{slug}`).
-- A declared list (`crosswalks`) of which crosswalks the adopter supplies per entity type.
+- At Level 2 and above, an RFC 6570 URI Template (`uriTemplate`) for the generative form (e.g. `https://example.org/instruments/{slug}`).
+- At Level 2 and above, declare `crosswalks` for each entity type. Use `[]` for no commitments. Tombstone may omit `uriTemplate` because it preserves the previous identifier. Every minting type requires a template. Reviewers reconcile each declared type with its actual output, including zero counts.
 
 The profile is adopter-owned and adopter-published. Obligation-First consumes and validates against it; it does not prescribe the slug grammar. This is by design: a spec-held prescription of adopter naming is exactly what drifted from reality in the binding handoffs. ELI is the precedent — each EU member state publishes its own ELI URI template and a registry collects them.
 
@@ -318,7 +324,7 @@ A worked profile and its sidecar are in [`examples/naming-profiles/`](examples/n
 }
 ```
 
-`entities` carries one entry per Obligation-First entity type the adopter mints (`Authority`, `Jurisdiction`, `Party`, `Instrument`, `Term`, `Obligation`, `ObligationCategory`, `Proceeding`, `Allegation`, `Determination`, `Tombstone`); an adopter declares only the types it publishes. An optional profile-level `jurisdiction` sets a legal-competence default; per-record jurisdiction always wins.
+`entities` carries one entry per Obligation-First entity type the adopter mints (`Authority`, `Jurisdiction`, `Party`, `Instrument`, `Term`, `Obligation`, `ObligationCategory`, `Proceeding`, `Allegation`, `Determination`, `Tombstone`); an adopter declares only the types it publishes. An optional profile-level `jurisdiction` sets an attributed scope default; per-record jurisdiction always wins.
 
 #### Declaring a spec version range
 
@@ -329,7 +335,7 @@ A worked profile and its sidecar are in [`examples/naming-profiles/`](examples/n
 | Range (preferred) | `obligation-first >=0.6.0 <0.7.0` | Comparators, all of which must hold |
 | Pinned minor | `obligation-first 0.4.x` | `>=0.4.0 <0.5.0` |
 
-Declare a floor at the first version whose vocabulary the projection uses. A v0.5 projection may retain its legacy range while it migrates. A projection using Party, Tombstone, `isCategorizedBy`, `heardBy`, separated lifecycle fields, or the v0.6 provenance contract must floor at 0.6.0.
+Declare a floor at the first version whose vocabulary the projection uses. A v0.5 projection may retain its legacy range while it migrates. A projection using Party, Tombstone, `isCategorizedBy`, `heardBy`, separated lifecycle fields, or the v0.6 provenance contract must floor at 0.6.0. A summary-only Allegation requires a minimum version of 1.0.0. A supplied profile sidecar must identify the canonical well-known profile path and URL at the adopter origin.
 
 The pinned form was the only form through v0.4 and made every additive release a flag day: each adopter had to move its profile in lockstep with the spec or fail, whether or not the release affected it. The range form removes the coupling without weakening the check — a floor declared because the profile genuinely needs a new type still fails loudly against an older checkout, and that failure is the useful one.
 
@@ -364,12 +370,12 @@ A consumer resolving cross-adopter links SHOULD locate an adopter's profile via 
 
 ### Jurisdiction
 
-`of:Jurisdiction` represents legal competence, not geography. A jurisdiction may have either or both of:
+A jurisdiction identifies the territorial or institutional legal scope attributed to the subject of a record on the available evidence. Its presence alone establishes neither the lawfulness of an action nor the extent of a body's powers. Geographic location alone does not establish jurisdiction. A jurisdiction may have either or both of:
 
 - `territorial_scope`: geographic coverage identifiers. ISO 3166-1 and ISO 3166-2 are preferred where they describe the territory, including a documented reserved code such as `eu`.
-- `institutional_scope`: organizations, treaties, standards bodies, or legal orders whose competence is not reducible to a territory.
+- `institutional_scope`: organizations, treaties, standards bodies, or legal orders identified by the source.
 
-Organizations such as OECD, G7, Council of Europe, and ISO belong in institutional scope, not in an invented geographic code. The legacy embedded `gist:Jurisdiction` plus `ref` shape remains accepted for the v0.5 migration window. New v0.6 records use `of:Jurisdiction`, either as a separately identified record or as an embedded legal-competence object. Jurisdiction is never a slug component and MUST be omitted when the source does not support it.
+Organizations such as OECD, G7, Council of Europe, and ISO belong in institutional scope, not in an invented geographic code. The legacy embedded `gist:Jurisdiction` plus `ref` shape remains accepted for the v0.5 migration window. New records use `of:Jurisdiction`, either as a separately identified record or as an embedded attributed-scope object. Jurisdiction is never a slug component and MUST be omitted when the source does not support it.
 
 ### Identifier crosswalk matrix
 
@@ -428,6 +434,8 @@ The subproperty relation means any assertion of `of:rebuts(A, B)` or `of:undercu
 
 Optional: `version`, `engine_version`, `notes`.
 
+Only one executable reference per engine is permitted on each Term or Obligation, including subtypes. Repeated named engines fail even if versions or URLs differ. For multiple `other` entries, review the engine identities against each referenced artifact in order. Distinct engines pass, duplicate engines fail and insufficient evidence remains pending.
+
 A Term or Obligation MAY have multiple `executableEncoding` references — one per engine. The entity schemas accept either a single encoding object or a non-empty array of them. The schema does not constrain which engine adopters use; v0.x can expand the `kind` enum without breaking changes.
 
 ## Conformance levels
@@ -444,7 +452,7 @@ Required: `@id` values are adopter-local and permanent; `@type` values use canon
 
 The adopter passes JSON Schema validation for every published record and graph validation over every emitted surface. This is the recommended default.
 
-Required: all of Level 1; every record validates against the appropriate `schema/*.schema.json`; inverse, domain, range, category, identity-retirement, lifecycle-coherence, Determination-join, replacement, and defeasibility-cycle checks pass; aggregate, per-record, companion, deprecated, and Tombstone surfaces agree; and the adopter publishes a `.well-known` naming profile. Jurisdiction is carried as typed legal competence when the source supports one and is omitted when it does not. Validation reports identify the Obligation-First version, source commit, and dirty state.
+Required: all of Level 1; every record validates against the appropriate `schema/*.schema.json`; inverse, domain, range, category, identity-retirement, lifecycle-coherence, Determination-join, replacement, and defeasibility-cycle checks pass; aggregate, per-record, companion, deprecated, and Tombstone surfaces agree; and the adopter publishes a `.well-known` naming profile. Carry attributed jurisdiction only where supported. Omit unsupported scope and attribute contested powers separately. Validation reports identify the Obligation-First version, source commit, and dirty state.
 
 ### Level 3 — Crosswalk-conformant
 
@@ -466,7 +474,7 @@ Obligation-First follows [Semantic Versioning 2.0.0](https://semver.org/) with t
 
 The planned permanent vocabulary prefix is versioned by major:
 
-- v1.x → `https://w3id.org/of/v1/` (will resolve to `https://obligationfirst.org/v1/` once the w3id.org redirect is filed)
+- v1.x → `https://w3id.org/of/v1/` (is intended to resolve to `https://obligationfirst.org/v1/` if the upstream redirect is deployed)
 - v2.x → `https://w3id.org/of/v2/`
 
 Adopters bind through the major-version context URL, not to a specific minor/patch. A v1.5 record uses `@context: https://obligationfirst.org/v1/context.jsonld`, not `https://obligationfirst.org/v1.5/context.jsonld`.
@@ -475,9 +483,9 @@ Adopters bind through the major-version context URL, not to a specific minor/pat
 
 Drafting in public. Before v1.0, a conformance-breaking change requires a minor version, an explicit notice, and a deterministic migration fixture. All changes are recorded in [CHANGELOG.md](CHANGELOG.md).
 
-### v0.1 freeze
+### Before selecting v1.0
 
-Once v0.1 freezes:
+Review changes affecting the spine, proceeding strand or deontic quartet.
 
 - Breaking changes require a 14-day comment window if any external adopter has bound to the schema
 - The CHANGELOG must call out every breaking change explicitly

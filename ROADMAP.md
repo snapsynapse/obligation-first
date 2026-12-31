@@ -1,7 +1,7 @@
 # Roadmap
 
 <!-- of-version: roadmap-current -->
-## v0.6.9 (current)
+## v1.0.0 (current)
 
 This draft integrates the attribution corrections, the [bounded LegalRuleML demonstration](reference/legalruleml-exchange/README.md) and the six-validator assistant guide. The v0.6 record contract and adopter ranges stay unchanged. Full interoperability remains a v1 review objective.
 

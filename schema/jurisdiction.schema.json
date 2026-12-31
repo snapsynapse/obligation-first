@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://obligationfirst.org/v1/schema/jurisdiction.schema.json",
   "title": "Jurisdiction",
-  "description": "A legal competence scope. Territorial coverage and institutional competence are independent and may both be present.",
+  "description": "A jurisdiction identifies the territorial or institutional legal scope attributed to the subject of a record on the available evidence. Its presence alone establishes neither the lawfulness of an action nor the extent of a body's powers. Territorial and institutional scope may both be present.",
   "type": "object",
   "required": ["@type", "@id", "name"],
   "properties": {

@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0 development changes, unpublished
+
+- Two conformance breaks apply to existing profiles. The version floor must cover emitted vocabulary and a supplied sidecar must point to the canonical profile. See [migration examples](reference/v1-migration.md).
+- Breaking changes affect readers that require Allegation.text and producers using that field for summaries. Read both fields, move paraphrases to summary and verify quotations against the cited passage.
+- Level 2 naming profiles must declare crosswalks on all types and a template for every minting type. Add an empty array when there is no commitment.
+- Deprecate violationOf for new authoring at v1.0. Use triggers_on_violation_of from the Reparation to the primary Obligation. Preserve existing legacy assertions.
+
 ## v0.6.9 - 2026-12-14 (local draft)
 
 - Correct gist and LegalRuleML attribution in the protocol, schema description, examples and discovery material. Preserve v0.6 record shapes, semantics, context mappings and adopter ranges.

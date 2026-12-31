@@ -8,7 +8,7 @@ import {
 } from "./lib/adopter-kit.mjs";
 import { validateAdopterRecordSet } from "./validate-adopter-records.mjs";
 import { validateExampleRecordSet } from "./validate-example-graphs.mjs";
-import { validateJsonLdRecord } from "./lib/jsonld-contract.mjs";
+import { validateJsonLdRecord, validateJsonLdRecordsDetailed } from "./lib/jsonld-contract.mjs";
 import { RELATION_FIELDS } from "./lib/adopter-fingerprint.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -132,5 +132,20 @@ for (const field of ["grounds", "triggers", "violationOf", "related_to", "sameAs
   assert(RELATION_FIELDS.includes(field), `${field}: no longer fingerprint-captured`);
   const records = corpus(); get(records, "obligation")[field] = [id("absent")];
   check(`${field}: capture alone does not imply a local target check`, records);
+}
+{
+  const records = corpus();
+  const duty = records.find(e => e.record['@id'] === id('obligation'));
+  duty.record.violationOf = [id('primary')];
+  const original = structuredClone(records);
+  check('legacy violationOf stays accepted', records);
+  const opts = { contextDocument, expectedIris: ['https://w3id.org/of/v1/violationOf'] };
+  assert.deepEqual(await validateJsonLdRecord(duty, opts), []);
+  const result = await validateJsonLdRecordsDetailed([duty], opts);
+  assert.deepEqual(result.failures, []);
+  assert.deepEqual(result.warnings, []);
+  assert.deepEqual(records, original);
+  assert.equal(contextDocument['@context'].violationOf['@id'], 'of:violationOf');
+  assert.equal(contextDocument['@context'].violationOf['@reverse'], undefined);
 }
 console.log(`Legacy hearing/directional inverse boundaries: ${count} real-schema fixtures passed across shared, adopter and example graph paths; hearing JSON-LD round trips preserved.`);

@@ -36,8 +36,17 @@ for (const name of Object.keys(HISTORICAL_RECORD_SHA256)) {
     readFile(path.join(historicalDir, name)),
     readFile(path.join(publishedHistoricalDir, name)),
   ]);
-  assert.equal(sha256(source), HISTORICAL_RECORD_SHA256[name], `historical source record changed: ${name}`);
-  assert.equal(sha256(published), HISTORICAL_RECORD_SHA256[name], `historical served record changed: ${name}`);
+  if (name === 'allegation-co-sb24-205-enforcement-challenge.json') {
+    // Retain the original checksum. Only the editorial field name can change.
+    const original = await readFile(path.join(root, 'reference/migration-v1/colorado-allegation-v0.6.json'));
+    assert.equal(sha256(original), HISTORICAL_RECORD_SHA256[name]);
+    const migrated = Buffer.from(original.toString('utf8').replace('"text":', '"summary":'));
+    assert.equal(JSON.parse(migrated).summary, JSON.parse(original).text);
+    assert.ok(!Object.hasOwn(JSON.parse(migrated), 'text'));
+    assert.deepEqual(source, migrated);
+  } else {
+    assert.equal(sha256(source), HISTORICAL_RECORD_SHA256[name], `historical source record changed: ${name}`);
+  }
   assert.deepEqual(published, source, `historical source and served bytes differ: ${name}`);
 }
 assert.deepEqual((await readdir(historicalDir)).filter(name => name.endsWith('.json')).sort(), Object.keys(HISTORICAL_RECORD_SHA256).sort(), 'historical record inventory changed');

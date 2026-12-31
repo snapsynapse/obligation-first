@@ -495,7 +495,7 @@ export async function validateAssistantGuide(failures, root = repoRoot) {
       if (metadata[key] !== value) failures.push(`assistant-guide.txt: invalid ${key}`);
     }
     const [major, minor] = RELEASE_VERSION.split(".").map(Number);
-    const scope = `obligation-first >=${major}.${minor}.0 <${major}.${minor + 1}.0`;
+    const scope = RELEASE_VERSION === "1.0.0" ? "obligation-first >=1.0.0 <1.0.1" : `obligation-first >=${major}.${minor}.0 <${major}.${minor + 1}.0`;
     if (metadata["applies-to"] !== scope) failures.push(`assistant-guide.txt: expected current-minor scope ${scope}`);
     await validateGuideActions(failures, root, text);
   } catch (err) {
@@ -643,7 +643,7 @@ export function validateReleaseManifestContract(
   const [major, minor] = version.split(".").map(Number);
   const targetMinor = `v${major}.${minor}`;
   const currentKey = releaseCompatibilityKey(version);
-  const expectedCurrent = `native ${targetMinor} conformance after schema-and-graph validation`;
+  const expectedCurrent = major === 1 ? "Requires the applicable automated checks and manual reviews for the declared level." : `native ${targetMinor} conformance after schema-and-graph validation`;
   if (compatibility.iri_major !== "v1") {
     failures.push(`${rel}/manifest.json: compatibility.iri_major must remain v1`);
   }
@@ -668,6 +668,12 @@ export function validateReleaseManifestContract(
   }
   for (const { key, value } of legacyEntries) {
     const text = String(value);
+    if (major === 1 && key.startsWith("v0_")) {
+      if (text !== "Historical 0.x profile. Check source wording and migrate the profile, records and sidecar before v1 conformance review.") {
+        failures.push(`${rel}/manifest.json: compatibility.${key} must distinguish schema validity from v1 conformance and require explicit migration`);
+      }
+      continue;
+    }
     if (
       !text.includes(`schema-valid during the ${targetMinor} migration window`)
       || !text.includes(`migrate for ${targetMinor} conformance`)
