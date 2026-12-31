@@ -48,3 +48,13 @@ The report exposes counts by reason and a retained file reference for each owner
 ## Pin review
 
 The independent pins in scripts/lib/v1-candidate-pins.json cover the exact owner declaration, invocation, candidate profile, sidecar, exclusions, reason counts and both projected file inventories. For each inventory, form pairs of SHA-256 digests of the UTF-8 relative path and raw bytes, sort by path digest, serialize the array as compact JSON and hash it. Include the invocation, profile, sidecar, continuity baseline, complete API tree and declared companion directories. The ledger is bound separately. Compare every changed field to the owner evidence before proposing successor pins. Skipping structural checks for held records would invalidate the comparison.
+
+## December 31 successor inventory
+
+The initial 1,243-identifier assembly above remains development-only. Keep its pins, declarations and assembly command for historical replay. For PubLedge, use revision `6cdd8dfd40156fb625868fd38d89ed4edf340422` to reproduce that input.
+
+A second review uses the 140-identifier PubLedge export at `4dc2d3f74d4e6a6a3602dcff071662f8cc66607c`, with the proposed profile and sidecar already bound by the fixture. The additional ten identifiers describe a later extension. They do not establish a September event. Both legislature identity links are withdrawn. The other two export inventories and the three exclusion digests are unchanged. There are 1,253 identifiers in the successor. All 98 excluded assertions remain structurally checked.
+
+For each candidate checkout, compare its profile and sidecar to the reviewed fixture and place the exact exclusion ledger at the root as `candidate-exclusions.json`. Compute the inventory with the same sorted path-digest and byte-digest pairs used by the assembler. Keep the exclusion digest separate. A change in any input requires a new comparison. Use the actual producer outputs, including the summary-only Allegation migration, for the successor.
+
+The successor supports development replay. An exact-source invocation additionally requires clean Git identities for all three adopters, the specification and the verifier. Specification and verifier must share the same revision and tree. The existing v0.6 package cannot satisfy this v1 requirement. The scope check only identifies reviewed inputs. It cannot award a level, authenticate a review or authorize release. All ordinary report checks, manual reviews and acceptance gates still apply.
