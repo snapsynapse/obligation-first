@@ -55,7 +55,7 @@ Done:
 - [x] Public external review questions drafted at reference/review/external-review-questions.md
 - [x] w3id.org PR prep drafted at reference/w3id-pr.md
 - [x] Canonical landing site published at https://obligationfirst.org/ — agent-discovery files (llms.txt, llms-full.txt, agents.json, feed.xml, sitemap.xml, robots.txt, security.txt, changelog.html) all dereferencing
-- [x] CI: validation on every push (test.yml), Pages deploy (pages.yml), monthly a11y audit (a11y.yml)
+- [x] CI: validation on every push (test.yml), Pages deploy (pages.yml), manual a11y audit (a11y.yml)
 - [x] Schema additions surfaced by the Colorado example landed in v0.1 — see "Resolved in v0.1" below
 
 ## v0.1 freeze gates (historical plan)
@@ -227,7 +227,7 @@ Obligation-First-adopting offerings target three baseline properties, designed i
 Current status for obligationfirst.org:
 
 - [ ] Multilingual: not implemented. The site and canonical documents are English only, and the build-time translation pipeline above has not been built.
-- [x] A11y-audited: a scheduled monthly audit runs in `a11y.yml` and can be run on demand. It does not yet block merges.
+- [x] A11y-audited: run `a11y.yml` on demand against the hosted site. The audit does not block merges.
 - [x] Agent-friendly: `llms.txt`, `llms-full.txt`, `agents.json`, JSON-LD, Atom feed, sitemap and the AI-crawler `robots.txt` allow-list are served.
 
 The cost of adding these later is high, and the cost of designing for them early is low. Multilingual delivery and merge-blocking a11y checks remain open design commitments, not completed properties.

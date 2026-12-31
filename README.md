@@ -198,7 +198,7 @@ The IRI prefix `https://obligationfirst.org/v1/` is the live resolution target. 
 | `reference/og-image-prompt.md` | Structured prompt for generating the OG social-card image |
 | `examples/{air-canada,colorado-sb24-205,colorado-evolution,publedge-jia-utah-72,eu-ai-act-article-50}/` | Five worked record sets with 53 canonical JSON records. `colorado-sb24-205` is a preserved historical fixture; `colorado-evolution` is a two-record synthetic current-contract companion with bounded successor evidence and explicit unknown operation and enforcement. The v0.6 Air Canada set exercises Party, recognized common-law duties, and remedy grounding. |
 | `docs/` | Published website served by GitHub Pages from `main /docs` (canonical at obligationfirst.org) |
-| `.github/workflows/` | CI: validation on every push (`test.yml`), Pages deploy (`pages.yml`), monthly a11y audit (`a11y.yml`) |
+| `.github/workflows/` | CI: validation on every push (`test.yml`), Pages deploy (`pages.yml`), manual a11y audit (`a11y.yml`) |
 | `_workshop/` | Design conversation archives |
 
 ## What this is not

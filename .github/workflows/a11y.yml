@@ -1,17 +1,9 @@
 name: A11y
 
-# Accessibility audit. Manual + monthly cadence rather than per-push because:
-# (a) the landing page changes infrequently after v0.1
-# (b) the audit needs the deployed live URL, not a local build
-# (c) per-push axe runs would burn CI minutes on no-op PRs.
+# Check the live site only when explicitly requested. The contract suite
+# remains automatic on pull requests and pushes to main.
 on:
   workflow_dispatch:
-  schedule:
-    # First Monday of every month, 09:00 UTC. Cron cannot express "first
-    # Monday" directly: restricting BOTH day-of-month and day-of-week makes
-    # cron fire when EITHER matches (so "0 9 1-7 * 1" ran daily on days 1-7
-    # plus every Monday). Instead: fire on days 1-7, gate on Monday in-job.
-    - cron: "0 9 1-7 * *"
 
 permissions:
   contents: read
@@ -21,29 +13,17 @@ jobs:
     name: axe-core scan against obligationfirst.org
     runs-on: ubuntu-latest
     steps:
-      - name: Gate scheduled runs to the first Monday
-        if: github.event_name == 'schedule'
-        run: |
-          if [ "$(date -u +%u)" != "1" ]; then
-            echo "Not Monday (UTC); skipping scheduled run." >> "$GITHUB_STEP_SUMMARY"
-            echo "SKIP_AUDIT=true" >> "$GITHUB_ENV"
-          fi
-
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: env.SKIP_AUDIT != 'true'
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        if: env.SKIP_AUDIT != 'true'
         with:
           node-version: "24"
 
       - name: Install puppeteer + axe-core
-        if: env.SKIP_AUDIT != 'true'
         run: |
           npm install --no-save --no-audit --no-fund puppeteer@25.3.0 @axe-core/puppeteer@4.12.1
 
       - name: Run axe scan
-        if: env.SKIP_AUDIT != 'true'
         run: |
           cat > scan.mjs <<'EOF'
           import puppeteer from "puppeteer";
