@@ -1,3 +1,4 @@
+import { LEGISLATURE_LINK, legislatureOwners } from './publedge-legislature-withdrawal.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, realpath } from 'node:fs/promises';
@@ -86,12 +87,12 @@ export async function validateMigrationReceipts({ root, changes, receipts, recor
     return matches[0];
   });
   const adapterEntries = matchedEntries.filter(entry => entry.source_admission?.adapter);
-  let enforcerOwners;
+  let enforcerOwners, legislatureFiles;
   if (adapterEntries.length > 0) {
     const groups = new Map();
     for (const entry of adapterEntries) {
       const name = entry.source_admission.adapter.name;
-      assert.ok([EAL_ENFORCER_WITHDRAWAL, EVERY_AI_LAW_MALTA_ASSESSMENT_WITHDRAWAL, EVERY_AI_LAW_ITALY_AGID_ENFORCER_WITHDRAWAL, EVERY_AI_LAW_SOURCE_CATEGORY_WITHDRAWAL, EVERY_AI_LAW_SOURCE_ROLE_CORRECTION, PUBLEDGE_PROPOSAL_ISSUER_WITHDRAWAL].includes(name), `Unknown derived migration adapter: ${name}`);
+      assert.ok([EAL_ENFORCER_WITHDRAWAL, EVERY_AI_LAW_MALTA_ASSESSMENT_WITHDRAWAL, EVERY_AI_LAW_ITALY_AGID_ENFORCER_WITHDRAWAL, EVERY_AI_LAW_SOURCE_CATEGORY_WITHDRAWAL, EVERY_AI_LAW_SOURCE_ROLE_CORRECTION, PUBLEDGE_PROPOSAL_ISSUER_WITHDRAWAL, LEGISLATURE_LINK].includes(name), `Unknown derived migration adapter: ${name}`);
       if (!groups.has(name)) groups.set(name, []);
       groups.get(name).push(entry);
     }
@@ -107,6 +108,7 @@ export async function validateMigrationReceipts({ root, changes, receipts, recor
       else if (name === EVERY_AI_LAW_MALTA_ASSESSMENT_WITHDRAWAL) await validateEveryAiLawMaltaAssessmentWithdrawal(params);
       else if (name === EVERY_AI_LAW_ITALY_AGID_ENFORCER_WITHDRAWAL) await validateEveryAiLawItalyAgidEnforcerWithdrawal(params);
       else if (name === EVERY_AI_LAW_SOURCE_CATEGORY_WITHDRAWAL) await validateEveryAiLawSourceCategoryWithdrawal(params);
+      else if (name === LEGISLATURE_LINK) legislatureFiles = await legislatureOwners(params);
       else if (name === PUBLEDGE_PROPOSAL_ISSUER_WITHDRAWAL) await validatePubledgeProposalIssuerWithdrawal(params);
       else await validateEveryAiLawSourceRoleCorrection(params);
     }
@@ -127,6 +129,7 @@ export async function validateMigrationReceipts({ root, changes, receipts, recor
     assert.ok(subject, 'Migration subject must remain resolvable in the current projection');
     let nativeKey;
     if (ref.adapter?.name === EAL_ENFORCER_WITHDRAWAL) nativeKey = enforcerOwners.get(change.subject);
+    else if (ref.adapter?.name === LEGISLATURE_LINK) nativeKey = legislatureFiles.get(change.subject);
     else if (subject.ai_incident_law_record_id) nativeKey = `included/${subject.ai_incident_law_record_id}`;
     else if (subject['eal:source_file']) nativeKey = subject['eal:source_file'];
     else if (subject['@type'] === 'of:Instrument' && subject['eal:id']) nativeKey = `data/instruments/${subject['eal:id']}.md`;
