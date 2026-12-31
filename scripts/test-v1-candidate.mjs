@@ -78,3 +78,43 @@ for (const mutation of [
   assert.throws(() => verifyScope(altered, synthetic), /CANDIDATE_SCOPE/);
 }
 console.log('Candidate controls passed for assertion bindings, retained claims, summary migration and scoped report drift.');
+
+// The third argument supplies synthetic inventory pins only in this test.
+// Requests have no pin overrides. Source review and aggregation run separately.
+const next = structuredClone(synthetic);
+const rehearsal = structuredClone(report);
+const changedRecord = rehearsal.inputs.find(i => i.owner === 'publedge' && i.kind === 'aggregate-individual');
+changedRecord.sha256 = sha256('successor');
+next.publedge.candidate = inventoryDigest(rehearsal.inputs
+  .filter(i => i.owner === 'publedge' && i.kind !== scopeKind)
+  .map(i => [i.path.slice(6), i.sha256]));
+const run = value => candidateScope(value, synthetic, next);
+assert.deepEqual(run(rehearsal), report.scope.excluded);
+const exact = structuredClone(rehearsal);
+exact.scope.mode = 'exact-source';
+exact.sources = [...owners, 'spec', 'verifier'].map(owner => ({
+  owner, role: owners.includes(owner) ? 'adopter' : owner,
+  identity: { kind: 'git', revision: 'a'.repeat(40), tree: 'b'.repeat(40), dirty: false }
+}));
+assert.deepEqual(run(exact), report.scope.excluded);
+assert.throws(() => run({ ...exact, inputs: report.inputs }), /CANDIDATE_SCOPE_MODE/);
+for (const change of [
+  x => x.sources.pop(),
+  x => x.sources.push(x.sources[0]),
+  x => { x.sources[1].role = 'spec'; },
+  x => { x.sources[2].identity.dirty = true; },
+  x => { x.sources[0].identity.kind = 'archive'; },
+  x => { x.sources[0].identity.tree = ''; },
+  x => { x.sources.at(-1).identity.revision = 'c'.repeat(40); },
+  x => { x.sources.at(-1).identity.tree = 'c'.repeat(40); },
+  x => { x.accepted_level = 2; },
+  x => { x.scope.runs[0].level = 3; },
+  x => { x.inputs.find(i => i.kind === scopeKind).sha256 = sha256('removed hold'); },
+  x => { x.inputs.find(i => i.owner === 'every-ai-law').sha256 = sha256('other revision'); },
+  x => { x.inputs.find(i => i.owner === 'publedge').sha256 = sha256('unreviewed'); }
+]) {
+  const altered = structuredClone(exact);
+  change(altered);
+  assert.throws(() => run(altered), /CANDIDATE_SCOPE/);
+}
+console.log('Successor scope retains all three ledgers and requires matching, clean source identities.');
