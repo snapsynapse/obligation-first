@@ -3,6 +3,7 @@
  * Focused security hardening regressions for verifier-visible behavior.
  */
 
+import "./test-identity-withdrawal.mjs";
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
