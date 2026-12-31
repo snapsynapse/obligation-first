@@ -147,3 +147,4 @@ await import('./test-ail-swanson-retirement.mjs');
   await assert.rejects(checkPubledgeRetirement({}), /committed comparison/);
   await assert.rejects(checkPubledgeRetirement({base:'example', git: () => ({status:0, stdout:'unexpected'})}), /prior PubLedge tree/);
 }
+await import('./test-publedge-legislature-withdrawal.mjs');
