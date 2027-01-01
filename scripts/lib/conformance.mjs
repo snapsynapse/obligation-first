@@ -10,7 +10,7 @@ import { validateJsonLdRecordsDetailed } from './jsonld-contract.mjs';
 import { validateIdentifierContinuityDetailed } from './identifier-continuity.mjs';
 import { hasCanonicalProfileLocation, validateNamingProfileDocument, REQUIRED_MANIFEST_KEYS } from '../validate-naming-profile.mjs';
 import { parseKeyValueManifest } from './manifest.mjs';
-import { parseRange, parseVersion } from './version-range.mjs';
+import { profileRange as range, parseVersion } from './version-range.mjs';
 import { checkLayout, mappedParity, separateCategoryIndex } from './conformance-layout.mjs';
 
 // Applies to composed Level 2/3 checks, including the registered graph pairs.
@@ -86,10 +86,6 @@ function vocabulary06(record) {
   }
   if (Array.isArray(record.issuedBy) && ['Instrument', 'Determination', 'Proceeding'].includes(type)) return 'issuedBy array';
   return [...provenance06, ...fields06[type]].find(key => Object.hasOwn(record, key));
-}
-function range(value) {
-  if (typeof value !== 'string' || !/^(?:\d+\.\d+\.x|(?:>=|<=|>|<|=)\s*\d+\.\d+\.\d+(?:[\s,]+(?:>=|<=|>|<|=)\s*\d+\.\d+\.\d+)*)$/.test(value.trim())) return null;
-  return parseRange(value);
 }
 function safeRelative(value) {
   return text(value) && !path.isAbsolute(value) && !value.split(/[\\/]/).some(part => !part || part === '..' || part === '.');
@@ -235,6 +231,11 @@ export async function validateConformance(config, { baseDir = process.cwd(), spe
           break;
         }
       }
+    }
+    if (parsedRange && !parsedRange.excludesBelow([1, 0, 0])) {
+      const summaryOnly = allSurfaces.find(({ record }) =>
+        obligationFirstType(record) === 'of:Allegation' && text(record.summary) && !Object.hasOwn(record, 'text'));
+      if (summaryOnly) failures.push(`[OF-PROFILE-VOCABULARY-FLOOR] ${summaryOnly.rel}: a summary-only Allegation requires a profile floor of at least 1.0.0`);
     }
     if (text(config.profileManifest)) {
       const raw = await readFile(resolve(config.profileManifest), 'utf8');

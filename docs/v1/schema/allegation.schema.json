@@ -4,12 +4,17 @@
   "title": "Allegation",
   "description": "An asserted but not yet determined claim within a Proceeding. Assertions remain distinct from findings, and alleged violations point to concrete Obligations when the source supports that link.",
   "type": "object",
-  "required": ["@type", "@id", "text"],
+  "required": ["@type", "@id"],
+  "anyOf": [
+    { "required": ["text"] },
+    { "required": ["summary"] }
+  ],
   "properties": {
     "@context": { "type": ["string", "array", "object"] },
     "@id": { "type": "string", "format": "uri" },
     "@type": { "const": "of:Allegation" },
-    "text": { "type": "string", "minLength": 1 },
+    "text": { "type": "string", "pattern": "\\S", "description": "Exact attributable wording of the claim. Identify the source version and passage." },
+    "summary": { "type": "string", "pattern": "\\S", "description": "Supported editorial account of the claim, separate from findings and relief." },
     "asserted_by": { "type": "string", "description": "Legacy v0.5 string fallback. Use asserted_by_party when the party is identified." },
     "asserted_by_party": { "$ref": "https://obligationfirst.org/v1/schema/common.schema.json#/$defs/iriSet" },
     "allegedly_violates": { "$ref": "https://obligationfirst.org/v1/schema/common.schema.json#/$defs/iriSet" },

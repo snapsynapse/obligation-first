@@ -1,4 +1,4 @@
-import { isIdentityWithdrawal, checkIdentityWithdrawal } from './identity-withdrawal.mjs';
+import { isIdentityWithdrawal, checkIdentityWithdrawal, isEnforcementWithdrawal, checkEnforcementWithdrawal } from './identity-withdrawal.mjs';
 import { LEGISLATURE_LINK, legislatureOwners } from './publedge-legislature-withdrawal.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -229,11 +229,12 @@ export async function checkRelationshipMigrations({ expectedPath, actual, prior,
       before, actual, changes, entries, base: committedBase, git, digest,
       readOwner: async file => readFile(await ownedFile(root, file))
     });
-  } else if (isIdentityWithdrawal(before, changes, digest)) {
+  } else if (isIdentityWithdrawal(before, changes, digest) || isEnforcementWithdrawal(before, changes, digest)) {
     const site = ail ? root : path.join(root, 'docs');
     assert.equal(await realpath(expectedPath), path.join(root, 'tests/fixtures/of-contract-fingerprint.json'));
     assert.equal(await realpath(recordsDir), path.join(site, 'api/v1/of/records'));
-    await checkIdentityWithdrawal({
+    const verify = isEnforcementWithdrawal(before, changes, digest) ? checkEnforcementWithdrawal : checkIdentityWithdrawal;
+    await verify({
       before, actual, changes, records, base: committedBase, digest,
       readOwner: async file => readFile(await ownedFile(root, file))
     });

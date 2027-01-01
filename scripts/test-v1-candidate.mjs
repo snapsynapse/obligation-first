@@ -118,3 +118,38 @@ for (const change of [
   assert.throws(() => run(altered), /CANDIDATE_SCOPE/);
 }
 console.log('Successor scope retains all three ledgers and requires matching, clean source identities.');
+
+// Exact-source acceptance requires all three revised inventories together.
+const third = structuredClone(next);
+const refreshed = structuredClone(exact);
+for (const owner of owners) {
+  refreshed.inputs.find(i => i.owner === owner && i.kind === 'aggregate-individual').sha256 = sha256('review-' + owner);
+  third[owner].candidate = inventoryDigest(refreshed.inputs
+    .filter(i => i.owner === owner && i.kind !== scopeKind)
+    .map(i => [i.path.slice(6), i.sha256]));
+}
+const review = value => candidateScope(value, synthetic, next, third);
+assert.deepEqual(review(refreshed), report.scope.excluded);
+assert.deepEqual(review(exact), report.scope.excluded);
+for (const owner of owners) {
+  const mixed = structuredClone(refreshed);
+  mixed.inputs = mixed.inputs.map((i, index) => i.owner === owner ? exact.inputs[index] : i);
+  assert.throws(() => review(mixed), /CANDIDATE_SCOPE_STALE/);
+}
+
+const fourth = structuredClone(third);
+const limited = structuredClone(refreshed);
+for (const owner of owners) {
+  limited.inputs.find(i => i.owner === owner && i.kind === 'aggregate-individual').sha256 = sha256('source-' + owner);
+  fourth[owner].candidate = inventoryDigest(limited.inputs
+    .filter(i => i.owner === owner && i.kind !== scopeKind)
+    .map(i => [i.path.slice(6), i.sha256]));
+}
+const scoped = value => candidateScope(value, synthetic, next, third, fourth);
+assert.deepEqual(scoped(limited), report.scope.excluded);
+assert.deepEqual(scoped(refreshed), report.scope.excluded);
+for (const owner of owners) {
+  const mixed = structuredClone(limited);
+  mixed.inputs = mixed.inputs.map((i, index) => i.owner === owner ? refreshed.inputs[index] : i);
+  assert.throws(() => scoped(mixed), /CANDIDATE_SCOPE_STALE/);
+}

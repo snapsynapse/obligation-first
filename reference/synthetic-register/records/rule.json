@@ -1,0 +1,11 @@
+{
+  "@context": "https://obligationfirst.org/v1/context.jsonld",
+  "@id": "https://example.org/rule",
+  "@type": "of:Instrument",
+  "title": "Library kiosk rule",
+  "issuedBy": [
+    "https://example.org/board"
+  ],
+  "enacted": "2026-09-20",
+  "effective": "2026-10-15"
+}

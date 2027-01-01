@@ -2,7 +2,7 @@
 
 ## violationOf: new-authoring deprecation selected
 
-Decision date: December 9, 2026. Status: steward-approved documentation for the next release candidate; assigned to the local v0.6.8 draft reference candidate; no publication claimed. The historical v0.6.7 package remains unchanged.
+The December 21, 2026 decision makes the new-authoring deprecation effective at v1.0. Earlier packages remain unchanged.
 
 Use `triggers_on_violation_of` on a Reparation to identify the primary Obligation whose violation triggers that secondary duty. For new authoring, do not add `violationOf`. A consumer can traverse the explicit trigger relationship in reverse without a second asserted predicate.
 

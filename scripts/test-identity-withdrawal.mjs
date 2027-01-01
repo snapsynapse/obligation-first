@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { checkIdentityWithdrawal, verifyRemovalSet } from './lib/identity-withdrawal.mjs';
+import { checkEnforcementWithdrawal, checkIdentityWithdrawal, verifyRemovalSet } from './lib/identity-withdrawal.mjs';
 import { digest } from './lib/relationship-migrations.mjs';
 
-for (const predicate of ['sameAs', 'exactMatch']) {
+for (const predicate of ['sameAs', 'exactMatch', 'enforcedBy']) {
   const subject = 'local';
   const retained = ['case', 'issuedBy', subject];
   const input = {
@@ -31,3 +31,7 @@ for (const predicate of ['sameAs', 'exactMatch']) {
     readOwner: async () => JSON.stringify({ changes: input.changes })
   }), /Unreviewed identity migration receipt/);
 }
+
+await assert.rejects(checkEnforcementWithdrawal({
+  digest, readOwner: async () => JSON.stringify({ changes: [], bases: {} })
+}), /Unreviewed enforcement migration receipt/);

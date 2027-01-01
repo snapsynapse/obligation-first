@@ -53,7 +53,7 @@
           ]
         },
         "anchors": { "$ref": "https://obligationfirst.org/v1/schema/common.schema.json#/$defs/iriSet" },
-        "violationOf": { "$ref": "https://obligationfirst.org/v1/schema/common.schema.json#/$defs/iriSet" },
+        "violationOf": { "description": "Deprecated for new authoring as of v1.0. Use triggers_on_violation_of on the Reparation. Legacy assertions retain their original direction.", "$ref": "https://obligationfirst.org/v1/schema/common.schema.json#/$defs/iriSet" },
         "lifecycle_status": { "$ref": "https://obligationfirst.org/v1/schema/common.schema.json#/$defs/lifecycleStatus" },
         "operative_status": { "$ref": "https://obligationfirst.org/v1/schema/common.schema.json#/$defs/operativeStatus" },
         "enforcement_status": { "$ref": "https://obligationfirst.org/v1/schema/common.schema.json#/$defs/enforcementStatus" },

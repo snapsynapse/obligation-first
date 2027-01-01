@@ -1,0 +1,9 @@
+{
+  "@context": "https://obligationfirst.org/v1/context.jsonld",
+  "@id": "https://example.org/board",
+  "@type": "of:Authority",
+  "organization": {
+    "@type": "gist:Organization",
+    "name": "Fictional Town Library Board"
+  }
+}

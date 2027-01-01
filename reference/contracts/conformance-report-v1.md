@@ -46,7 +46,7 @@ private-inputs contains exact source/input/dependency bytes, the original privat
 
 The [requirement inventory](conformance-requirements-v1.json), [fixture inventory](conformance-fixtures-v1.json) and implementation/check registry are separate. Runtime coverage requires exact check IDs and exact fixture IDs. Requirement deletion, duplicate IDs, missing fixture references and absent implemented checks fail closed. The current inventory assigns local shape/graph/JSON-LD/profile/surface/continuity checks automatically; source adequacy, Level 3 applicability and uncovered normative semantics remain explicit manual work.
 
-The current inventory adds three export rejections to the previous 65 fixtures. The table lists the owning check and exact expected error. The report compares error and warning sets separately. Standalone tests repair copies of the generated inputs and require successful validation.
+The inventory has 73 fixtures, including 58 graph cases and 15 export variants. The table lists three export rejections with their owning check and exact expected error. The report compares error and warning sets separately. Standalone tests repair copies of the generated inputs and require successful validation.
 
 | Fixture | Check | Expected error |
 |---|---|---|

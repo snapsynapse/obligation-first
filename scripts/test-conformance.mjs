@@ -20,14 +20,14 @@ const live = authority('live');
 const legacy = { ...authority('legacy'), deprecated: true };
 const tombstone = { '@context': OF_CONTEXT, '@type': 'of:Tombstone', '@id': 'https://example.org/authority/retired.json', deprecated: true, former_type: 'of:Authority' };
 const profile = {
-  '@context': OF_CONTEXT, '@type': 'of:NamingProfile', profileVersion: '1.0.0', appliesTo: 'obligation-first >=0.6.0 <0.7.0', adopter: 'https://example.org/',
+  '@context': OF_CONTEXT, '@type': 'of:NamingProfile', profileVersion: '1.0.0', appliesTo: 'obligation-first >=0.6.0 <1.0.1', adopter: 'https://example.org/',
   entities: Object.fromEntries(['Authority', 'Tombstone'].map(type => [type, { 'void:uriSpace': 'https://example.org/authority/', 'void:uriRegexPattern': '^https://example\\.org/authority/[a-z0-9-]+\\.json$', uriTemplate: 'https://example.org/authority/{slug}.json', ...(type === 'Authority' ? { crosswalks: ['sameAs'] } : { crosswalks: [] }) }])),
 };
 const config = {
   level: 2, profile: 'profile.jsonld', profileManifest: 'profile-manifest.txt', baseline: 'baseline.json', apiDir: 'api', kinds: ['authorities', 'tombstones'],
   companions: { root: 'docs', dirs: { authorities: 'authority', tombstones: 'tombstone' } }, deprecated: ['deprecated'], tombstones: 'included',
 };
-async function sidecar(p = profile, versionRange = '>=0.6.0, <0.7.0') {
+async function sidecar(p = profile, versionRange = '>=0.6.0, <1.0.1') {
   const bytes = await readFile(path.join(root, 'profile.jsonld'));
   await writeFile(path.join(root, 'profile-manifest.txt'), `profile-path: /.well-known/obligation-first-naming-profile.jsonld\nprofile-version: ${p.profileVersion}\nprofile-sha256: ${sha(bytes)}\nprofile-bytes: ${bytes.length}\nadopter: ${p.adopter}\nspec: obligation-first\nspec-version-range: ${versionRange}\ncanonical-url: https://example.org/.well-known/obligation-first-naming-profile.jsonld\n`);
 }
@@ -134,11 +134,12 @@ try {
     await json('profile.jsonld', p);
     await sidecar(p, value);
   }
-  for (const value of ['>=0.5.0 <0.7.0', '>0.5.99', '<0.7.0']) {
+  for (const value of ['>=0.5.0 <1.0.1', '>0.5.99', '<1.0.1']) {
     const rejected = await test('Tombstone with broad range ' + value, () => setRange(value), 'OF-PROFILE-VOCABULARY-FLOOR');
     assert.equal(rejected.failures.length, 1);
   }
-  for (const value of ['0.6.x', '>=0.6.1 <0.7.0', '>=0.5.0 >=0.6.0', '=' + JSON.parse(await readFile(new URL('../package.json', import.meta.url))).version]) {
+  await test('old profile excludes v1', () => setRange('0.6.x'), 'excludes this validator version');
+  for (const value of ['1.0.x', '>=0.6.1 <1.0.1', '>=0.5.0 >=0.6.0', '=' + JSON.parse(await readFile(new URL('../package.json', import.meta.url))).version]) {
     await test('compatible Tombstone range ' + value, () => setRange(value));
   }
   async function legacyExport(c, fields) {
@@ -148,7 +149,7 @@ try {
     c.tombstones = { notApplicable: 'No retirements in legacy export' };
     await json('baseline.json', createContinuityBaseline({ adopter: profile.adopter, release: 'legacy', entries: [live, legacy].map(record => ({ record })) }));
     await json('deprecated/legacy.json', { ...legacy, ...fields });
-    await setRange('>=0.5.0 <0.7.0');
+    await setRange('>=0.5.0 <1.0.1');
   }
   await test('unused Tombstone declaration does not raise floor', c => legacyExport(c, { notes: 'heardBy' }));
   await test('provenance on deprecated surface raises floor', c => legacyExport(c, { source_locator: 'Article 1' }), 'OF-PROFILE-VOCABULARY-FLOOR');
@@ -172,7 +173,7 @@ try {
     ['wrong template namespace', p => { p.entities.Authority.uriTemplate = 'https://other.org/{slug}'; }, 'uriTemplate must start'],
     ['bad template expression', p => { p.entities.Authority.uriTemplate = 'https://example.org/authority/{slug}{.json'; }, 'malformed uriTemplate'],
     ['range excludes candidate', p => { p.appliesTo = 'obligation-first <0.1.0'; }, 'excludes'],
-    ['range junk', p => { p.appliesTo = 'obligation-first junk >=0.6.0 <0.7.0'; }, 'invalid'],
+    ['range junk', p => { p.appliesTo = 'obligation-first junk >=0.6.0 <1.0.1'; }, 'invalid'],
   ]) await test(name, async () => { const p = structuredClone(profile); change(p); await json('profile.jsonld', p); await sidecar(p); }, expected);
   await test('actual suffix differs despite valid sample', async () => { const r = structuredClone(legacy); r['@id'] = r['@id'].replace('.json', ''); await json('deprecated/legacy.json', r); }, 'actual @id does not match');
   for (const [label, change] of [

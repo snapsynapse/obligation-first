@@ -1,0 +1,7 @@
+{
+  "@context": "https://obligationfirst.org/v1/context.jsonld",
+  "@id": "https://example.org/clause",
+  "@type": "of:Term",
+  "text": "Before displaying an automated recommendation, the kiosk operator must tell the reader that the recommendation is automated.",
+  "parent_instrument": "https://example.org/rule"
+}

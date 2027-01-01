@@ -40,7 +40,7 @@ export function verifyRemovalSet({ before, actual, changes, records, predicate, 
     assert.deepEqual(change.new_targets, []);
     const subject = subjects.get(change.subject);
     assert.ok(subject && !subject.deprecated && !Object.hasOwn(subject, predicate),
-      'Withdrawal must retain its active subject without an equivalence');
+      'Withdrawal must retain its active subject without the withdrawn relationship');
     removed.add(JSON.stringify([change.subject, predicate, change.old_targets[0]]));
   }
   const retained = before.exact_edges.filter(edge => !removed.has(JSON.stringify(edge)));
@@ -62,5 +62,36 @@ export async function checkIdentityWithdrawal({ base, before, actual, records, c
   for (const [file, expected] of Object.entries(receipt.inputs)) {
     const bytes = await readOwner(file);
     assert.equal(createHash('sha256').update(bytes).digest('hex'), expected, 'Changed identity evidence: ' + file);
+  }
+}
+
+// A body may remain associated with the instrument for other functions.
+// Match both signed pre-correction inventories independently of editable files.
+const enforcementBases = new Set([
+  '8e68e27d410df8c0918c686bb4532d840505e2c3fee568b6f2e1f2f8f49bcc8f',
+  'f31b9726c6d7100a86b83c3e461af369bc00e9a9a9debe40e1503844d74acad2'
+]);
+
+export function isEnforcementWithdrawal(before, changes, digest) {
+  return before.adopter === 'https://everyailaw.com/' && changes.some(c => c.predicate === 'enforcedBy')
+    && enforcementBases.has(digest(before));
+}
+
+export async function checkEnforcementWithdrawal({ base, before, actual, records, changes, digest, readOwner }) {
+  const receipt = JSON.parse(await readOwner('tests/fixtures/of-enforcement-review.json'));
+  // The successor adds two administrative revisions with identical enforcement
+  // inputs and baseline. Keep both exact receipts replayable.
+  assert.ok([
+    'b0ff23ecb8df092e24c845f0cf51f328334543d485f58cd2a5156fc7d3070cb1',
+    '62c20536353ff0dd9320ef7d3bb61dc0273d5d0a0bb697d9db8217c9c2074da0'
+  ].includes(digest(receipt)), 'Unreviewed enforcement migration receipt');
+  assert.ok(Object.hasOwn(receipt.bases, base), 'Wrong enforcement migration base');
+  assert.equal(receipt.bases[base], digest(before));
+  assert.equal(receipt.after, digest(actual), 'Unexpected enforcement migration output');
+  assert.deepEqual(changes, receipt.changes);
+  verifyRemovalSet({ before, actual, changes, records, count: 5, predicate: 'enforcedBy' });
+  for (const [file, expected] of Object.entries(receipt.inputs)) {
+    const data = await readOwner(file);
+    assert.equal(createHash('sha256').update(data).digest('hex'), expected, 'Changed function evidence: ' + file);
   }
 }

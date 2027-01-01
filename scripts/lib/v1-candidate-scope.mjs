@@ -29,6 +29,22 @@ const successor = {
   },
 };
 
+// A third, atomic set of exports withdraws unsupported external mappings.
+// Do not mix owners from different rehearsals, even at the same record count.
+const corrected = {
+  'every-ai-law': { ...successor['every-ai-law'], candidate: 'e557260c13fa6890aa2691bb150a217a0696a54fea9b25176fea96ad14ffcd73' },
+  'publedge': { ...successor['publedge'], candidate: '3f7d8b383fcd03e307a629aa7a5efd9cc82bbd620723d6e909363c69b7155439' },
+  'ai-incident-law': { ...successor['ai-incident-law'], candidate: '25b65acb5921320bdeca89d53e5436d6866317835057214cfbd03a43cc46b5e9' },
+};
+
+// The next review narrows date, remedy, operator and agency assertions.
+// Select all three inventories together, retaining the original exclusions.
+const scoped = {
+  'every-ai-law': { ...corrected['every-ai-law'], candidate: '67640e00bf64d89730854851149a7ba90103928d5e5f38bbc8350afeed18fa93' },
+  'publedge': { ...corrected['publedge'], candidate: 'ba70a13f8c3f256c65a8e3491fd6dff968f14b3a15148ed26d4905cc8212dc1d' },
+  'ai-incident-law': { ...corrected['ai-incident-law'], candidate: '4e15e4ec9326e9e65baae41ea7869e339d0f6c23366bdce8a257cca1f5aa0308' },
+};
+
 function ownerDigest(report, owner) {
   const inputs = report.inputs.filter(i =>
     i.owner === owner && i.kind !== scopeKind && i.kind !== 'manual-evidence');
@@ -47,12 +63,13 @@ function checkIdentities(report, owners) {
     throw new Error('CANDIDATE_SCOPE_IDENTITY');
 }
 
-export function candidateScope(report, cohort = pins, next = successor) {
+export function candidateScope(report, cohort = pins, next = successor, revised = corrected, current = scoped) {
   if (!scopedInputs(report)) return [];
   // A fresh development replay also uses the successor if its bytes
   // match. Exact-source is unavailable for the original rehearsal.
-  const updated = ownerDigest(report, 'publedge') === next.publedge.candidate;
-  if (updated) cohort = next;
+  const pub = ownerDigest(report, 'publedge');
+  const updated = [current, revised, next].find(set => pub === set.publedge.candidate);
+  if (updated) cohort = updated;
   const exact = updated && report.scope.mode === 'exact-source';
   if ((!exact && report.scope.mode !== 'development') || report.scope.semantics_profile !== 'v1-candidate' ||
       (report.accepted_level !== null && !(exact && report.accepted_level === 2 &&

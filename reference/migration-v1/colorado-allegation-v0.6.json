@@ -1,0 +1,13 @@
+{
+  "@context": "https://obligationfirst.org/v1/context.jsonld",
+  "@type": "of:Allegation",
+  "@id": "https://obligationfirst.org/v1/examples/colorado-sb24-205/allegation/enforcement-challenge",
+  "asserted_by": "plaintiff",
+  "jurisdiction": {
+    "@type": "of:Jurisdiction",
+    "territorial_scope": [
+      "us"
+    ]
+  },
+  "text": "Plaintiffs assert that the Colorado Attorney General lacks authority to enforce SB 24-205 in advance of completed rulemaking, and that enforcement absent rules would deprive regulated parties of fair notice."
+}

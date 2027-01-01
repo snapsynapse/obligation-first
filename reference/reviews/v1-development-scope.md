@@ -58,3 +58,13 @@ A second review uses the 140-identifier PubLedge export at `4dc2d3f74d4e6a6a3602
 For each candidate checkout, compare its profile and sidecar to the reviewed fixture and place the exact exclusion ledger at the root as `candidate-exclusions.json`. Compute the inventory with the same sorted path-digest and byte-digest pairs used by the assembler. Keep the exclusion digest separate. A change in any input requires a new comparison. Use the actual producer outputs, including the summary-only Allegation migration, for the successor.
 
 The successor supports development replay. An exact-source invocation additionally requires clean Git identities for all three adopters, the specification and the verifier. Specification and verifier must share the same revision and tree. The existing v0.6 package cannot satisfy this v1 requirement. The scope check only identifies reviewed inputs. It cannot award a level, authenticate a review or authorize release. All ordinary report checks, manual reviews and acceptance gates still apply.
+
+## Identity review successor
+
+The third inventory preserves 1,253 local identifiers and 98 exclusions. It removes unsupported external equivalences. Use all three corrected exports together. Keep earlier inventories reproducible under their original checks. A prior result cannot establish review of the corrected bytes. Profile activation, release selection and hosted verification remain separate.
+
+## Source review successor
+
+The fourth inventory keeps all 1,253 identifiers and all 98 original assertion exclusions. It removes five unsubstantiated proceeding filing dates and their source strings, separates inferred outcomes from two remedy summaries, narrows Colorado timing and authorization, and withdraws five instrument-level enforcement links. The owners retain the underlying records. No human dates change.
+
+Use the full signed owner trees together for an exact-source review. The assembly command above is for the first historical rehearsal only. Check the owner exports against their own main parents, validate all three representations, verify the proposed range on both boundaries and replay the previous inventory as a negative control for any single-owner substitution. Verify hosted profiles and exports separately after authorization. No change here activates public compatibility.
