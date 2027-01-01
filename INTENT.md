@@ -1,7 +1,7 @@
 ---
 title: "Obligation-First INTENT"
 # of-version: intent-frontmatter
-version: "0.6.9"
+version: "1.0.0"
 last_updated: 2026-12-14
 status: working-hypothesis
 description: "Standards-level strategy for the Obligation-First upper schema. Defines scope, design constraints, adoption order, and governance posture."
@@ -109,9 +109,9 @@ The v0.6 implementation preserves v0.5 schema validity while requiring migrated 
 
 ## Governance
 
-Stewarded by PAICE.work PBC. Spec and reference material under CC BY 4.0; code under Apache 2.0. Contributions welcome via PR.
+PAICE.work PBC is the designated v1.0.0 issuer. Snap Synapse is taking responsibility for the domain, repository and accounts. Spec and reference material remain under CC BY 4.0 and code under Apache 2.0.
 
-Transition to an independent steward (PAICE Foundation) is anticipated. Until then, material changes (anything affecting the spine, the proceeding strand, or the deontic quartet) require explicit changelog entries and a 14-day comment window if any external adopter has bound to the schema.
+Material changes (anything affecting the spine, the proceeding strand, or the deontic quartet) require explicit changelog entries and a 14-day comment window if any external adopter has bound to the schema.
 
 ## V1 stability commitment
 
@@ -133,6 +133,7 @@ Next scheduled review: on external adopter feedback or before the v1.0 freeze, w
 
 ## Changelog
 
+- 2026-12-31 (v1.0.0 review). Record operational stewardship and retain the change notice policy and license terms.
 - 2026-12-14 (no version change). Correct LegalRuleML attribution while preserving OF semantics. Extend G5 with a [bounded bidirectional exchange demonstration](ROADMAP.md#legalruleml-interoperability-for-v1) for three operators. No adopter obligation changes.
 - 2026-12-14 (v0.6.9 draft) Preserve v0.6 semantics, correct attribution, integrate the six-validator guide and require a bounded bidirectional LegalRuleML demonstration for G5. Broader interoperability and final v1 acceptance remain open.
 - 2026-12-09 (local v0.6.8 draft): Reconciles the accepted F01-F12 documentation/discovery scope, preserves conditional contribution governance and immutable historical packages, and records locally tested F04-F10 tooling without awarding final v1 gates or publication.

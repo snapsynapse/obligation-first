@@ -90,3 +90,8 @@ export function satisfies(appliesTo, version) {
   if (!range || !parsed) return false;
   return range.test(parsed);
 }
+
+export function profileRange(value) {
+  if (typeof value !== 'string' || !/^(?:\d+\.\d+\.x|(?:>=|<=|>|<|=)\s*\d+\.\d+\.\d+(?:[\s,]+(?:>=|<=|>|<|=)\s*\d+\.\d+\.\d+)*)$/.test(value.trim())) return null;
+  return parseRange(value);
+}

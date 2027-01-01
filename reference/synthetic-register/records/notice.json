@@ -1,0 +1,9 @@
+{
+  "@context": "https://obligationfirst.org/v1/context.jsonld",
+  "@id": "https://example.org/notice",
+  "@type": "of:Requirement",
+  "title": "Disclose automated book suggestions before showing them",
+  "created_by": [
+    "https://example.org/clause"
+  ]
+}

@@ -25,7 +25,7 @@ const config = { version: 1, evaluation_as_of: '2026-12-09', mode: 'development'
 async function reset(record = original) {
   await rm(owner, { recursive: true, force: true }); await mkdir(owner);
   await writeAdopterExport({ recordsByKind: { authorities: [record] }, apiDir: path.join(owner, 'api'), docsDir: path.join(owner, 'docs'), generated: '2026-12-09T00:00:00Z' });
-  await json(path.join(owner, 'profile.jsonld'), { '@context': OF_CONTEXT, '@type': 'of:NamingProfile', profileVersion: '1.0.0', appliesTo: 'obligation-first >=0.6.0 <0.7.0', adopter: 'https://example.org/', entities: { Authority: { 'void:uriSpace': 'https://example.org/authority/', 'void:uriRegexPattern': '^https://example\\.org/authority/[a-z-]+\\.json$', uriTemplate: 'https://example.org/authority/{slug}.json', crosswalks: [] } } });
+  await json(path.join(owner, 'profile.jsonld'), { '@context': OF_CONTEXT, '@type': 'of:NamingProfile', profileVersion: '1.0.0', appliesTo: 'obligation-first >=0.6.0 <1.0.1', adopter: 'https://example.org/', entities: { Authority: { 'void:uriSpace': 'https://example.org/authority/', 'void:uriRegexPattern': '^https://example\\.org/authority/[a-z-]+\\.json$', uriTemplate: 'https://example.org/authority/{slug}.json', crosswalks: [] } } });
   await json(path.join(owner, 'baseline.json'), createContinuityBaseline({ adopter: 'https://example.org/', release: 'fixture-v1', entries: [{ record: original }] }));
   await json(path.join(owner, 'conformance.json'), { level: 2, profile: 'profile.jsonld', profileManifest: { notApplicable: 'Synthetic profile bytes supplied directly.' }, baseline: 'baseline.json', apiDir: 'api', kinds: ['authorities'], companions: { root: 'docs', dirs: { authorities: 'authority' } }, deprecated: { notApplicable: 'None in fixture.' }, tombstones: { notApplicable: 'None in fixture baseline.' } });
   await json(requestPath, config);
@@ -132,7 +132,16 @@ try {
   assert(clean.report.checks.some(c => c.result === 'unsupported')); assert.equal(clean.report.accepted_level, null);
   const v1 = await invoke({ request: { ...config, semantics_profile: 'v1-candidate' } });
   assert.equal(v1.report.status, 'blocked'); assert(v1.report.manual_reviews.some(m => m.requirement_id === 'G7' && m.outcome === 'pending'));
-  assert(v1.report.checks.some(c => c.id === 'run/spec-profile' && c.result === 'unsupported'));
+  assert(!v1.report.checks.some(c => c.id === 'run/spec-profile' && c.result === 'unsupported'));
+  const earlier = path.join(temp, 'old-spec');
+  await mkdir(earlier);
+  for (const file of ['schema', 'PROTOCOL.md']) await cp(path.join(root, file), path.join(earlier, file), { recursive: true });
+  await json(path.join(earlier, 'package.json'), {name: 'obligation-first',version:'0.6.9',private:true});
+  const oldRequest = structuredClone(config);
+  oldRequest.semantics_profile = 'v1-candidate';
+  oldRequest.sources.spec.root = earlier;
+  const old = await invoke({ request: oldRequest });
+  assert(old.report.checks.some(c => c.id === 'run/spec-profile' && c.result === 'unsupported'));
   for (const [name, edit] of [
     ['missing actual check', p => { p.checks.pop(); }],
     ['stale invocation', p => { p.invocation = good.report.invocation; }],

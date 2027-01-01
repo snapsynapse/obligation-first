@@ -3,6 +3,6 @@
   "@type": "of:Allegation",
   "@id": "https://obligationfirst.org/v1/examples/air-canada/allegation/moffatt-reliance",
   "asserted_by_party": ["https://obligationfirst.org/v1/examples/air-canada/party/moffatt"],
-  "text": "Claimant relied on the chatbot's answer, purchased tickets, and was denied the bereavement discount when he subsequently requested it.",
+  "summary": "Claimant relied on the chatbot's answer, purchased tickets, and was denied the bereavement discount when he subsequently requested it.",
   "related_to_party": ["https://obligationfirst.org/v1/examples/air-canada/party/air-canada"]
 }

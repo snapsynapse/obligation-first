@@ -1,8 +1,8 @@
 guide-path: /.well-known/assistant-guide.txt
 guide-version: 0.2.0
-guide-sha256: 0c6a2c58d02f306a8063e5744f9bb68fc74a0c3dd673787134e5b647c526da4f
+guide-sha256: cd08505cb52c8072c9cb2c53adc411f7c15a92abf2546bafac099a7420f0b5ba
 guide-bytes: 7536
-immutable-release-url: https://api.github.com/repos/snapsynapse/obligation-first/git/blobs/bf585cbda3dc818a75c6e34a06be71d0343adb52
+immutable-release-url: https://api.github.com/repos/snapsynapse/obligation-first/git/blobs/a4a0dd6de0eeadba8fc5e6fb43d49d7a8ff4830f
 profile: human-verifiable-assistant-guide
 profile-version: 2.0.0
 canonical-url: https://obligationfirst.org/.well-known/assistant-guide.txt

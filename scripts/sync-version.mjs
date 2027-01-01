@@ -51,6 +51,7 @@ const IMPLEMENTATION_STATUS_START = "<!-- implementation-status:start -->";
 const IMPLEMENTATION_STATUS_END = "<!-- implementation-status:end -->";
 
 export function implementationSummary(version) {
+  if (version.startsWith("1.")) return `The v${version} reference package tests identifier continuity and qualified time with offline fixtures. A summary is distinct from a quotation. The fixtures do not determine applicability, historical legal effect or the authority of an institution.`;
   return `The v${version} reference package includes scope continuity evaluation. F14 qualified-time evaluation is released offline reference tooling: expected/fallback branches and evidence/date boundaries are tested, while the v0.6 record schema and production serialization are unchanged. These fixtures do not determine legal applicability or predecessor operative history.`;
 }
 
@@ -212,10 +213,12 @@ async function transformedFiles(root, forms, dateIso) {
 
 async function guideProblems(root, forms) {
   const problems = [];
-  const expectedGuideRange = `applies-to: obligation-first >=${forms.vmm.slice(1)}.0 <${Number(forms.core.split(".")[0])}.${Number(forms.core.split(".")[1]) + 1}.0`;
+  const expectedGuideRange = forms.full === "1.0.0"
+    ? "applies-to: obligation-first >=1.0.0 <1.0.1"
+    : `applies-to: obligation-first >=${forms.vmm.slice(1)}.0 <${Number(forms.core.split(".")[0])}.${Number(forms.core.split(".")[1]) + 1}.0`;
   for (const file of ["assistant-guide.txt", "docs/.well-known/assistant-guide.txt"]) {
     const guide = await readFile(path.join(root, file), "utf8");
-    if (!guide.includes(expectedGuideRange)) problems.push(`${file}: expected current-minor guide scope ${expectedGuideRange}; update the guide only with guide authority`);
+    if (guide.split(/\r?\n/).filter(line => line.startsWith("applies-to:")).join("\n") !== expectedGuideRange) problems.push(`${file}: expected current-minor guide scope ${expectedGuideRange}; update the guide only with guide authority`);
   }
   return problems;
 }

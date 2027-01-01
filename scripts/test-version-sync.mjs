@@ -37,6 +37,12 @@ async function copyFixture() {
     await mkdir(path.dirname(path.join(root, file)), { recursive: true });
     await copyFile(path.join(repoRoot, file), path.join(root, file));
   }
+  // These patch and minor transitions exercise the historical 0.6 guide.
+  for (const name of ["assistant-guide.txt", "docs/.well-known/assistant-guide.txt"]) {
+    const target = path.join(root, name);
+    await writeFile(target, (await readFile(target, "utf8")).replace(">=1.0.0 <1.0.1", ">=0.6.0 <0.7.0"));
+  }
+  await setVersion(root, "0.6.9");
   const historical = "docs/releases/v0.6.6/manifest.json";
   await mkdir(path.dirname(path.join(root, historical)), { recursive: true });
   await writeFile(path.join(root, historical), "{\n  \"frozen\": true\n}\n");

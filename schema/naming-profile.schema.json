@@ -30,7 +30,13 @@
       "propertyNames": {
         "enum": ["Authority", "Instrument", "Term", "Obligation", "ObligationCategory", "Party", "Jurisdiction", "Proceeding", "Allegation", "Determination", "Tombstone"]
       },
-      "additionalProperties": { "$ref": "#/$defs/entityProfile" }
+      "properties": { "Tombstone": { "$ref": "#/$defs/entityProfile" } },
+      "additionalProperties": {
+        "allOf": [
+          { "$ref": "#/$defs/entityProfile" },
+          { "type": "object", "properties": { "uriTemplate": { "type": "string", "minLength": 1 } }, "required": ["uriTemplate"] }
+        ]
+      }
     }
   },
   "additionalProperties": false,
@@ -38,7 +44,7 @@
     "entityProfile": {
       "type": "object",
       "description": "How this adopter mints IRIs for one entity type, and which crosswalks it supplies for it.",
-      "required": ["void:uriSpace", "void:uriRegexPattern"],
+      "required": ["void:uriSpace", "void:uriRegexPattern", "crosswalks"],
       "properties": {
         "void:uriSpace": {
           "type": "string",

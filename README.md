@@ -5,7 +5,7 @@
 ![Obligation-First — an open upper schema for normative content. Bound to gist. Aligned with LegalRuleML.](imgs/og.png)
 
 <!-- of-version: readme-badge -->
-[![Spec](https://img.shields.io/badge/spec-v0.6.9-orange)](PROTOCOL.md)
+[![Spec](https://img.shields.io/badge/spec-v1.0.0-orange)](PROTOCOL.md)
 [![Content license: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey)](LICENSE-CC-BY-4.0)
 [![Code license: Apache 2.0](https://img.shields.io/badge/code-Apache%202.0-lightgrey)](LICENSE-APACHE)
 [![Bound to gist](https://img.shields.io/badge/ontology-gist-green)](https://semanticarts.com/gist/)
@@ -15,7 +15,7 @@ A shared upper schema for normative content, including laws, cases, and agreemen
 Obligation-First is a methodology and a JSON-LD context. The methodology says that normative content is best modeled by what it requires, not what it says. The schema gives that methodology a machine-readable shape.
 
 <!-- of-version: readme-live -->
-**Canonical home: [obligationfirst.org](https://obligationfirst.org/). This repository describes the v0.6.9 draft reference package. Publication and delivery evidence are recorded separately. Its v0.6 semantic contract is implemented across EveryAILaw, PubLedge, and AI Incident Law. Remaining v1.0 gates are tracked in [ROADMAP.md](ROADMAP.md).**
+**Canonical home: [obligationfirst.org](https://obligationfirst.org/). This repository describes the unpublished v1.0.0 candidate. Publication and delivery evidence are recorded separately. The three published adopters retain their original compatibility ranges until coordinated delivery. Remaining v1.0 gates are tracked in [ROADMAP.md](ROADMAP.md).**
 
 ## Scope continuity evaluation
 
@@ -30,7 +30,7 @@ Run `npm run test:scope` for the deterministic shared evals. Adopter checks requ
 ## Implementation status beyond the release package
 
 <!-- implementation-status:start -->
-The v0.6.9 reference package includes scope continuity evaluation. F14 qualified-time evaluation is released offline reference tooling: expected/fallback branches and evidence/date boundaries are tested, while the v0.6 record schema and production serialization are unchanged. These fixtures do not determine legal applicability or predecessor operative history.
+The v1.0.0 reference package tests identifier continuity and qualified time with offline fixtures. A summary is distinct from a quotation. The fixtures do not determine applicability, historical legal effect or the authority of an institution.
 <!-- implementation-status:end -->
 
 The [machine-readable evaluation status](https://obligationfirst.org/evaluation-status.json) supplements the release-versioned agent files. Its repository source is [implementation-status.json](reference/implementation-status.json); the served copy becomes available after deployment. It is not evidence of deployment or an immutable release manifest. See the [F14 contract](reference/contracts/qualified-time-fixture-v1.md), [reference index](reference/README.md), and [documentation audit](reference/documentation-audit-2026-09-05.md).
@@ -64,7 +64,7 @@ A small, opinionated upper schema with four parts:
 1. **The four-role spine** — Authority, Instrument, Term, Obligation. Inherited from the Knowledge-as-Code pattern that PubLedge introduced. Bound to gist classes.
 2. **The proceeding strand** — Proceeding, Allegation, Determination. New in Obligation-First. Models cases, enforcement actions, and rulings without forcing premature factual classification.
 3. **The category layer** — ObligationCategory. Added in v0.5.0. Jurisdiction-neutral duty concepts that Obligations are classified under, so two laws in different jurisdictions are comparable by what they require rather than by how they are worded. A Category is not a duty: it has no jurisdiction, no duty holder, and no creating Term.
-4. **The identity and scope layer** - Party, Jurisdiction, and Tombstone. Added in v0.6.0 for concrete actors, legal competence distinct from geography, and queryable retired identifiers.
+4. **The identity and scope layer** - Party, Jurisdiction, and Tombstone. Added in v0.6.0 for concrete actors, attributed territorial or institutional scope, and queryable retired identifiers.
 
 Together they cover three domains in one schema:
 
@@ -100,6 +100,19 @@ For RUML users, the [RUML quickstart](reference/ruml-quickstart.md) connects a s
 - [AI Incident Law](https://aiincidentlaw.org/) — public-record corpus of AI-related cases, now publishing Obligation-First proceedings, allegations, determinations, and authorities.
 
 If you'd like to bind your project to the current draft, see [Quick start](#quick-start-bind-a-dataset-in-three-steps) below or [CONTRIBUTING.md](CONTRIBUTING.md). Legacy v0.1 through v0.5 shapes remain record-valid under v0.6, except that current records must reference the canonical context document rather than the bare namespace URL. A projection using v0.6 vocabulary declares `obligation-first >=0.6.0 <0.7.0` and should run the supplied deterministic migration.
+
+See the [development migration notes](reference/v1-migration.md). A summary-only Allegation requires a 1.0.0 floor. Preserve the speaker and source limitations. Use text only for quotations and keep findings and relief separate. At Level 2 declare crosswalks even when empty and supply a template for every minting type. Tombstones preserve their original identifiers. Check each authority function separately against the source.
+
+## First local binding
+
+From a clean Git checkout with Node 20 and npm installed, install the locked dependencies and run the synthetic lending-policy example. No API credentials or sibling repository are required.
+
+Literal
+```bash
+npm ci --ignore-scripts --no-audit --no-fund
+node scripts/onboard.mjs
+```
+The exercise prints both records and nine results. A numeric title must fail the string check. A missing parent must produce a graph error. Each repair must pass. The network control rejects a remote request and the final JSON-LD checks use local inputs. A nonzero exit means the observed outcome differed from the expected result.
 
 ## Quick start — bind a dataset in three steps
 
@@ -151,7 +164,7 @@ The released record and discovery artifacts are served at the URLs below. The pl
 | [`/v1/schema/*.schema.json`](https://obligationfirst.org/v1/schema/) | All 14 JSON Schema documents, including 11 entity schemas, two supporting contracts, and the shared definitions |
 | [`/v1/schema/common.schema.json`](https://obligationfirst.org/v1/schema/common.schema.json) | Shared reference, jurisdiction, provenance, lifecycle, actor, remedy, and binding-basis shapes |
 | [`/v1/schema/authority.schema.json`](https://obligationfirst.org/v1/schema/authority.schema.json) | Authority schema |
-| [`/v1/schema/jurisdiction.schema.json`](https://obligationfirst.org/v1/schema/jurisdiction.schema.json) | Legal-competence jurisdiction schema |
+| [`/v1/schema/jurisdiction.schema.json`](https://obligationfirst.org/v1/schema/jurisdiction.schema.json) | Attributed jurisdiction schema |
 | [`/v1/schema/party.schema.json`](https://obligationfirst.org/v1/schema/party.schema.json) | Concrete person or organization Party schema |
 | [`/v1/schema/instrument.schema.json`](https://obligationfirst.org/v1/schema/instrument.schema.json) | Instrument schema |
 | [`/v1/schema/term.schema.json`](https://obligationfirst.org/v1/schema/term.schema.json) | Term schema |
@@ -166,7 +179,7 @@ The released record and discovery artifacts are served at the URLs below. The pl
 | [`/llms.txt`](https://obligationfirst.org/llms.txt), [`/llms-full.txt`](https://obligationfirst.org/llms-full.txt) | LLM-readable summary + full context |
 | [`/agents.json`](https://obligationfirst.org/agents.json) | Agent capabilities and endpoint inventory |
 <!-- of-version: readme-release-url -->
-| [`/releases/v0.6.9/`](https://obligationfirst.org/releases/v0.6.9/) | Current release package manifest and checksums |
+| [`/releases/v1.0.0/`](https://obligationfirst.org/releases/v1.0.0/) | Current release package manifest and checksums |
 | [`/.well-known/assistant-guide.txt`](https://obligationfirst.org/.well-known/assistant-guide.txt) | GuideCheck Human-Verifiable Assistant Guide for assistant-assisted repo work |
 | [`/.well-known/assistant-guide-manifest.txt`](https://obligationfirst.org/.well-known/assistant-guide-manifest.txt) | GuideCheck hash and byte-count sidecar for the assistant guide |
 | [`/feed.xml`](https://obligationfirst.org/feed.xml) | Atom feed of releases |
@@ -211,7 +224,7 @@ The IRI prefix `https://obligationfirst.org/v1/` is the live resolution target. 
 ## Status
 
 <!-- of-version: readme-current -->
-v0.6.9 is a draft reference specification. The v0.6 semantic contract is implemented across Obligation-First, EveryAILaw, PubLedge, and AI Incident Law. It separates issuance, administration, enforcement, and adjudication; separates force, lifecycle, operative effect, and enforcement; distinguishes source text from editorial summary; adds Party, Jurisdiction, and Tombstone; and makes shared provenance and graph coherence testable. Legacy v0.5 record shapes remain schema-valid, while migrated profiles declare the v0.6 range and use the deterministic migration contract.
+The reference candidate is v1.0.0. The v0.6 semantic contract is implemented across Obligation-First, EveryAILaw, PubLedge, and AI Incident Law. It separates issuance, administration, enforcement, and adjudication; separates force, lifecycle, operative effect, and enforcement; distinguishes source text from editorial summary; adds Party, Jurisdiction, and Tombstone; and makes shared provenance and graph coherence testable. Legacy v0.5 record shapes remain schema-valid, while migrated profiles declare the v0.6 range and use the deterministic migration contract.
 
 The [accepted v1.0 contract](reference/v1-acceptance-contract.md) replaces the older external prerequisites. The accepted gates are reproducible onboarding (G1), a versioned conformance suite/report (G2), controlled canonical resolution and offline operation (G3), disclosed validation/manual-review coverage (G4), LegalRuleML alignment and [bounded bidirectional exchange](reference/legalruleml-exchange/README.md) (G5), GuideCheck profile 2.0.0 Level 3 with verifier v2.1.0 (G6), exact three-adopter compatibility (G7), and stable v1.x semantics with immutable releases and no service commitment (G8). These gates remain open for final candidate evidence; the local F04-F12 implementation and this documentation reconciliation do not award v1.0 acceptance.
 
@@ -229,4 +242,4 @@ Spec text and reference material under [CC BY 4.0](LICENSE-CC-BY-4.0). Code (sch
 
 Note on adopter references: example records under `examples/` carry neutral `https://obligationfirst.org/` identifiers and reproduce no EveryAILaw corpus content. Historical fixtures can retain legacy `sameAs` assertions, but new independently maintained records use `describesSameEntityAs` for correspondence. `sameAs` asserts genuine identity and permits property merging; `anchors` identifies a scoped relationship. These crosswalks are citations, not reproductions, and grant no rights in the EveryAILaw corpus, which is licensed separately and restrictively. See [NOTICE](NOTICE) and https://everyailaw.com/.
 
-Stewarded by PAICE.work PBC. Transition to an independent steward (PAICE Foundation) is anticipated.
+PAICE.work PBC developed this standard. Snap Synapse is taking responsibility for the domain, repository and accounts. The existing licenses continue to apply. No recurring monitoring or update schedule is planned.
